@@ -1,0 +1,41 @@
+Tipps & Tricks
+
+- https://www.luisllamas.es/en/vuejs-emit-events-components/
+- https://stackoverflow.com/questions/66419471/vue-3-vite-dynamic-image-src
+
+- https://www.geeksforgeeks.org/typescript/how-to-express-a-date-type-in-typescript/
+- https://blog.logrocket.com/using-v-model-vue-3-build-complex-forms/
+- https://www.freecodecamp.org/news/how-to-use-props-in-vuejs/
+
+
+Vue3-Select-Component
+- https://vue3-select-component.vercel.app/options.html
+- https://madewithvuejs.com/vue3-select-component
+
+TypeScript
+- https://www.typescriptlang.org/docs/handbook/2/everyday-types.html
+
+
+TailwindCSS
+- https://tailwindcss.com/docs/installation/using-vite
+
+
+Vite
+- https://vite.dev/config/server-options
+
+
+Git
+- https://www.atlassian.com/git/tutorials
+
+JSON
+- https://www.koderhq.com/tutorial/vue/local-json/
+
+
+
+
+********************************************************************************
+v-model="form.productType"
+<option value="Fyler">Flyer</option>
+      <option value="Visitenkarten">Visitenkarten</option>
+      <option value="Broschüre">Broschüre</option>
+      <option value="Plakate">Plakate</option>

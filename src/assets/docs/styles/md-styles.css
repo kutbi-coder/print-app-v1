@@ -1,0 +1,23 @@
+/* Custom styles */
+
+g {
+  color: green;
+}
+b {
+  color: blue;
+}
+r {
+  color: red;
+}
+notiz {
+  font-family: Tahoma;
+  color: darkblue;
+  font-style: italic;
+  font-size: 16pt;
+}
+hinweis {
+  font-family: Helvetica;
+  color: darkgreen;
+  font-style: italic;
+  font-size: 16pt;
+}

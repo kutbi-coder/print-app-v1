@@ -1,0 +1,21 @@
+import './assets/styles/main.css';
+
+import { createPinia } from 'pinia';
+import { createApp } from 'vue';
+import { Tab, Tabs } from 'vue3-tabs-component';
+
+import App from './App.vue';
+import router from './router';
+
+const app = createApp(App)
+/* https://github.com/Jacobs63/vue3-tabs-component#remembering-the-last-opened-tab */
+app.component('tabs', Tabs)
+app.component('tab', Tab)
+/*
+app.config.compilerOptions.isCustomElement = (tag) =>
+  ['v-sheet', 'v-tabs', 'v-tab', 'v-divider', 'v-tabs-window', 'v-tabs-window-item'].includes(tag)
+*/
+app.use(createPinia())
+app.use(router)
+
+app.mount('#app')

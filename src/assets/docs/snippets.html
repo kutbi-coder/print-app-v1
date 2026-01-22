@@ -1,0 +1,170 @@
+<div class="grid grid-cols-2 my-3 mx-5 text-gray-400 hover:text-red-400">
+  <!-- Falzen, Heften, -->
+  <div class="">
+    <!-- Falzen -->
+    <div class="flex gap-6 my-3">
+      <h2 class="text-2xl text-green-500">Falzen</h2>
+      <!-- Einbruchfalz -->
+      <div class="inline-flex items-center text-red-500 text-base">
+        <label
+          class="peer h-5 w-5 cursor-pointer appearance-none rounded-full border border-slate-200 bg-slate-100 checked:border-slate-300 transition-all"
+          for="einbruchfalz"
+        >
+          <input
+            type="radio"
+            value="Einbruchfalz"
+            name="falzen"
+            id="einbruchfalz"
+            checked="true"
+            class="peer h-5 w-5 cursor-pointer rounded-full border border-slate-200 bg-slate-100 checked:border-slate-300 transition-all"
+          />
+          <span
+            class="bg-slate-800 w-3 h-3 rounded-full opacity-0 peer-checked:opacity-100 transition-opacity duration-200 top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2"
+          ></span>
+        </label>
+        <label class="ml-2 text-slate-600 cursor-pointer text-sm" for="einbruchfalz">
+          Einbruchfalz
+        </label>
+      </div>
+      <!-- Wickelfalz -->
+      <div class="inline-flex items-center text-red-500 text-base">
+        <label
+          class="peer h-5 w-5 cursor-pointer appearance-none rounded-full border border-slate-200 bg-slate-100 checked:border-slate-300 transition-all"
+          for="wickelfalz"
+        >
+          <input
+            type="radio"
+            value="Wickelfalz"
+            name="falzen"
+            id="wickelfalz"
+            class="peer h-5 w-5 cursor-pointer rounded-full border border-slate-200 bg-slate-100 checked:border-slate-300 transition-all"
+          />
+          <span
+            class="bg-slate-800 w-3 h-3 rounded-full opacity-0 peer-checked:opacity-100 transition-opacity duration-200 top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2"
+          ></span>
+        </label>
+        <label class="ml-2 text-slate-600 cursor-pointer text-sm" for="wickelfalz">
+          Wickelfalz
+        </label>
+      </div>
+      <!-- Zickzackfalz -->
+      <div class="inline-flex items-center text-red-500 text-base">
+        <label
+          class="peer h-5 w-5 cursor-pointer appearance-none rounded-full border border-slate-200 bg-slate-100 checked:border-slate-300 transition-all"
+          for="zickzackfalz"
+        >
+          <input
+            type="radio"
+            value="Zickzackfalz"
+            name="falzen"
+            id="zickzackfalz"
+            class="peer h-5 w-5 cursor-pointer rounded-full border border-slate-200 bg-slate-100 checked:border-slate-300 transition-all"
+          />
+          <span
+            class="bg-slate-800 w-3 h-3 rounded-full opacity-0 peer-checked:opacity-100 transition-opacity duration-200 top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2"
+          ></span>
+        </label>
+        <label class="ml-2 text-slate-600 cursor-pointer text-sm" for="zickzackfalz">
+          Zickzackfalz
+        </label>
+      </div>
+      <!-- Fensterfalz -->
+      <div class="inline-flex items-center text-red-500 text-base">
+        <label
+          class="peer h-5 w-5 cursor-pointer appearance-none rounded-full border border-slate-200 bg-slate-100 checked:border-slate-300 transition-all"
+          for="fensterfalz"
+        >
+          <input
+            type="radio"
+            value="Fensterfalz"
+            name="falzen"
+            id="fensterfalz"
+            class="peer h-5 w-5 cursor-pointer rounded-full border border-slate-200 bg-slate-100 checked:border-slate-300 transition-all"
+          />
+          <span
+            class="bg-slate-800 w-3 h-3 rounded-full opacity-0 peer-checked:opacity-100 transition-opacity duration-200 top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2"
+          ></span>
+        </label>
+        <label class="ml-2 text-slate-600 cursor-pointer text-sm" for="fensterfalz">
+          Fensterfalz
+        </label>
+      </div>
+    </div>
+    <!-- Heften -->
+    <div class="flex gap-6 my-3">
+      <h2 class="text-2xl text-green-500">Heften</h2>
+      <!-- Ringbindung -->
+      <div class="inline-flex items-center text-red-500 text-base">
+        <label
+          class="peer h-5 w-5 cursor-pointer appearance-none rounded-full border border-slate-200 bg-slate-100 checked:border-slate-300 transition-all"
+          for="ringbindung"
+        >
+          <input
+            type="radio"
+            value="Ringbindung"
+            name="heften"
+            id="ringbindung"
+            checked
+            class="peer h-5 w-5 cursor-pointer rounded-full border border-slate-200 bg-slate-100 checked:border-slate-300 transition-all"
+          />
+          <span
+            class="bg-slate-800 w-3 h-3 rounded-full opacity-0 peer-checked:opacity-100 transition-opacity duration-200 top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2"
+          ></span>
+        </label>
+        <label class="ml-2 text-slate-600 cursor-pointer text-sm" for="ringbindung">
+          Ringbindung
+        </label>
+      </div>
+      <!-- Rückstichheftung -->
+      <div class="inline-flex items-center text-red-500 text-base">
+        <label
+          class="peer h-5 w-5 cursor-pointer appearance-none rounded-full border border-slate-200 bg-slate-100 checked:border-slate-300 transition-all"
+          for="rueckstichheftung"
+        >
+          <input
+            type="radio"
+            value="Rückstichheftung"
+            name="heften"
+            id="rueckstichheftung"
+            class="peer h-5 w-5 cursor-pointer rounded-full border border-slate-200 bg-slate-100 checked:border-slate-300 transition-all"
+          />
+          <span
+            class="bg-slate-800 w-3 h-3 rounded-full opacity-0 peer-checked:opacity-100 transition-opacity duration-200 top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2"
+          ></span>
+        </label>
+        <label class="ml-2 text-slate-600 cursor-pointer text-sm" for="rueckstichheftung">
+          Rückstichheftung
+        </label>
+      </div>
+      <!-- Klebebindung -->
+      <div class="inline-flex items-center text-red-500 text-base">
+        <label
+          class="peer h-5 w-5 cursor-pointer appearance-none rounded-full border border-slate-200 bg-slate-100 checked:border-slate-300 transition-all"
+          for="klebebindung"
+        >
+          <input
+            type="radio"
+            value="Klebebindung"
+            name="heften"
+            id="klebebindung"
+            class="peer h-5 w-5 cursor-pointer rounded-full border border-slate-200 bg-slate-100 checked:border-slate-300 transition-all"
+          />
+          <span
+            class="bg-slate-800 w-3 h-3 rounded-full opacity-0 peer-checked:opacity-100 transition-opacity duration-200 top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2"
+          ></span>
+        </label>
+        <label class="ml-2 text-slate-600 cursor-pointer text-sm" for="klebebindung">
+          Zickzackfalz
+        </label>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div>
+  <ol>
+    <li>
+      <a href="https://tailwindcss.com/docs/cursor">TailwindCSS - Cursor</a>
+    </li>
+  </ol>
+</div>

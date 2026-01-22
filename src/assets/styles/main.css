@@ -1,0 +1,82 @@
+@import './base.css';
+@theme {
+  --color-primary: #2c3e50;
+  --color-vue-green: #42b883;
+}
+@import 'tailwindcss';
+
+#app {
+  max-width: 1280px;
+  /*margin: 0 auto;*/
+  padding: 2rem;
+  font-weight: normal;
+}
+
+a,
+.green {
+  text-decoration: none;
+  transition: 0.4s;
+  margin: 1rem 0;
+  padding: 5px;
+}
+
+ul[role='tablist'] {
+  display: inline-flex;
+  padding: 0.25rem;
+  font-size: 16pt;
+}
+ul[role='tablist'] > li {
+  margin: 0.5rem 1rem;
+}
+a[role='tab'].is-active {
+  background-color: lightgreen !important;
+  color: white;
+}
+a[role='tab'].is-inactive {
+  color: rgba(100, 120, 80, 0.75) !important;
+}
+
+@media (hover: hover) {
+  a:hover {
+    background-color: hsla(344, 95%, 45%, 0.62);
+  }
+}
+
+@media (width > 890px) {
+  body {
+    display: flex;
+    place-items: center;
+  }
+
+  #app {
+    display: inline-flex;
+    grid-template-columns: 1fr 1fr;
+    padding: 0 2rem;
+    margin-left: 21%;
+  }
+  [data-role='logo-container'] {
+    display: inline-flex;
+    position: fixed;
+    top: 0;
+    left: 0;
+  }
+
+  /**/
+  [data-role='logo-container'] > * {
+    display: block;
+    justify-content: space-between;
+  }
+}
+
+@media (width < 880px) {
+  [data-role='logo-container'] {
+    display: inline-flex;
+    position: static;
+  }
+
+  /**/
+  [data-role='logo-container'] > * {
+    display: block;
+    justify-content: space-between;
+  }
+}

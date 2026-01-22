@@ -1,0 +1,48 @@
+import { defineStore } from 'pinia';
+import { computed, ref } from 'vue';
+
+import storeSkizze from '../components/products/ProductSkizzeComp.vue';
+
+export const Store = defineStore('store', () => {
+  const count = ref(0)
+  const items = ref([])
+  let employeeJpeg = ref()
+  let customerJpeg = ref()
+  let skizzeJpeg: any = ref()
+
+  function confirmOrder(orderId: string, confirmationData: any) {
+    const order: any = items.value.find((o: any) => o.id === orderId)
+    console.log(order)
+    if (order) {
+      order.confirmation = confirmationData
+      order.status = 'In Production' // Status automatisch weiterschalten
+
+      // Tipp: Hier könnte das Base64-Bild(Unterschrift) an das Backend gesendet werden
+      order.skizzeJpeg = '' //setJpeg('')
+      console.log('%cGespeicherte Unterschrift für Auftrag ' + orderId, confirmationData.image)
+    }
+  }
+
+  const createOrder = (obj: any) => {
+    obj.id = '_' + obj.customer + '_' + ++obj.id
+    obj.status = 'Auftragsannahme: '
+    obj.createdAt = Date.now()
+    obj.employeeJpeg = null
+    obj.skizzeJpeg = storeSkizze.storeJpeg
+    console.log('createOrder', obj)
+  }
+
+  function fetchOrders() {
+    alert('Funktioniert!')
+  }
+
+  return {
+    count,
+    confirmOrder,
+    createOrder,
+    fetchOrders,
+    employeeJpeg,
+    customerJpeg,
+    skizzeJpeg,
+  }
+})
