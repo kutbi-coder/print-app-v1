@@ -160,7 +160,7 @@ export default {
     },
     mounted() {
         this.companyData.companyId = uuidv4();
-        console.log('ContactComp mounted ...', HEADING);
+        console.log('%cCompanyComp mounted ...', INFO);
     },
 };
 </script>

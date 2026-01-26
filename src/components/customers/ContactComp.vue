@@ -79,12 +79,13 @@
 <script setup lang="ts">
 import {v4 as uuidv4} from 'uuid';
 import {computed, ref, onMounted, onUpdated} from 'vue';
-import {CustomersStore} from '../../stores/modules/customersStore';
+import {useCustomersStore} from '../../stores/modules/customersStore';
 import {HEADING} from '../../assets/js/.config.js';
 
 const emit = defineEmits(['updateContactData']);
 
-const ContactData = CustomersStore().contactData;
+const ContactData = useCustomersStore();
+
 /*
 const ContactData = {
   id: '',
@@ -97,8 +98,8 @@ const ContactData = {
 */
 
 onMounted(() => {
-    ContactData.contactID = uuidv4();
     console.log('%cContactComp mounted ...', HEADING);
+    //console.table(data[0]);
 });
 </script>
 

@@ -1,0 +1,120 @@
+{
+    "kunden":[
+        {
+            "customer":{
+                "customerID": "001",
+                "name": "Josh",
+                "surname": "Doe",
+                "phone": "030 - 391 72 35",
+                "email": "josh.doe@gmail.com",
+                "role": "CEO",
+                "createdAt": "25.12.2002",
+                "department": "Geschäftführung"
+            },
+            "company":{
+                "companyID": "01-0123",
+                "companyName": "Super Döner",
+                "address": "Germany/Berlin",
+                "zipCode": 13555,
+                "city": "Berlin",
+                "street": "Hüttenstr.",
+                "number": "124",
+                "webpage": "www.super-doener.de"
+            },
+            "contact":{
+                "name": "Josh",
+                "surname": "Doe",
+                "phone": "030 - 391 72 35",
+                "email": "josh.doe@gmail.com",
+                "whatsUpNumber": "0176 - 101 80 593"
+            }
+        },
+        {
+            "customer":{
+                "customerID": "002",
+                "name": "Sally",
+                "surname": "Doe",
+                "phone": "030 - 395 45 80",
+                "email": "sally.doe@gmail.com",
+                "role": "CEO",
+                "createdAt": "25.12.2002",
+                "department": "Geschäftführung"
+            },
+            "company":{
+                "companyID": "00-12",
+                "companyName": "Sally Fashions",
+                "address": "Germany/Berlin",
+                "zipCode": 13555,
+                "city": "Berlin",
+                "street": "Breitbach Ufer",
+                "number": "6a",
+                "webpage": "www.sally-fashions.de"
+            },
+            "contact":{
+                "name": "Josh",
+                "surname": "Doe",
+                "phone": "030 - 391 72 35",
+                "email": "josh.doe@gmail.com",
+                "whatsUpNumber": "0176 - 101 80 593"
+            }
+        },
+        {
+            "customer":{
+                "customerID": "0011-5612",
+                "name": "Michaela",
+                "surname": "Hensel",
+                "phone": "030 - 391 72 25",
+                "email": "michaela.hensel@hotmail.com",
+                "role": "CEO",
+                "createdAt": "25.12.1977",
+                "department": "Geschäftführung"
+            },
+            "company":{
+                "companyID": "11-11-64",
+                "companyName": "New Fashions of Berlin",
+                "address": "Germany/Berlin",
+                "zipCode": 13376,
+                "city": "Berlin",
+                "street": "Calvin Str.",
+                "number": "25",
+                "webpage": "www.fashions-of-berlin.de"
+            },
+            "contact":{
+                "name": "Claudia",
+                "surname": "Hensel",
+                "phone": "030 - 391 72 35",
+                "email": "claudia@hotmail.com",
+                "whatsUpNumber": "0176 - 101 80 593"
+            }
+        },
+        {
+            "customer":{
+                "customerID": "967-0012",
+                "name": "Thorsten",
+                "surname": "Ditfe",
+                "phone": "030 - 393 78 77",
+                "email": "totte@t-online.de",
+                "role": "Druck",
+                "createdAt": "2.2.2022",
+                "department": "Abteilungsleiter"
+            },
+            "company":{
+                "companyID": "193-88-xy-z",
+                "companyName": "Flyeralarm",
+                "address": "Germany/Berlin",
+                "zipCode": 13376,
+                "city": "Berlin",
+                "street": "Turm Str.",
+                "number": "112",
+                "webpage": "www.lyeralarm.de"
+            },
+            "contact":{
+                "name": "Jürgen",
+                "surname": "Mann",
+                "phone": "0156 - 12 78 367",
+                "email": "juergen@flyeralarm.de",
+                "whatsUpNumber": "0156 - 12 78 367"
+            }
+        }
+    ]
+}

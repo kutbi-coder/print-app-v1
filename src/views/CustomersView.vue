@@ -1,15 +1,12 @@
-<script setup lang="ts">
-import {ref, computed, onMounted} from 'vue';
-import {v4 as uuidv4} from 'uuid';
-import {Url} from 'url';
-/* Import Customer Store & Components */
-import {CustomersStore} from '../stores/modules/customersStore';
-import CustomerComp from '../components/customers/CustomerComp.vue';
-import CompanyComp from '../components/customers/CompanyComp.vue';
-import ContactComp from '../components/customers/ContactComp.vue';
+<script lang="ts">
+import {ref, computed, onMounted, defineComponent} from 'vue';
+import {RouterLink, RouterView} from 'vue-router';
+/* Import CustomersStore & Components */
+import {useCustomersStore} from '../stores/modules/customersStore';
 
-//const emit = defineEmits(['updateCustomerData', 'submit'])
+import {HEADING, WARNING, INFO} from '../assets/js/.config.js';
 
+/*
 interface customerData {
     customerID: string;
     name: string;
@@ -37,10 +34,9 @@ interface customerData {
         webpage: string;
     };
     orders: [];
+    kunde: [];
+    loading: false;
 }
-
-const customerStore = CustomersStore();
-
 const customerData: customerData = {
     customerID: '',
     name: '',
@@ -68,55 +64,88 @@ const customerData: customerData = {
         webpage: '',
     },
     orders: [],
+    kunde: [],
+    loading: false,
 };
+*/
 
-onMounted(() => {
-    //console.clear();
-    console.log(
-        'CustomersView mounted(customersStore.$state)',
-        customerStore.$state,
-    ); // Proxy Object
-    /*
-    customerStore.setCustomerData({
-        companyID: 'Wather_001',
-        name: 'Walther',
-        surname: 'Mathau',
-    });
-    customerStore.$state.companyData.companyName =
-        'Walther Mathau Co-Operation';
-    */
-});
+interface Data {
+    count: number;
+    visible: boolean;
+}
 
-const handleUpdate = (data: any) => {
-    console.clear();
-    console.info('handleUpdate ...', data);
+export default {
+    components: {},
+    setup() {
+        const customersStore = useCustomersStore();
+        customersStore.getCustomers();
+        return {customersStore};
+    },
+    data(): Data {
+        return {
+            count: 0,
+            visible: false,
+        };
+    },
+    mounted() {
+        this.visible = true;
+        console.info('%cCustomersView mounted:', INFO);
+    },
+    methods: {
+        handleCustomer: () => {
+            console.clear();
+            console.info('%chandleCustomer ...', HEADING);
+        },
+    },
 };
 </script>
 
 <template>
     <!-- HEADER -->
     <header>
-        <h1>Customers</h1>
-        <h2>Kundendatenbank</h2>
-        <h3>Verwaltung der Kunden und Aufträge</h3>
+        <h1>Customers - Kundendatenbank</h1>
+        <h2>Verwaltung der Kunden und Aufträge</h2>
         <p>MongoDB erledigt das für dich</p>
     </header>
-    <!-- MAIN -->
-    <main class="bg-white mt-5 p-5">
-        <!-- updateCustomerData: @updateCustomerData="handleUpdate" -->
-        <CustomerComp />
-        <hr />
-        <CompanyComp />
-        <hr />
-        <ContactComp />
-        <!---->
-        <div data-role="confirm-all-data">
-            <button
-                @click="handleUpdate({msg: 'Here i am!'})"
-                class="bg-green-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded"
-            >
-                Bestätigen
-            </button>
+    <!-- Router-Link -->
+    <RouterLink
+        to="/customers-form"
+        class="bg-vue-green hover:bg-opacity-90 text-white px-4 py-2 rounded-lg font-bold shadow-sm transition"
+    >
+        + Neuen Kunden anlegen
+    </RouterLink>
+    <main>
+        <!-- loading -->
+        <div v-if="visible" class="customer-list">
+            <h2 class="text-slate-400 text-1xl">CustomersStore loading ...</h2>
+            <h3 class="text-slate-600 text-2xl">Kundenliste</h3>
+            <ul>
+                <li
+                    v-for="kunde in customersStore.kunden"
+                    class="text-2xl text-slate-500"
+                    @click="handleCustomer"
+                >
+                    CompanyName:
+                    <span class="text-2xl text-green-300">{{
+                        kunde.company.companyName
+                    }}</span
+                    ><br />
+                    CompanyId:
+                    <span class="text-1xl text-blue-300">{{
+                        kunde.company.companyID
+                    }}</span
+                    ><br />
+                    CustomerName:
+                    <span class="text-2xl text-blue-300">{{
+                        kunde.customer.name
+                    }}</span
+                    ><br />
+                    CustomerSurname:
+                    <span class="text-1xl text-blue-300">{{
+                        kunde.customer.surname
+                    }}</span>
+                </li>
+            </ul>
         </div>
     </main>
 </template>
@@ -141,5 +170,17 @@ hr {
 [data-role='confirm-all-data'] {
     text-align: end;
     margin: 1rem 1rem 0 0;
+}
+
+.customer-list ul li {
+    text-align: center;
+    border: 1.25px solid crimson;
+    border-radius: 11px;
+    padding: 1rem 0;
+    margin: 1rem 0;
+}
+
+.customer-list ul li:hover {
+    background-color: aliceblue;
 }
 </style>

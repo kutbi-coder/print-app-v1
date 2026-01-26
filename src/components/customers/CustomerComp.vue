@@ -86,7 +86,7 @@
 <script setup lang="ts">
 import {v4 as uuidv4} from 'uuid';
 import {ref, reactive, onMounted, onUpdated} from 'vue';
-import {CustomersStore} from '../../stores/modules/customersStore';
+import {useCustomersStore} from '../../stores/modules/customersStore';
 
 //const customersStore = CustomersStore()
 const emit = defineEmits(['updateCustomerData']);
@@ -108,12 +108,12 @@ const customerData = {
 const confirm = () => {
     console.clear();
     console.log(`Einträge bestätigt von ${customerData.name}!`);
-    CustomersStore().$state.customerData.customerID = uuidv4();
-    CustomersStore().$state.customerData.name = customerData.name;
-    CustomersStore().$state.customerData.surname = customerData.surname;
-    CustomersStore().$state.customerData.phone = customerData.phone;
+    useCustomersStore().$state.customerData.customerID = uuidv4();
+    useCustomersStore().$state.customerData.name = customerData.name;
+    useCustomersStore().$state.customerData.surname = customerData.surname;
+    useCustomersStore().$state.customerData.phone = customerData.phone;
 
-    console.info(CustomersStore().$state);
+    console.info(useCustomersStore().$state);
 };
 
 /*
