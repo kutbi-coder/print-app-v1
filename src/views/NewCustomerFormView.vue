@@ -23,11 +23,11 @@
 
 <script lang="ts">
 import {useRouter} from 'vue-router';
-import ContactComp from './ContactComp.vue';
-import CustomerComp from './CustomerComp.vue';
-import CompanyComp from './CompanyComp.vue';
-import {useCustomersStore} from '../../stores/modules/customersStore';
-import {HEADING, WARNING, INFO} from '../../assets/js/.config.js';
+import ContactComp from '@/components/customers/ContactComp.vue';
+import CustomerComp from '@/components/customers/CustomerComp.vue';
+import CompanyComp from '@/components/customers/CompanyComp.vue';
+import {useCustomersStore} from '../stores/modules/customersStore';
+import {HEADING, WARNING, INFO} from '../assets/js/.config.js';
 
 export default {
     components: {ContactComp, CustomerComp, CompanyComp},

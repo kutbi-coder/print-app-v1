@@ -1,5 +1,17 @@
 {
+  "files": [],
+  "references": [
+      {
+        "path": "./tsconfig.app.json"
+      },
+      {
+        "path": "./tsconfig.node.json"
+      }
+  ],
   "compilerOptions": {
+    "allowJs": true,
+    "allowSyntheticDefaultImports": true,
+    "baseUrl": ".",
     "target": "es6",
     "module": "es2022", // "module": "commonjs" "es2022",
     "strict": true,
@@ -8,21 +20,22 @@
     "composite": true,
     "declaration": true,
     "declarationMap": true,
-    "noImplicitAny": false
+    "noImplicitAny": false,
+    "emitDeclarationOnly": true, // use this field instead of "noEmit"
   },
   "include": ["src/**/*"],
-  "exclude": ["node_modules"],  // "**/*.spec.ts"
+  "exclude": ["node_modules"]  // , "**/*.spec.ts"
 
 }
 
 /* more options
-"files": [],
-"references": [
-{
-      "path": "./tsconfig.app.json"
-    },
-    {
-      "path": "./tsconfig.node.json"
-    }
-  ],
+  "files": [],
+  "references": [
+      {
+        "path": "./tsconfig.app.json"
+      },
+      {
+        "path": "./tsconfig.node.json"
+      }
+    ]
 */
