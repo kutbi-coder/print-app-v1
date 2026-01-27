@@ -1,10 +1,11 @@
 <script setup lang="">
 import {RouterLink, RouterView} from 'vue-router';
 import {computed, ref, onMounted} from 'vue';
-import {Store} from '../stores/Store.js';
+import {useStore} from '../stores/Store.js';
 import {ERROR, HEADING, INFO, SUCCESS, WARNING} from '../assets/js/.config.js';
+//import {orderStore} from '../stores/modules/orderStore';
 //ref[({ customer: 'Müller' }, { customer: 'Walther' })]
-const orderStore = Store();
+const orderStore = useStore();
 
 const inProductionCount = computed(
     () => orderStore.items.filter((o) => o.status === 'Druck').length,

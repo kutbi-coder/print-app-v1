@@ -5,7 +5,7 @@ import { CVSStore } from './modules/canvasStore';
 import { handleEmployees } from './modules/employeesStore';
 import { orderStore } from './modules/orderStore';
 
-export const Store = defineStore('store', () => {
+export const useStore = defineStore('store', () => {
     const count = ref(0);
     const items = ref([]);
 

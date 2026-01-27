@@ -4,7 +4,7 @@
       "./**/*"
     ],
   "exclude": ["src/**/__tests__/*", "./plugins/**/*",
-        "./typings/**/*",
+        "src/assets/**/*",
         "./public/**/*" ],      // This is what fixed it!
   "compilerOptions": {
     "outDir": "./dist",

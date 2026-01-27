@@ -1,6 +1,5 @@
 import { createRouter, createWebHistory } from 'vue-router';
 
-import DashboardView from '@/views/DashboardView.vue';
 //import CustomersView from '@/views/CustomersView.vue';
 import EmployeesView from '@/views/EmployeesView.vue';
 
@@ -10,7 +9,7 @@ const router = createRouter({
         {
             path: '/',
             name: 'dashboard',
-            component: DashboardView,
+            component: () => import('@/views/DashboardView.vue'),
         },
         {
             path: '/neu',
@@ -19,11 +18,6 @@ const router = createRouter({
             // this generates a separate chunk (About.[hash].js) for this route
             // which is lazy-loaded when the route is visited.
             component: () => import('@/views/NewOrderView.vue'),
-        },
-        {
-            path: '/employees',
-            name: 'employees',
-            component: EmployeesView,
         },
         {
             path: '/customers',
@@ -40,6 +34,11 @@ const router = createRouter({
             // this generates a separate chunk (About.[hash].js) for this route
             // which is lazy-loaded when the route is visited.
             component: () => import('@/views//NewCustomerFormView.vue'),
+        },
+        {
+            path: '/employees',
+            name: 'employees',
+            component: EmployeesView,
         },
     ],
 });

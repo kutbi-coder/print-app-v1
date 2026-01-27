@@ -10,9 +10,9 @@ import LogoComp from './components/logo/LogoComp.vue';
         <nav class="main-nav">
             <div class="nav-links">
                 <RouterLink to="/">Dashboard</RouterLink>
+                <RouterLink to="/customers">Customers</RouterLink>
                 <RouterLink to="/neu">New Order</RouterLink>
                 <RouterLink to="/employees">Employees</RouterLink>
-                <RouterLink to="/customers">Customers</RouterLink>
             </div>
 
             <div class="user-status">
@@ -27,13 +27,24 @@ import LogoComp from './components/logo/LogoComp.vue';
         <footer>
             <ul>
                 <li>
-                    <a href="" title="Hinweise und Tipps"
+                    <a
+                        href="https://v3.cli.vuejs.org/config/#lintonsave"
+                        title="Hinweise und Tipps zu Vue CLI 2/3"
                         >Hinweise und Tipps zu Vue 2 und 3</a
                     >
                 </li>
                 <li>
-                    <a href="" title="Hinweise und Tipps"
-                        >Hinweise und Tipps zu TypeScript</a
+                    <a
+                        href="https://www.acciyo.com/de/pinia-vue-js-state-management-der-ultimative-guide-fur-einfache-und-modulare-stores/"
+                        title="Hinweise und Tipps zu Pinia"
+                        >Pinia States</a
+                    >
+                </li>
+                <li>
+                    <a
+                        href="https://stackoverflow.com/questions/78114219/property-env-does-not-exist-on-type-importmeta-ts2339"
+                        title="TypeScript "
+                        >TypeScript ENV Error</a
                     >
                 </li>
             </ul>

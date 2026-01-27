@@ -17,7 +17,6 @@
     "strict": true,
     "esModuleInterop": true,
     "ignoreDeprecations": "6.0",
-    "composite": true,
     "declaration": true,
     "declarationMap": true,
     "noImplicitAny": false,
@@ -29,6 +28,7 @@
 }
 
 /* more options
+  "composite": false,   // removed: Fehler! Die .config.js-Datei(Pfad) wird nicht erkannt (TS)
   "files": [],
   "references": [
       {

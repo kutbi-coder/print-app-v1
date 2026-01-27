@@ -27,7 +27,7 @@
 
 <script setup lang="ts">
 import {ref, onMounted, onUpdated} from 'vue';
-import {Store} from '../../stores/Store';
+import {useStore} from '../../stores/Store';
 
 //const MainStore: any = ()
 const cvs: any = ref(null);
@@ -133,7 +133,7 @@ const storeJpeg = () => {
         quality: 0.8,
     });
 
-    console.log(JpegURL, skizze, Store);
+    console.log(JpegURL, skizze, useStore);
 };
 
 /** Lifehook onMounted

@@ -89,7 +89,7 @@ let sig = reactive({});
 onMounted(() => {
     //console.clear()
     console.log('%cNewOrderView mounted ...', HEADING);
-    //console.info('Letzter Kunde: ', form);
+    console.info('Letzter Kunde: ', form);
 });
 
 // Handling Submit: Calls orderStore.createOrder()

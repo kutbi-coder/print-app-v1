@@ -61,9 +61,9 @@
 
 <script setup lang="ts">
 import {onMounted, onUpdated, reactive, ref} from 'vue';
-import {Store} from '../../stores/Store';
+import {useStore} from '../../stores/Store';
 
-const store = Store();
+const store = useStore();
 const cvsEmployee: any = ref(null);
 const cvsCustomer: any = ref(null);
 let ctxEmployee: any = ref(null);
