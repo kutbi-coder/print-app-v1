@@ -2,14 +2,14 @@ import { defineStore } from 'pinia';
 import { computed, ref } from 'vue';
 
 import { CVSStore } from './modules/canvasStore';
-import { handleEmployees } from './modules/employeesStore';
+import { useEmployeesStore } from './modules/employeesStore';
 import { orderStore } from './modules/orderStore';
 
 export const useStore = defineStore('store', () => {
     const count = ref(0);
     const items = ref([]);
 
-    const Employees = handleEmployees();
+    //const Employees = handleEmployees();
     const Order = orderStore();
     const CVSData = CVSStore();
 
@@ -33,7 +33,7 @@ export const useStore = defineStore('store', () => {
         obj.id = '_' + obj.customer + '_' + ++obj.id;
         obj.status = 'Auftragsannahme: ';
         obj.createdAt = Date.now();
-        obj.emloyeeId = Employees.getEmployeeId('buero-001');
+
         obj.employeeJpeg = null;
         obj.customerJpeg = null;
         obj.skizzeJpeg = null; //CVSData;

@@ -3,7 +3,6 @@
  */
 import { stat } from 'fs';
 import { defineStore } from 'pinia';
-import { Url } from 'url';
 import { v4 as uuidv4 } from 'uuid';
 import { computed, ref } from 'vue';
 
