@@ -3,8 +3,10 @@ import {ref, computed, onMounted} from 'vue';
 import {HEADING, WARNING, INFO} from '../assets/js/.config.js';
 import EmployeesDetails from '../components/employees/EmployeesDetails.vue';
 import {useEmployeesStore} from '../stores/modules/employeesStore.js';
+import EmployeeForm from '../components/employees/EmployeeForm.vue';
+
 export default {
-    components: {EmployeesDetails},
+    components: {EmployeesDetails, EmployeeForm},
     setup() {
         const employeesStore = useEmployeesStore();
         employeesStore.getEmployees();
@@ -50,33 +52,47 @@ export default {
     <main class="space-y-8 my-5">
         <nav class="inline-flex">
             <button
-                class="bg-gray-300 hover:bg-gray-400 text-gray-800 font-bold py-2 px-4 rounded-l"
+                class="bg-gray-300 hover:bg-red-400 text-red-800 font-bold py-2 px-4 rounded-l"
                 @click="filter = 'all'"
                 :class="filter === 'all' ? 'active' : 'notActive'"
             >
                 Alle Mitarbeiter
             </button>
             <button
-                class="bg-gray-300 hover:bg-gray-400 text-gray-800 font-bold py-2 px-4 rounded-r"
+                class="bg-gray-300 hover:bg-gray-400 text-gray-800 font-bold py-2 px-4"
                 @click="filter = 'favs'"
                 :class="filter === 'favs' ? 'loading' : 'notActive'"
             >
                 Aktive Mitarbeiter (favs, loggedIn)
             </button>
+            <button
+                class="bg-gray-300 hover:bg-gray-400 text-gray-800 font-bold py-2 px-4 rounded-r"
+                @click="filter = 'newEmployee'"
+                :class="filter === 'newEmployee' ? 'newEmployee' : 'notActive'"
+            >
+                Neuen Mitarbeiter anlegen
+            </button>
         </nav>
 
+        <!-- Add New Employee Form -->
+        <div class="" v-if="filter === 'newEmployee'">
+            <EmployeeForm />
+        </div>
+        <!-- All Employees-->
         <div class="my-3" v-if="filter === 'all'">
+            <p>Anzahl der Mitarbeiter ist: {{ employeesStore.totalCount }}</p>
             <div
                 v-for="mitarbeiter in employeesStore.mitarbeiter"
                 class="bg-blue-100 p-2 rounded-xl shadow-sm border border-gray-100 border-l-4 border-l-red-400 my-5"
                 @click=""
-                :id="`${mitarbeiter['id']}`"
+                :id="mitarbeiter.id"
             >
                 <EmployeesDetails :mitarbeiter="mitarbeiter" :emps />
             </div>
         </div>
-
+        <!-- Favorite Employee -->
         <div class="" v-if="filter === 'favs'">
+            <p>Anzahl der Mitarbeiter ist: {{ employeesStore.favCount }}</p>
             <div
                 v-for="mitarbeiter in employeesStore.getEmployeeFavs"
                 class="bg-green-100 p-2 rounded-xl shadow-sm border border-gray-100 border-l-4 border-l-red-400 my-5"
@@ -119,5 +135,15 @@ img {
 .notActive {
     background-color: black;
     color: white;
+}
+
+.notActive:hover {
+    background-color: crimson;
+    color: white;
+}
+
+.newEmployee {
+    background-color: aliceblue;
+    color: crimson;
 }
 </style>

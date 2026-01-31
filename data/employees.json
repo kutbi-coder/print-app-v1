@@ -7,9 +7,10 @@
         "mobile": "0177 - 23 4343 89",
         "email": "john.doe@duruprint.de",
         "role": "Student/Auszubildnener 3.Lehrjahr",
-        "image": "@/assets/images/.png",
+        "image": "../src/assets/images/Avatar-Employee-Green.png",
         "company_since": "1.10.2024",
         "isLoggedId": false,
+        "favs": false,
         "private": {
             "address":  {
                 "country": "Germany",
@@ -31,9 +32,10 @@
         "mobile": "0177 - 23 4343 89",
         "email": "fuat.tuncer@duruprint.de",
         "role": "CEO - Geschäftsführer",
-        "image": "@/assets/images/.png",
+        "image": "../src/assets/images/Avatar-Employee-Green.png",
         "company_since": "12.1.1986",
         "isLoggedId": false,
+        "favs": true,
         "private":{
             "address":  {
                 "country": "Germany",
@@ -55,9 +57,10 @@
         "mobile": "0177 - 23 4343 89",
         "email": "tahsin.baskan@duruprint.de",
         "role": "Designer - Creative Producer",
-        "image": "@/assets/images/.png",
+        "image": "../src/assets/images/man-avatar.png",
         "createdAt": "",
         "isLoggedId": false,
+        "favs": true,
         "private": {
             "address":  {
                 "country": "Germany",
@@ -80,9 +83,10 @@
         "mobile": "0177 - 23 4343 89",
         "email": "hakan.bilir@duruprint.de",
         "role": "Druckereimeister",
-        "image": "@/assets/images/.png",
+        "image": "../src/assets/images/Avatar-Employee-Green.png",
         "company_since": "1.1.1990",
         "isLoggedId": false,
+        "favs": true,
         "private": {
             "address":  {
                 "country": "Germany",
@@ -97,5 +101,4 @@
         },
         "any": []
     }
-
-]
+  ]

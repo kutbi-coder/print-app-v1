@@ -27,10 +27,15 @@
                 height="auto"
             />
             <div class="icons" data-role="icons">
-                <i class="material-icons block m-1 p-2 hover:text-red-700"
+                <i
+                    class="material-icons block m-1 p-2 hover:text-red-700"
+                    @click="employeeStore.deleteEmployee(mitarbeiter.id)"
                     >delete</i
                 >
-                <i class="material-icons block m-1 p-2 hover:text-green-400"
+                <i
+                    class="material-icons block m-1 p-2 hover:text-green-400"
+                    :class="{active: mitarbeiter.favs}"
+                    @click="employeeStore.toggleFav(mitarbeiter.id)"
                     >favorite</i
                 >
             </div>
@@ -41,6 +46,7 @@
 <script lang="js">
 import {ref, computed, defineProps} from 'vue';
 import {HEADING, WARNING, INFO} from '../../assets/js/.config.js';
+import {useEmployeesStore} from '../../stores/modules/employeesStore.js';
 
 export default {
     props: ['mitarbeiter', 'emps', 'filter'],
@@ -51,10 +57,8 @@ export default {
         },
     },
     setup() {
-        const arr = ref([]);
-        //const activeEmployee = ref(null);
-
-        return {arr};
+        const employeeStore = useEmployeesStore();
+        return {employeeStore};
     },
     data() {
         return {
@@ -97,6 +101,11 @@ img {
 [data-role='icons'] i {
     margin-left: 0.5rem;
     font-size: 24pt;
+}
+.active {
+    background-color: rgba(100, 100, 100, 0.5);
+    border-radius: 11px;
+    color: crimson;
 }
 </style>
 
