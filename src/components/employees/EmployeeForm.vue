@@ -92,7 +92,7 @@
                         Telefon:{{ newEmployeeTelefon }}
                     </p>
                 </label>
-                <!-- newEmployeeRole -->
+                <!-- newEmployeeEmail -->
                 <label
                     class="block uppercase tracking-wide text-gray-700 text-xs font-bold mb-2"
                     for="email"
@@ -106,7 +106,7 @@
                         v-model="newEmployeeEmail"
                     />
                     <p class="text-1xl text-red-300">
-                        Email: {{ newEmployeeRole }}
+                        Email: {{ newEmployeeEmail }}
                     </p>
                 </label>
             </div>
@@ -123,10 +123,10 @@
                         name="whatsup"
                         id="whatsup"
                         placeholder="0156 - 12 34 45"
-                        v-model="newEmployeeWhatsup"
+                        v-model="newEmployeeCity"
                     />
                     <p class="text-1xl text-red-300">
-                        City/Stadt: {{ newEmployeeWhatsup }}
+                        City/Stadt: {{ newEmployeeCity }}
                     </p>
                 </label>
                 <!-- newEmployeeZipCode -->
@@ -140,10 +140,10 @@
                         name="zip"
                         id="zip"
                         placeholder="13355"
-                        v-model="newEmployeeTelefon"
+                        v-model="newEmployeeZipCode"
                     />
                     <p class="text-1xl text-red-300">
-                        PLZ: {{ newEmployeeTelefon }}
+                        PLZ: {{ newEmployeeZipCode }}
                     </p>
                 </label>
                 <!-- Straße und Hausnr.-->
@@ -159,10 +159,10 @@
                             name="street"
                             id="street"
                             placeholder="Turmstr."
-                            v-model="newEmployeeEmail"
+                            v-model="newEmployeeStreet"
                         />
                         <p class="text-1xl text-red-300">
-                            Street: {{ newEmployeeRole }}
+                            Street: {{ newEmployeeStreet }}
                         </p>
                     </label>
                     <!-- newEmployeeNumber -->
@@ -176,10 +176,10 @@
                             name="number"
                             id="number"
                             placeholder="142a"
-                            v-model="newEmployeeTelefon"
+                            v-model="newEmployeeNumber"
                         />
                         <p class="text-1xl text-red-300">
-                            PLZ: {{ newEmployeeTelefon }}
+                            PLZ: {{ newEmployeeNumber }}
                         </p>
                     </label>
                 </div>
@@ -293,7 +293,13 @@ export default {
         const newEmployeeWhatsup = ref('');
         const newEmployeeTelefon = ref('');
         const newEmployeeEmail = ref('');
-        const defaultImgPath = '../src/assets/images/man-avatar.png';
+        const defaultImgPathMen = '../src/assets/images/man-avatar.png';
+        const defaultImgPathWomen = '../src/assets/images/man-avatar.png';
+        const newEmployeeCity = ref('');
+        const newEmployeeZipCode = ref('');
+        const newEmployeeStreet = ref('');
+        const newEmployeeNumber = ref('');
+        const newEmployeeGender = ref('men');
 
         const handleSubmit = () => {
             console.clear();
@@ -305,10 +311,19 @@ export default {
                 email: newEmployeeEmail.value,
                 phone: newEmployeeTelefon.value,
                 mobile: newEmployeeWhatsup.value,
-                image: defaultImgPath,
+                image: defaultImgPathMen,
                 isLogged: true,
                 favs: false,
                 company_since: new Date().toISOString().slice(0, 10),
+                private: {
+                    address: {
+                        country: 'Germany',
+                        zipCode: newEmployeeZipCode.value,
+                        city: newEmployeeCity.value,
+                        street: newEmployeeStreet.value,
+                        number: newEmployeeNumber.value,
+                    },
+                },
             };
             console.info('handleSubmit ...');
             if (newEmployeeName.value.length > 0) {
@@ -333,7 +348,12 @@ export default {
             newEmployeeWhatsup,
             newEmployeeTelefon,
             newEmployeeEmail,
-            defaultImgPath,
+            defaultImgPathMen,
+            newEmployeeCity,
+            newEmployeeZipCode,
+            newEmployeeGender,
+            newEmployeeStreet,
+            newEmployeeNumber,
             handleSubmit,
         };
     },

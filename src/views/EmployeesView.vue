@@ -9,14 +9,16 @@ export default {
     components: {EmployeesDetails, EmployeeForm},
     setup() {
         const employeesStore = useEmployeesStore();
-        employeesStore.getEmployees();
+        employeesStore.fetchEmployees();
+        /*
         const emps: any = ref([
             {id: '001', name: 'Joshi', position: 'CEO'},
             {id: '002', name: 'Susi', position: 'Vice-President'},
         ]);
+        */
         const filter = ref('all');
 
-        return {employeesStore, emps, filter};
+        return {employeesStore, filter};
     },
     data() {
         return {
@@ -26,7 +28,7 @@ export default {
         };
     },
     methods: {
-        selectEmployee(event) {
+        selectEmployee(event: any) {
             console.clear();
             let id = event.currentTarget.id;
             console.info('selectEmployee ...', id);
@@ -34,8 +36,7 @@ export default {
     },
     mounted() {
         console.log('%cEmployeesView mounted ...', HEADING);
-        //this.emps.push(this.mitarbeiter);
-        console.log('Mitarbeiter(emps):', this.emps);
+        console.log(this.mitarbeiter);
     },
 };
 </script>
@@ -87,7 +88,7 @@ export default {
                 @click=""
                 :id="mitarbeiter.id"
             >
-                <EmployeesDetails :mitarbeiter="mitarbeiter" :emps />
+                <EmployeesDetails :mitarbeiter="mitarbeiter" />
             </div>
         </div>
         <!-- Favorite Employee -->
@@ -99,7 +100,7 @@ export default {
                 @click=""
                 :id="`${mitarbeiter['id']}`"
             >
-                <EmployeesDetails :mitarbeiter="mitarbeiter" :emps />
+                <EmployeesDetails :mitarbeiter="mitarbeiter" />
             </div>
         </div>
     </main>

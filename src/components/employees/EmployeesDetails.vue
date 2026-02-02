@@ -49,11 +49,11 @@ import {HEADING, WARNING, INFO} from '../../assets/js/.config.js';
 import {useEmployeesStore} from '../../stores/modules/employeesStore.js';
 
 export default {
-    props: ['mitarbeiter', 'emps', 'filter'],
+    props: ['mitarbeiter', 'filter'],
     computed: {
-        getEmps() {
+        getMitarbeiter() {
             //console.info('getEmps(props):', this.emps);
-            return this.emps;
+            return this.mitarbeiter;
         },
     },
     setup() {
@@ -62,26 +62,14 @@ export default {
     },
     data() {
         return {
-            emp: {
-                id: 'buero-001',
-                arr: {},
-                loading: [],
-                active: false,
-                employees: [],
-            },
+            employees: [],
         };
     },
     methods: {},
     mounted() {
         console.log('%cEmployeeDetails mounted ...', HEADING);
-        this.employees = this.getEmps;
-        // Computed properties - comes from parent component
-        /*console.log(
-            this.getEmps[0].id,
-            this.getEmps[0].name,
-            this.getEmps[0].position,
-            this.employees,
-        );*/
+        this.employees = this.getMitarbeiter;
+        console.log(this.mitarbeiter);
     },
     updated() {
         console.info('%cUpdated EmployeesDetails ...', INFO);
