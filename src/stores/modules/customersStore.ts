@@ -1,7 +1,6 @@
 /**
  * Customers Data Store
  */
-import { stat } from 'fs';
 import { defineStore } from 'pinia';
 import { v4 as uuidv4 } from 'uuid';
 import { computed, ref } from 'vue';
@@ -12,12 +11,10 @@ interface CustomersData {
 }
 
 export const useCustomersStore = defineStore('customersStore', {
-    state: (): CustomersData => {
-        return {
-            kunden: [],
-            loading: false,
-        };
-    },
+    state: (): CustomersData => ({
+        kunden: [],
+        loading: false,
+    }),
     getters: {
         getCustomerById: (state: any) => state.companyID,
         getCustomerByName(state: any) {
@@ -30,16 +27,14 @@ export const useCustomersStore = defineStore('customersStore', {
         },
     },
     actions: {
-        async getCustomers() {
+        async fetchCustomers() {
             this.loading = true;
             const res = await fetch('http://localhost:3000/kunden');
-            const data = await res.json();
-
-            this.kunden = data;
+            this.kunden = await res.json();
             this.loading = false;
         },
         setCustomerData(CustomersData: any) {
-            this.$state = CustomersData;
+            this.state = CustomersData;
         },
     },
 });

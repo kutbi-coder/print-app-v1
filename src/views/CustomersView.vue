@@ -3,8 +3,8 @@ import {ref, computed, onMounted, defineComponent} from 'vue';
 import {RouterLink, RouterView} from 'vue-router';
 /* Import CustomersStore & Components */
 import {useCustomersStore} from '../stores/modules/customersStore';
-
 import {HEADING, WARNING, INFO} from '../assets/js/.config.js';
+import ContactComp from '../components/customers/ContactComp.vue';
 
 /*
 interface customerData {
@@ -70,26 +70,34 @@ const customerData: customerData = {
 */
 
 interface Data {
+    kunden: [];
     count: number;
     visible: boolean;
 }
 
 export default {
-    components: {},
-    setup() {
+    components: {ContactComp},
+    setup(props, ctx) {
         const customersStore = useCustomersStore();
-        customersStore.getCustomers();
-        return {customersStore};
+        customersStore.fetchCustomers();
+        const filter = 'all';
+        //console.log(props);
+        return {customersStore, filter};
     },
     data(): Data {
         return {
+            kunden: [],
             count: 0,
             visible: false,
         };
     },
     mounted() {
+        //console.clear();
         this.visible = true;
+
         console.info('%cCustomersView mounted:', INFO);
+
+        //console.log('Kunden: ', this.kunden, this.visible);
     },
     methods: {
         handleCustomer: () => {
@@ -116,6 +124,8 @@ export default {
     </RouterLink>
     <main>
         <!-- loading -->
+
+        <!-- -->
         <div v-if="visible" class="customer-list">
             <h2 class="text-slate-400 text-1xl">CustomersStore loading ...</h2>
             <h3 class="text-slate-600 text-2xl">Kundenliste</h3>

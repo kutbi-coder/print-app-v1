@@ -124,9 +124,9 @@ import {
     HINWEIS,
 } from '../../assets/js/.config.js';
 import {ref, reactive, onMounted} from 'vue';
-import {CustomersStore} from '../../stores/modules/customersStore';
+import {useCustomersStore} from '../../stores/modules/customersStore';
 
-//const companyData = CustomersStore()
+const companyData = useCustomersStore();
 
 export default {
     emits: ['updateCompanyData'],

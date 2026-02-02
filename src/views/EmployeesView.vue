@@ -10,12 +10,7 @@ export default {
     setup() {
         const employeesStore = useEmployeesStore();
         employeesStore.fetchEmployees();
-        /*
-        const emps: any = ref([
-            {id: '001', name: 'Joshi', position: 'CEO'},
-            {id: '002', name: 'Susi', position: 'Vice-President'},
-        ]);
-        */
+
         const filter = ref('all');
 
         return {employeesStore, filter};
@@ -35,8 +30,8 @@ export default {
         },
     },
     mounted() {
+        console.clear();
         console.log('%cEmployeesView mounted ...', HEADING);
-        console.log(this.mitarbeiter);
     },
 };
 </script>

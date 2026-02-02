@@ -69,7 +69,7 @@ export default {
     mounted() {
         console.log('%cEmployeeDetails mounted ...', HEADING);
         this.employees = this.getMitarbeiter;
-        console.log(this.mitarbeiter);
+        //console.log(this.mitarbeiter);
     },
     updated() {
         console.info('%cUpdated EmployeesDetails ...', INFO);

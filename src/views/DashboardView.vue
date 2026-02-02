@@ -24,6 +24,7 @@ const getStatusStyle = (status) => {
 };
 
 onMounted(() => {
+    console.clear();
     console.info('%cDashboard mounted ...', HEADING);
 });
 </script>

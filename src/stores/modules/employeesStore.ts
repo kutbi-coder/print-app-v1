@@ -34,8 +34,6 @@ export const useEmployeesStore = defineStore('employees', {
             this.loading = true;
             const res = await fetch('http://localhost:3000/mitarbeiter');
             this.mitarbeiter = await res.json();
-
-            //this.mitarbeiter = data;
             this.loading = false;
         },
         async addNewEmployee(mitarbeiter: any) {

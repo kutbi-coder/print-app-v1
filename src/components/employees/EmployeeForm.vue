@@ -122,7 +122,7 @@
                         type="text"
                         name="whatsup"
                         id="whatsup"
-                        placeholder="0156 - 12 34 45"
+                        placeholder="Berlin"
                         v-model="newEmployeeCity"
                     />
                     <p class="text-1xl text-red-300">
@@ -200,6 +200,7 @@
                             type="radio"
                             class="peer h-5 w-5 cursor-pointer appearance-none rounded-full border border-slate-300 checked:border-slate-400 transition-all"
                             id="men"
+                            checked=""
                         />
                         <span
                             class="absolute bg-slate-800 w-3 h-3 rounded-full opacity-0 peer-checked:opacity-100 transition-opacity duration-200 top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2"
@@ -223,7 +224,6 @@
                             type="radio"
                             class="peer h-5 w-5 cursor-pointer appearance-none rounded-full border border-slate-300 checked:border-slate-400 transition-all"
                             id="female"
-                            checked=""
                         />
                         <span
                             class="absolute bg-slate-800 w-3 h-3 rounded-full opacity-0 peer-checked:opacity-100 transition-opacity duration-200 top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2"
@@ -234,30 +234,6 @@
                         class="ml-2 text-slate-600 cursor-pointer text-sm"
                         for="female"
                         >Female</label
-                    >
-                </div>
-
-                <div class="inline-flex items-center mx-3">
-                    <label
-                        class="relative flex items-center cursor-pointer"
-                        for="divers"
-                    >
-                        <input
-                            name="gender"
-                            type="radio"
-                            class="peer h-5 w-5 cursor-pointer appearance-none rounded-full border border-slate-300 checked:border-slate-400 transition-all"
-                            id="divers"
-                            checked=""
-                        />
-                        <span
-                            class="absolute bg-slate-800 w-3 h-3 rounded-full opacity-0 peer-checked:opacity-100 transition-opacity duration-200 top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2"
-                        >
-                        </span>
-                    </label>
-                    <label
-                        class="ml-2 text-slate-600 cursor-pointer text-sm"
-                        for="divers"
-                        >Divers</label
                     >
                 </div>
             </div>
@@ -293,9 +269,9 @@ export default {
         const newEmployeeWhatsup = ref('');
         const newEmployeeTelefon = ref('');
         const newEmployeeEmail = ref('');
-        const defaultImgPathMen = '../src/assets/images/man-avatar.png';
-        const defaultImgPathWomen = '../src/assets/images/man-avatar.png';
-        const newEmployeeCity = ref('');
+        const defaultImgPathMen = '../src/assets/images/Avatar_Michael.png';
+        const defaultImgPathWomen = '../src/assets/images/FaceWoman.png';
+        const newEmployeeCity = ref('Berlin');
         const newEmployeeZipCode = ref('');
         const newEmployeeStreet = ref('');
         const newEmployeeNumber = ref('');
@@ -349,6 +325,7 @@ export default {
             newEmployeeTelefon,
             newEmployeeEmail,
             defaultImgPathMen,
+            defaultImgPathWomen,
             newEmployeeCity,
             newEmployeeZipCode,
             newEmployeeGender,
@@ -358,14 +335,7 @@ export default {
         };
     },
     data() {
-        return {
-            name: '',
-            surname: '',
-            role: '',
-            id: Math.floor(Math.random() * 100),
-            isLogged: false,
-            isFavs: false,
-        };
+        return {};
     },
 };
 </script>
