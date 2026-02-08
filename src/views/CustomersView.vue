@@ -100,9 +100,9 @@ export default {
         //console.log('Kunden: ', this.kunden, this.visible);
     },
     methods: {
-        handleCustomer: () => {
+        handleCustomer: (msg: string) => {
             console.clear();
-            console.info('%chandleCustomer ...', HEADING);
+            console.info('%chandleCustomer ...', HEADING, msg);
         },
     },
 };
@@ -129,17 +129,95 @@ export default {
         <div v-if="visible" class="customer-list">
             <h2 class="text-slate-400 text-1xl">CustomersStore loading ...</h2>
             <h3 class="text-slate-600 text-2xl">Kundenliste</h3>
-            <ul>
+            <ul
+                class="grid grid-cols-1 xl:grid-cols-3 gap-y-10 gap-x-4 items-start p-8"
+            >
                 <li
+                    class="relative flex flex-col sm:flex-row xl:flex-col items-start p-2"
                     v-for="kunde in customersStore.kunden"
-                    class="text-2xl text-slate-500"
-                    @click="handleCustomer"
+                >
+                    <div class="order-1 sm:ml-4 xl:ml-0 p-2">
+                        <h3 class="mb-1 text-slate-900 font-semibold">
+                            <span
+                                class="text-2xl mb-1 block leading-6 text-indigo-700"
+                                >{{ kunde.company.companyName }}</span
+                            >Wilkommen ...
+                        </h3>
+                        <!-- Kundendaten -->
+                        <div class="prose prose-slate prose-sm text-slate-600">
+                            <p>
+                                Kunde:
+                                <span class="text-2xl text-blue-500"
+                                    >{{ kunde.customer.name }},
+                                    {{ kunde.customer.surname }}</span
+                                ><br />
+                                <span class="text-1xl text-slate-300"
+                                    >{{ kunde.customer.phone }} </span
+                                ><br />
+                                <span class="text-1xl text-slate-300">{{
+                                    kunde.customer.email
+                                }}</span>
+                            </p>
+                        </div>
+                        <!-- Kontaktdaten -->
+                        <div class="prose prose-slate prose-sm text-slate-600">
+                            <p>
+                                Kontaktpersonendaten:
+                                <span class="text-2xl text-green-300"
+                                    >{{ kunde.contact.name }},
+                                    {{ kunde.contact.surname }}</span
+                                ><br />
+                                <span class="text-1xl text-slate-300"
+                                    >{{ kunde.contact.phone }} </span
+                                ><br />
+                                <span class="text-1xl text-slate-300">{{
+                                    kunde.contact.email
+                                }}</span>
+                            </p>
+                        </div>
+                        <a
+                            class="group inline-flex items-center h-9 rounded-full text-sm font-semibold whitespace-nowrap px-3 focus:outline-none focus:ring-2 bg-slate-100 text-slate-700 hover:bg-slate-200 hover:text-slate-900 focus:ring-slate-500 mt-6"
+                            href="#"
+                        >
+                            More details ...
+                            <svg
+                                class="overflow-visible ml-3 text-slate-300 group-hover:text-slate-400"
+                                width="3"
+                                height="6"
+                                viewBox="0 0 3 6"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="2"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                            >
+                                <path d="M0 0L3 3L0 6"></path>
+                            </svg>
+
+                            <span class="sr-only"
+                                >Complete Company and Contact details ...</span
+                            >
+                        </a>
+                    </div>
+                    <div
+                        class="m-auto shadow-md rounded-lg bg-slate-50 w-full sm:w-[15rem] sm:mb-0 xl:mb-6 xl:w-[17rem]"
+                    >
+                        <h3>{{ kunde.company.companyName }}</h3>
+                        <img
+                            :src="kunde.company.logo"
+                            alt="Comapny Logo"
+                            class=""
+                            width="1216"
+                            height="640"
+                        />
+                    </div>
+                </li>
+                <!--
+                <li
+                    class="relative flex flex-col sm:flex-row xl:flex-col items-start text-2xl text-slate-500"
                 >
                     CompanyName:
-                    <span class="text-2xl text-green-300">{{
-                        kunde.company.companyName
-                    }}</span
-                    ><br />
+                    <br />
                     CompanyId:
                     <span class="text-1xl text-blue-300">{{
                         kunde.company.companyID
@@ -154,7 +232,21 @@ export default {
                     <span class="text-1xl text-blue-300">{{
                         kunde.customer.surname
                     }}</span>
+                    <div class="icons" data-role="icons">
+                        <i
+                            class="material-icons block m-1 p-2 hover:text-red-700"
+                            @click="handleCustomer('message ... delete')"
+                            >delete</i
+                        >
+                        <i
+                            class="material-icons block m-1 p-2 hover:text-green-400"
+                            :class="{active: ''}"
+                            @click="handleCustomer('favs ... or not?')"
+                            >favorite</i
+                        >
+                    </div>
                 </li>
+                -->
             </ul>
         </div>
     </main>
@@ -184,7 +276,7 @@ hr {
 
 .customer-list ul li {
     text-align: center;
-    border: 1.25px solid crimson;
+    border: 1.25px solid rgba(210, 210, 223, 0.8);
     border-radius: 11px;
     padding: 1rem 0;
     margin: 1rem 0;

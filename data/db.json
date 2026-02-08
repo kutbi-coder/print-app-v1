@@ -19,13 +19,14 @@
         "city": "Berlin",
         "street": "Hüttenstr.",
         "number": "124",
-        "webpage": "www.super-doener.de"
+        "webpage": "www.super-doener.de",
+        "logo": "src/assets/images/company_logos/business-logo.jpg"
       },
       "contact": {
-        "name": "Josh",
-        "surname": "Doe",
-        "phone": "030 - 391 72 35",
-        "email": "josh.doe@gmail.com",
+        "name": "Sabine",
+        "surname": "Müller",
+        "phone": "030 - 391 44 98",
+        "email": "sabine.mueller@web.com",
         "whatsUpNumber": "0176 - 101 80 593"
       }
     },
@@ -48,11 +49,12 @@
         "city": "Berlin",
         "street": "Breitbach Ufer",
         "number": "6a",
-        "webpage": "www.sally-fashions.de"
+        "webpage": "www.sally-fashions.de",
+        "logo": "src/assets/images/company_logos/Elektriker-Logo-Design.png"
       },
       "contact": {
-        "name": "Josh",
-        "surname": "Doe",
+        "name": "Kurt",
+        "surname": "Jürgens",
         "phone": "030 - 391 72 35",
         "email": "josh.doe@gmail.com",
         "whatsUpNumber": "0176 - 101 80 593"
@@ -77,10 +79,11 @@
         "city": "Berlin",
         "street": "Calvin Str.",
         "number": "25",
-        "webpage": "www.fashions-of-berlin.de"
+        "webpage": "www.fashions-of-berlin.de",
+        "logo": "src/assets/images/company_logos/fashion-logo.jpg"
       },
       "contact": {
-        "name": "Claudia",
+        "name": "Rosemarie",
         "surname": "Hensel",
         "phone": "030 - 391 72 35",
         "email": "claudia@hotmail.com",
@@ -106,7 +109,8 @@
         "city": "Berlin",
         "street": "Turm Str.",
         "number": "112",
-        "webpage": "www.lyeralarm.de"
+        "webpage": "www.lyeralarm.de",
+        "logo": "src/assets/images/company_logos/printing-shop-logo-design-vector-templet.jpg"
       },
       "contact": {
         "name": "Jürgen",
