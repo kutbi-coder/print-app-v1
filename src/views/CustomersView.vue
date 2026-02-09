@@ -3,7 +3,16 @@ import {ref, computed, onMounted, defineComponent} from 'vue';
 import {RouterLink, RouterView} from 'vue-router';
 /* Import CustomersStore & Components */
 import {useCustomersStore} from '../stores/modules/customersStore';
-import {HEADING, WARNING, INFO} from '../assets/js/.config.js';
+import {
+    HEADING,
+    SUCCESS,
+    WARNING,
+    ERROR,
+    INFO,
+    HINWEIS,
+    MOUNTED,
+    UPDATED,
+} from '../assets/js/.config.js';
 import ContactComp from '../components/customers/ContactComp.vue';
 
 /*
@@ -93,21 +102,32 @@ export default {
     },
     mounted() {
         //console.clear();
+        console.info('%cCustomersView mounted:', MOUNTED);
         this.visible = true;
-
-        console.info('%cCustomersView mounted:', INFO);
-
-        //console.log('Kunden: ', this.kunden, this.visible);
+        console.log('Visible: ', this.visible);
+    },
+    updated() {
+        //console.clear();
+        console.info('%cCustomersView updated:', UPDATED);
+        console.log('Kunden: ', this.kunden);
     },
     methods: {
         handleCustomer: (msg: string) => {
             console.clear();
             console.info('%chandleCustomer ...', HEADING, msg);
         },
+        handleCustomerUpdate(customer_id: string, company_id: string) {
+            console.info(
+                '%chandleCustomerUpdate: ',
+                INFO,
+                customer_id,
+                company_id,
+            );
+        },
     },
 };
 </script>
-
+<!-- Template-Part -->
 <template>
     <!-- HEADER -->
     <header>
@@ -135,6 +155,12 @@ export default {
                 <li
                     class="relative flex flex-col sm:flex-row xl:flex-col items-start p-2"
                     v-for="kunde in customersStore.kunden"
+                    @click="
+                        handleCustomerUpdate(
+                            kunde.customer.customerID,
+                            kunde.company.companyID,
+                        )
+                    "
                 >
                     <div class="order-1 sm:ml-4 xl:ml-0 p-2">
                         <h3 class="mb-1 text-slate-900 font-semibold">
@@ -177,7 +203,7 @@ export default {
                         </div>
                         <a
                             class="group inline-flex items-center h-9 rounded-full text-sm font-semibold whitespace-nowrap px-3 focus:outline-none focus:ring-2 bg-slate-100 text-slate-700 hover:bg-slate-200 hover:text-slate-900 focus:ring-slate-500 mt-6"
-                            href="#"
+                            href="customers-form"
                         >
                             More details ...
                             <svg
@@ -200,58 +226,44 @@ export default {
                         </a>
                     </div>
                     <div
-                        class="m-auto shadow-md rounded-lg bg-slate-50 w-full sm:w-[15rem] sm:mb-0 xl:mb-6 xl:w-[17rem]"
+                        class="m-2 shadow-md rounded-lg bg-slate-50 w-full sm:w-[15rem] sm:mb-0 xl:mb-6 xl:w-[17rem]"
                     >
-                        <h3>{{ kunde.company.companyName }}</h3>
+                        <p class="text-1xl text-slate-300">
+                            Firmen-Id :
+                            <span class="text-1xl text-slate-500">{{
+                                kunde.company.companyID
+                            }}</span>
+                        </p>
+                        <p class="text-1xl text-slate-300">
+                            Firmenanschrift :
+                            <span class="text-1xl text-slate-500"
+                                >{{ kunde.company.zipCode }}
+                            </span>
+                            <span class="text-1xl text-slate-500">
+                                {{ kunde.company.city }} </span
+                            ><br />
+                            <span class="text-1xl text-slate-500">{{
+                                kunde.company.street
+                            }}</span>
+                            <span class="text-1xl text-slate-500">{{
+                                kunde.company.number
+                            }}</span>
+                        </p>
+
                         <img
                             :src="kunde.company.logo"
                             alt="Comapny Logo"
-                            class=""
+                            class="mt-1"
                             width="1216"
                             height="640"
                         />
                     </div>
                 </li>
-                <!--
-                <li
-                    class="relative flex flex-col sm:flex-row xl:flex-col items-start text-2xl text-slate-500"
-                >
-                    CompanyName:
-                    <br />
-                    CompanyId:
-                    <span class="text-1xl text-blue-300">{{
-                        kunde.company.companyID
-                    }}</span
-                    ><br />
-                    CustomerName:
-                    <span class="text-2xl text-blue-300">{{
-                        kunde.customer.name
-                    }}</span
-                    ><br />
-                    CustomerSurname:
-                    <span class="text-1xl text-blue-300">{{
-                        kunde.customer.surname
-                    }}</span>
-                    <div class="icons" data-role="icons">
-                        <i
-                            class="material-icons block m-1 p-2 hover:text-red-700"
-                            @click="handleCustomer('message ... delete')"
-                            >delete</i
-                        >
-                        <i
-                            class="material-icons block m-1 p-2 hover:text-green-400"
-                            :class="{active: ''}"
-                            @click="handleCustomer('favs ... or not?')"
-                            >favorite</i
-                        >
-                    </div>
-                </li>
-                -->
             </ul>
         </div>
     </main>
 </template>
-
+<!-- Scoped-Style--Part -->
 <style scoped>
 header {
     color: crimson;
