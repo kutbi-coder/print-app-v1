@@ -1,5 +1,5 @@
 <script lang="ts">
-import {ref, computed, onMounted, defineComponent} from 'vue';
+import {reactive, ref, defineComponent} from 'vue';
 import {RouterLink, RouterView} from 'vue-router';
 /* Import CustomersStore & Components */
 import {useCustomersStore} from '../stores/modules/customersStore';
@@ -78,51 +78,175 @@ const customerData: customerData = {
 };
 */
 
-interface Data {
+interface updateData {
     kunden: [];
+    registeredCustomers: [];
     count: number;
     visible: boolean;
+    replace: boolean;
+    id: string;
+    updatedData: {
+        name: String;
+        surname: String;
+        phone: String;
+        email: string;
+        role: string;
+        createdAt: Date;
+        department: String;
+        company: {
+            companyName: String;
+            address: String;
+            zipCode: Number;
+            city: string;
+            street: string;
+            number: string;
+            webpage: string;
+        };
+        contact: {
+            name: string;
+            surname: string;
+            phone: string;
+            email: string;
+            whatsUpNumber: string;
+        };
+    };
 }
 
 export default {
     components: {ContactComp},
     setup(props, ctx) {
         const customersStore = useCustomersStore();
-        customersStore.fetchCustomers();
+
         const filter = 'all';
-        //console.log(props);
-        return {customersStore, filter};
+        const custm_id = ref('');
+        const registeredData = reactive({
+            name: '',
+            surname: '',
+            phone: '030 - xxx xx xx',
+            email: 'xy@xy.de',
+            role: 'Print',
+            createdAt: '',
+            department: '',
+            company: {
+                companyName: '*** Neuer Firmenname ***',
+                address: '',
+                zipCode: 13555,
+                city: '',
+                street: '',
+                number: '',
+                webpage: '',
+            },
+            contact: {
+                name: '',
+                surname: '',
+                phone: '030 - xxx xx xx',
+                email: 'max.mustermann@example.com',
+                whatsUpNumber: '0176 - xxx xx xx',
+            },
+        });
+
+        const updatedData = reactive({
+            name: '',
+            surname: '',
+            phone: '030 - xxx xx xx',
+            email: 'xy@xy.de',
+            role: 'Print',
+            createdAt: '',
+            department: '',
+            company: {
+                companyName: '*** Neuer Firmenname ***',
+                address: '',
+                zipCode: 13555,
+                city: '',
+                street: '',
+                number: '',
+                webpage: '',
+            },
+            contact: {
+                name: '',
+                surname: '',
+                phone: '030 - xxx xx xx',
+                email: 'max.mustermann@example.com',
+                whatsUpNumber: '0176 - xxx xx xx',
+            },
+        });
+        console.log(props);
+        return {customersStore, filter, registeredData, custm_id};
     },
-    data(): Data {
+    data(): updateData {
         return {
             kunden: [],
+            registeredCustomers: [],
             count: 0,
             visible: false,
+            replace: false,
+            id: 'Default-Id',
+            updatedData: {
+                name: '',
+                surname: '',
+                phone: '030 - xxx xx xx',
+                email: 'xy@xy.de',
+                role: 'Print',
+                createdAt: new Date(),
+                department: '',
+                company: {
+                    companyName: '*** Neuer Firmenname ***',
+                    address: '',
+                    zipCode: 13555,
+                    city: '',
+                    street: '',
+                    number: '',
+                    webpage: '',
+                },
+                contact: {
+                    name: '',
+                    surname: '',
+                    phone: '030 - xxx xx xx',
+                    email: 'max.mustermann@example.com',
+                    whatsUpNumber: '0176 - xxx xx xx',
+                },
+            },
         };
     },
     mounted() {
         //console.clear();
         console.info('%cCustomersView mounted:', MOUNTED);
         this.visible = true;
-        console.log('Visible: ', this.visible);
+        this.kunden = this.customersStore.fetchCustomers();
+        this.registeredCustomers = this.kunden;
+        console.log('Visible: ', this.registeredCustomers);
     },
     updated() {
         //console.clear();
-        console.info('%cCustomersView updated:', UPDATED);
-        console.log('Kunden: ', this.kunden);
+
+        console.info('%cCustomersView updated:', UPDATED, this.id, this.kunden);
+        /**/
+        console.log(
+            'updatedData:',
+            this.updatedData,
+            'registredData:',
+            this.registeredData,
+        );
     },
     methods: {
         handleCustomer: (msg: string) => {
             console.clear();
             console.info('%chandleCustomer ...', HEADING, msg);
         },
-        handleCustomerUpdate(customer_id: string, company_id: string) {
+        handleCustomerUpdate() {
+            //console.clear();
             console.info(
                 '%chandleCustomerUpdate: ',
-                INFO,
-                customer_id,
-                company_id,
+                HEADING,
+                this.registeredData,
+                this.updatedData,
             );
+            /*
+            this.updatedData.company.companyName =
+                this.registerData.company.companyName;
+            this.updatedData.name = this.registerData.name;
+            this.updatedData.surname = this.registerData.surname;*/
+            return this.updatedData;
         },
     },
 };
@@ -150,56 +274,121 @@ export default {
             <h2 class="text-slate-400 text-1xl">CustomersStore loading ...</h2>
             <h3 class="text-slate-600 text-2xl">Kundenliste</h3>
             <ul
-                class="grid grid-cols-1 xl:grid-cols-3 gap-y-10 gap-x-4 items-start p-8"
+                class="grid grid-cols-1 xl:grid-cols-3 gap-y-10 gap-x-4 items-start p-1"
             >
                 <li
                     class="relative flex flex-col sm:flex-row xl:flex-col items-start p-2"
                     v-for="kunde in customersStore.kunden"
+                    :custm_id="kunde.id"
+                    :key="kunde"
                     @click="
-                        handleCustomerUpdate(
-                            kunde.customer.customerID,
-                            kunde.company.companyID,
-                        )
+                        {
+                            {
+                                customersStore.updateCustomer(
+                                    kunde.id,
+                                    handleCustomerUpdate(),
+                                );
+                            }
+                        }
                     "
                 >
                     <div class="order-1 sm:ml-4 xl:ml-0 p-2">
                         <h3 class="mb-1 text-slate-900 font-semibold">
-                            <span
-                                class="text-2xl mb-1 block leading-6 text-indigo-700"
-                                >{{ kunde.company.companyName }}</span
-                            >Wilkommen ...
+                            <label
+                                class="text-1xl mb-1 block leading-6 text-red-700"
+                                >Firmenname:
+                                <input
+                                    :id="kunde.company.companyName"
+                                    type="text"
+                                    v-model="kunde.company.companyName"
+                                    class="text-blue-500 px-2"
+                            /></label>
+                            <span>{{ updatedData.company.companyName }}</span>
                         </h3>
                         <!-- Kundendaten -->
                         <div class="prose prose-slate prose-sm text-slate-600">
-                            <p>
-                                Kunde:
-                                <span class="text-2xl text-blue-500"
-                                    >{{ kunde.customer.name }},
-                                    {{ kunde.customer.surname }}</span
-                                ><br />
-                                <span class="text-1xl text-slate-300"
-                                    >{{ kunde.customer.phone }} </span
-                                ><br />
-                                <span class="text-1xl text-slate-300">{{
-                                    kunde.customer.email
-                                }}</span>
-                            </p>
+                            <label
+                                class="text-1xl mb-1 block leading-6 text-red-700"
+                                >Name:
+                                <input
+                                    :id="kunde.name"
+                                    type="text"
+                                    v-model="kunde.name"
+                                    class="text-blue-500 px-2"
+                                /><span>{{ updatedData.name }}</span></label
+                            >
+
+                            <label
+                                class="text-1xl mb-1 block leading-6 text-red-700"
+                                >Nachnamen:
+                                <input
+                                    :id="kunde.Nachname"
+                                    type="text"
+                                    v-model="kunde.surname"
+                                    class="text-blue-500 px-2"
+                                /><span>{{ updatedData.surname }}</span></label
+                            >
+
+                            <label
+                                class="text-1xl mb-1 block leading-6 text-red-700"
+                                >Telefon:
+                                <input
+                                    type="text"
+                                    :value="kunde.phone"
+                                    class="text-blue-500 px-2"
+                                />
+                            </label>
+                            <label
+                                class="text-1xl mb-1 block leading-6 text-red-700"
+                                >Email:
+                                <input
+                                    type="email"
+                                    :value="kunde.email"
+                                    class="text-blue-500 px-2"
+                                />
+                            </label>
                         </div>
                         <!-- Kontaktdaten -->
                         <div class="prose prose-slate prose-sm text-slate-600">
-                            <p>
-                                Kontaktpersonendaten:
-                                <span class="text-2xl text-green-300"
-                                    >{{ kunde.contact.name }},
-                                    {{ kunde.contact.surname }}</span
-                                ><br />
-                                <span class="text-1xl text-slate-300"
-                                    >{{ kunde.contact.phone }} </span
-                                ><br />
-                                <span class="text-1xl text-slate-300">{{
-                                    kunde.contact.email
-                                }}</span>
-                            </p>
+                            <label
+                                class="text-1xl mb-1 block leading-6 text-red-700"
+                                >Kontaktnamen:
+                                <input
+                                    type="text"
+                                    :value="kunde.contact.name"
+                                    class="text-blue-500 px-2"
+                                />
+                            </label>
+
+                            <label
+                                class="text-1xl mb-1 block leading-6 text-red-700"
+                                >Kontaktnachnamen:
+                                <input
+                                    type="text"
+                                    :value="kunde.contact.surname"
+                                    class="text-blue-500 px-2"
+                                />
+                            </label>
+
+                            <label
+                                class="text-1xl mb-1 block leading-6 text-red-700"
+                                >Kontakttelefon:
+                                <input
+                                    type="text"
+                                    :value="kunde.contact.phone"
+                                    class="text-blue-500 px-2"
+                                />
+                            </label>
+
+                            <label
+                                class="text-1xl mb-1 block leading-6 text-red-700"
+                                >Kontakt-Email:
+                                <input
+                                    type="email"
+                                    :value="kunde.contact.email"
+                                    class="text-blue-500 px-2"
+                                />
+                            </label>
                         </div>
                         <a
                             class="group inline-flex items-center h-9 rounded-full text-sm font-semibold whitespace-nowrap px-3 focus:outline-none focus:ring-2 bg-slate-100 text-slate-700 hover:bg-slate-200 hover:text-slate-900 focus:ring-slate-500 mt-6"
@@ -226,29 +415,47 @@ export default {
                         </a>
                     </div>
                     <div
-                        class="m-2 shadow-md rounded-lg bg-slate-50 w-full sm:w-[15rem] sm:mb-0 xl:mb-6 xl:w-[17rem]"
+                        class="m-2 shadow-md rounded-lg bg-slate-50 w-full sm:w-[17rem] sm:mb-0 xl:mb-6 xl:w-[19rem]"
                     >
-                        <p class="text-1xl text-slate-300">
+                        <p class="text-1xl text-slate-500 text-center">
                             Firmen-Id :
-                            <span class="text-1xl text-slate-500">{{
+                            <span class="text-1xl text-red-500">{{
                                 kunde.company.companyID
                             }}</span>
                         </p>
-                        <p class="text-1xl text-slate-300">
-                            Firmenanschrift :
-                            <span class="text-1xl text-slate-500"
-                                >{{ kunde.company.zipCode }}
-                            </span>
-                            <span class="text-1xl text-slate-500">
-                                {{ kunde.company.city }} </span
-                            ><br />
-                            <span class="text-1xl text-slate-500">{{
-                                kunde.company.street
-                            }}</span>
-                            <span class="text-1xl text-slate-500">{{
-                                kunde.company.number
-                            }}</span>
-                        </p>
+                        <div class="text-1xl text-slate-500 grid">
+                            <label class="text-1xl text-red-500"
+                                >PLZ:<input
+                                    type="text"
+                                    :value="kunde.company.zipCode"
+                                    class="text-blue-500 px-2"
+                                />
+                            </label>
+                            <label class="text-1xl text-red-500">
+                                Stadt:
+                                <input
+                                    type="text"
+                                    :value="kunde.company.city"
+                                    class="text-blue-500 px-2"
+                                />
+                            </label>
+                            <label class="text-1xl text-red-500">
+                                Straße:
+                                <input
+                                    type="text"
+                                    :value="kunde.company.street"
+                                    class="text-blue-500 px-2"
+                                />
+                            </label>
+                            <label class="text-1xl text-red-500">
+                                Hausnr.:
+                                <input
+                                    type="text"
+                                    :value="kunde.company.number"
+                                    class="text-blue-500 px-2"
+                                />
+                            </label>
+                        </div>
 
                         <img
                             :src="kunde.company.logo"
@@ -287,7 +494,7 @@ hr {
 }
 
 .customer-list ul li {
-    text-align: center;
+    text-align: right;
     border: 1.25px solid rgba(210, 210, 223, 0.8);
     border-radius: 11px;
     padding: 1rem 0;

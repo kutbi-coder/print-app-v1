@@ -1,46 +1,42 @@
 {
   "kunden": [
     {
-      "customer": {
-        "customerID": "001",
-        "name": "Josh",
-        "surname": "Doe",
-        "phone": "030 - 391 72 35",
-        "email": "josh.doe@gmail.com",
-        "role": "CEO",
-        "createdAt": "25.12.2002",
-        "department": "Geschäftführung"
-      },
+      "id": "001",
+      "name": "Ahmet",
+      "surname": "Cankurtaran",
+      "phone": "030 - 391 72 35",
+      "email": "ahmet.can@hotmail.com",
+      "role": "CEO",
+      "createdAt": "25.12.2002",
+      "department": "Geschäftführung",
       "company": {
-        "companyID": "01-0123",
-        "companyName": "Super Döner",
+        "companyID": "001-sueper-doener",
+        "companyName": "Neuer Super Döner",
         "address": "Germany/Berlin",
-        "zipCode": 13555,
+        "zipCode": 13376,
         "city": "Berlin",
-        "street": "Hüttenstr.",
-        "number": "124",
-        "webpage": "www.super-doener.de",
+        "street": "Hüttenstr",
+        "number": "188b",
+        "webpage": "www.sueper-doener.de",
         "logo": "src/assets/images/company_logos/business-logo.jpg"
       },
       "contact": {
-        "name": "Sabine",
-        "surname": "Müller",
+        "name": "Friedrich",
+        "surname": "Merz",
         "phone": "030 - 391 44 98",
-        "email": "sabine.mueller@web.com",
+        "email": "friedrich.merz@t-online.com",
         "whatsUpNumber": "0176 - 101 80 593"
       }
     },
     {
-      "customer": {
-        "customerID": "002",
-        "name": "Sally",
-        "surname": "Doe",
-        "phone": "030 - 395 45 80",
-        "email": "sally.doe@gmail.com",
-        "role": "CEO",
-        "createdAt": "25.12.2002",
-        "department": "Geschäftführung"
-      },
+      "id": "002-Sally-Fashions",
+      "name": "Sally",
+      "surname": "Doe",
+      "phone": "030 - 395 45 80",
+      "email": "sally.doe@gmail.com",
+      "role": "CEO",
+      "createdAt": "25.12.2002",
+      "department": "Geschäftführung",
       "company": {
         "companyID": "00-12",
         "companyName": "Sally Fashions",
@@ -53,24 +49,22 @@
         "logo": "src/assets/images/company_logos/Elektriker-Logo-Design.png"
       },
       "contact": {
-        "name": "Kurt",
-        "surname": "Jürgens",
+        "name": "Susi Jane",
+        "surname": "Doe",
         "phone": "030 - 391 72 35",
         "email": "josh.doe@gmail.com",
         "whatsUpNumber": "0176 - 101 80 593"
       }
     },
     {
-      "customer": {
-        "customerID": "0011-5612",
-        "name": "Michaela",
-        "surname": "Hensel",
-        "phone": "030 - 391 72 25",
-        "email": "michaela.hensel@hotmail.com",
-        "role": "CEO",
-        "createdAt": "25.12.1977",
-        "department": "Geschäftführung"
-      },
+      "id": "0011-Fashions-of-Berlin-5612",
+      "name": "Michaela",
+      "surname": "Hensel",
+      "phone": "030 - 391 72 25",
+      "email": "michaela.hensel@hotmail.com",
+      "role": "CEO",
+      "createdAt": "25.12.1977",
+      "department": "Geschäftführung",
       "company": {
         "companyID": "11-11-64",
         "companyName": "New Fashions of Berlin",
@@ -91,16 +85,14 @@
       }
     },
     {
-      "customer": {
-        "customerID": "967-0012",
-        "name": "Thorsten",
-        "surname": "Ditfe",
-        "phone": "030 - 393 78 77",
-        "email": "totte@t-online.de",
-        "role": "Druck",
-        "createdAt": "2.2.2022",
-        "department": "Abteilungsleiter"
-      },
+      "id": "967-0012",
+      "name": "Thorsten",
+      "surname": "Ditfe",
+      "phone": "030 - 393 78 77",
+      "email": "totte@t-online.de",
+      "role": "Druck",
+      "createdAt": "2.2.2022",
+      "department": "Abteilungsleiter",
       "company": {
         "companyID": "193-88-xy-z",
         "companyName": "Flyeralarm",
@@ -118,6 +110,34 @@
         "phone": "0156 - 12 78 367",
         "email": "juergen@flyeralarm.de",
         "whatsUpNumber": "0156 - 12 78 367"
+      }
+    },
+    {
+      "id": "0815-Berlin-Moabit",
+      "name": "Hans",
+      "surname": "Wurst",
+      "phone": "030 - 391 72 35",
+      "email": "josh.doe@gmail.com",
+      "role": "CEO",
+      "createdAt": "25.12.2002",
+      "department": "Geschäftführung",
+      "company": {
+        "companyID": "0815-hans-wurst-doener",
+        "companyName": "Neuer Deutscher Döner",
+        "address": "Germany/Berlin",
+        "zipCode": 13376,
+        "city": "Berlin",
+        "street": "Hüttenstr",
+        "number": "125",
+        "webpage": "www.berlin-moabit-schenke.de",
+        "logo": "src/assets/images/company_logos/business-logo.jpg"
+      },
+      "contact": {
+        "name": "Walther",
+        "surname": "Steinmeier",
+        "phone": "030 - 391 44 98",
+        "email": "sabine.mueller@web.com",
+        "whatsUpNumber": "0176 - 101 80 593"
       }
     }
   ],
