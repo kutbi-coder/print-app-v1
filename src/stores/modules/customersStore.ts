@@ -5,6 +5,17 @@ import { defineStore } from 'pinia';
 import { v4 as uuidv4 } from 'uuid';
 import { computed, ref } from 'vue';
 
+import {
+	ERROR,
+	HEADING,
+	HINWEIS,
+	INFO,
+	MOUNTED,
+	SUCCESS,
+	UPDATED,
+	WARNING,
+} from '../../assets/js/.config.js';
+
 interface CustomersData {
     kunden: [];
     kunde: {};
@@ -35,17 +46,23 @@ export const useCustomersStore = defineStore('customersStore', {
             this.kunden = await res.json();
             this.loading = false;
         },
-        async updateCustomer(id: string, data: any) {
-            console.clear();
+        async updateCustomer(id: string, data: {}) {
+            //console.clear();
             const customer = this.kunden.find((t: any) => t.id === id);
             this.id = id;
-            console.log('updateCustomer - STORE:', this.id, customer, data);
+            console.info(
+                '%cupdateCustomer - STORE:',
+                HEADING,
+                customer,
+                'Data: ',
+                data,
+            );
 
             //console.table(customer);
 
             const res: any = await fetch('http://localhost:3000/kunden/' + id, {
                 method: 'PATCH',
-                body: JSON.stringify({}),
+                body: JSON.stringify(data),
                 headers: {'Content-Type': 'application/json'},
             });
 
@@ -53,7 +70,6 @@ export const useCustomersStore = defineStore('customersStore', {
                 console.error('An --> ERROR occured! <--', res.error);
             }
             //console.log('updateCustomer', customer);
-            return res;
         },
     },
 });

@@ -1,0 +1,304 @@
+{
+  "kunden": [
+    {
+      "id": "001",
+      "name": "Ahmet",
+      "surname": "Cankurtaran",
+      "phone": "030 - 391 72 35",
+      "email": "ahmet.can@hotmail.com",
+      "role": "CEO",
+      "createdAt": "25.12.2002",
+      "department": "Geschäftführung",
+      "company": {
+        "companyID": "001-sueper-doener",
+        "companyName": "Neuer Super Döner",
+        "address": "Germany/Berlin",
+        "zipCode": 13376,
+        "city": "Berlin",
+        "street": "Hüttenstr",
+        "number": "188b",
+        "webpage": "www.sueper-doener.de",
+        "logo": "src/assets/images/company_logos/business-logo.jpg"
+      },
+      "contact": {
+        "name": "Friedrich",
+        "surname": "Merz",
+        "phone": "030 - 391 44 98",
+        "email": "friedrich.merz@t-online.com",
+        "whatsUpNumber": "0176 - 101 80 593"
+      }
+    },
+    {
+      "id": "002-Sally-Fashions",
+      "name": "Sally",
+      "surname": "Doe",
+      "phone": "030 - 395 45 80",
+      "email": "sally.doe@gmail.com",
+      "role": "CEO",
+      "createdAt": "25.12.2002",
+      "department": "Geschäftführung",
+      "company": {
+        "companyID": "00-12",
+        "companyName": "Sally Fashions",
+        "address": "Germany/Berlin",
+        "zipCode": 13555,
+        "city": "Berlin",
+        "street": "Breitbach Ufer",
+        "number": "6a",
+        "webpage": "www.sally-fashions.de",
+        "logo": "src/assets/images/company_logos/Elektriker-Logo-Design.png"
+      },
+      "contact": {
+        "name": "Susi Jane",
+        "surname": "Doe",
+        "phone": "030 - 391 72 35",
+        "email": "josh.doe@gmail.com",
+        "whatsUpNumber": "0176 - 101 80 593"
+      }
+    },
+    {
+      "id": "0011-Fashions-of-Berlin-5612",
+      "name": "Michaela",
+      "surname": "Hensel",
+      "phone": "030 - 391 72 25",
+      "email": "michaela.hensel@hotmail.com",
+      "role": "CEO",
+      "createdAt": "25.12.1977",
+      "department": "Geschäftführung",
+      "company": {
+        "companyID": "11-11-64",
+        "companyName": "New Fashions of Berlin",
+        "address": "Germany/Berlin",
+        "zipCode": 13376,
+        "city": "Berlin",
+        "street": "Calvin Str.",
+        "number": "25",
+        "webpage": "www.fashions-of-berlin.de",
+        "logo": "src/assets/images/company_logos/fashion-logo.jpg"
+      },
+      "contact": {
+        "name": "Rosemarie",
+        "surname": "Hensel",
+        "phone": "030 - 391 72 35",
+        "email": "claudia@hotmail.com",
+        "whatsUpNumber": "0176 - 101 80 593"
+      }
+    },
+    {
+      "id": "967-0012",
+      "name": "Thorsten",
+      "surname": "Ditfe",
+      "phone": "030 - 393 78 77",
+      "email": "totte@t-online.de",
+      "role": "Druck",
+      "createdAt": "2.2.2022",
+      "department": "Abteilungsleiter",
+      "company": {
+        "companyID": "193-88-xy-z",
+        "companyName": "Flyeralarm",
+        "address": "Germany/Berlin",
+        "zipCode": 13376,
+        "city": "Berlin",
+        "street": "Turm Str.",
+        "number": "112",
+        "webpage": "www.lyeralarm.de",
+        "logo": "src/assets/images/company_logos/printing-shop-logo-design-vector-templet.jpg"
+      },
+      "contact": {
+        "name": "Jürgen",
+        "surname": "Mann",
+        "phone": "0156 - 12 78 367",
+        "email": "juergen@flyeralarm.de",
+        "whatsUpNumber": "0156 - 12 78 367"
+      }
+    },
+    {
+      "id": "0815-Berlin-Moabit",
+      "name": "Hans",
+      "surname": "Wurst",
+      "phone": "030 - 391 72 35",
+      "email": "josh.doe@gmail.com",
+      "role": "CEO",
+      "createdAt": "25.12.2002",
+      "department": "Geschäftführung",
+      "company": {
+        "companyID": "0815-hans-wurst-doener",
+        "companyName": "Neuer Deutscher Döner",
+        "address": "Germany/Berlin",
+        "zipCode": 13376,
+        "city": "Berlin",
+        "street": "Hüttenstr",
+        "number": "125",
+        "webpage": "www.berlin-moabit-schenke.de",
+        "logo": "src/assets/images/company_logos/business-logo.jpg"
+      },
+      "contact": {
+        "name": "Walther",
+        "surname": "Steinmeier",
+        "phone": "030 - 391 44 98",
+        "email": "sabine.mueller@web.com",
+        "whatsUpNumber": "0176 - 101 80 593"
+      }
+    }
+  ],
+  "mitarbeiter": [
+    {
+      "id": "buero-100",
+      "name": "John",
+      "surname": "Doe",
+      "phone": "030 86 32 86 184",
+      "mobile": "0177 - 23 4343 89",
+      "email": "john.doe@duruprint.de",
+      "role": "Student/Auszubildnener 3.Lehrjahr",
+      "image": "../src/assets/images/Avatar-Employee-Green.png",
+      "company_since": "1.10.2024",
+      "isLoggedId": false,
+      "favs": false,
+      "private": {
+        "address": {
+          "country": "Germany",
+          "zipCode": 13555,
+          "city": "Berlin",
+          "street": "Unbekannt",
+          "number": "11"
+        },
+        "steuerklasse": 1,
+        "fuehrerschein": [
+          3
+        ]
+      },
+      "any": []
+    },
+    {
+      "id": "buero-001",
+      "name": "Fuat",
+      "surname": "Tuncer",
+      "phone": "030 86 32 86 180",
+      "mobile": "0177 - 23 4343 89",
+      "email": "fuat.tuncer@duruprint.de",
+      "role": "CEO - Geschäftsführer",
+      "image": "../src/assets/images/Avatar-Employee-Green.png",
+      "company_since": "12.1.1986",
+      "isLoggedId": false,
+      "favs": true,
+      "private": {
+        "address": {
+          "country": "Germany",
+          "zipCode": 13559,
+          "city": "Berlin",
+          "street": "Alt-Moabit",
+          "number": "127a"
+        },
+        "steuerklasse": 3,
+        "fuehrerschein": [
+          1,
+          2,
+          3
+        ]
+      },
+      "any": []
+    },
+    {
+      "id": "buero-002",
+      "name": "Tahsin",
+      "surname": "Baskan",
+      "phone": "030 86 32 86 181",
+      "mobile": "0177 - 23 4343 89",
+      "email": "tahsin.baskan@duruprint.de",
+      "role": "Designer - Creative Producer",
+      "image": "../src/assets/images/man-avatar.png",
+      "createdAt": "",
+      "isLoggedId": false,
+      "favs": true,
+      "private": {
+        "address": {
+          "country": "Germany",
+          "zipCode": 13559,
+          "city": "Berlin",
+          "street": "Zwillinge Str.",
+          "number": "12"
+        },
+        "steuerklasse": 3,
+        "fuehrerschein": [
+          1,
+          2,
+          3
+        ]
+      },
+      "any": []
+    },
+    {
+      "id": "druck-003",
+      "name": "Hakan",
+      "surname": "Bilir",
+      "phone": "030 86 32 86 182",
+      "mobile": "0177 - 23 4343 89",
+      "email": "hakan.bilir@duruprint.de",
+      "role": "Druckereimeister",
+      "image": "../src/assets/images/Avatar-Employee-Green.png",
+      "company_since": "1.1.1990",
+      "isLoggedId": false,
+      "favs": false,
+      "private": {
+        "address": {
+          "country": "Germany",
+          "zipCode": 13559,
+          "city": "Berlin",
+          "street": "Zwillinge Str.",
+          "number": "12"
+        },
+        "steuerklasse": 3,
+        "fuehrerschein": [
+          1,
+          2,
+          3
+        ]
+      },
+      "any": []
+    },
+    {
+      "id": "Druck_59",
+      "name": "Lutz",
+      "surname": "Mann",
+      "role": "Druck",
+      "email": "lutz@gmail.com",
+      "phone": "12121212",
+      "mobile": "0167 -233 1231",
+      "image": "../src/assets/images/man-avatar.png",
+      "isLogged": true,
+      "favs": false,
+      "company_since": "2026-02-02",
+      "private": {
+        "address": {
+          "country": "Germany",
+          "zipCode": 13456,
+          "city": "berlin",
+          "street": "Turmstr.",
+          "number": "81a"
+        }
+      }
+    },
+    {
+      "id": "CEO_11",
+      "name": "Kubilay",
+      "surname": "Atmis",
+      "role": "CEO",
+      "email": "kutbiay@yahoo.de",
+      "phone": "015257667275",
+      "mobile": "015257667275",
+      "image": "../src/assets/images/Avatar_Michael.png",
+      "isLogged": true,
+      "favs": false,
+      "company_since": "2026-02-02",
+      "private": {
+        "address": {
+          "country": "Germany",
+          "zipCode": 36358,
+          "city": "Herbstein",
+          "street": "Heisterser Str.",
+          "number": "12"
+        }
+      }
+    }
+  ]
+}
