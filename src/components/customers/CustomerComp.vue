@@ -106,7 +106,7 @@ const customerData = {
 };
 
 const confirm = () => {
-    console.clear();
+    //console.clear();
     console.log(`Einträge bestätigt von ${customerData.name}!`);
     useCustomersStore().$state.customerData.customerID = uuidv4();
     useCustomersStore().$state.customerData.name = customerData.name;
@@ -124,7 +124,7 @@ const handleClick = (data: any) => {
 
 // Vue hook
 onMounted(() => {
-    console.info('... on mounted: ');
+    console.info('CustomerComp ... on mounted: ');
     customerData.customerID = uuidv4();
 
     //customerData.createdAt = new Date()

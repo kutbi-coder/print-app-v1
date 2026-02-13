@@ -48,6 +48,8 @@
 </template>
 
 <script setup lang="ts">
+console.clear();
+
 import {reactive, onMounted} from 'vue';
 import {useRouter} from 'vue-router';
 import {
@@ -68,6 +70,7 @@ import ProductVorstufeComp from '../components/products/ProductVorstufeComp.vue'
 import ProductSkizzeComp from '../components/products/ProductSkizzeComp.vue';
 import OrderSignatureComp from '../components/products/OrderSignatureComp.vue';
 
+console.info('%cNewOrderView setup ...', INFO);
 const router = useRouter();
 const order: any = orderStore();
 

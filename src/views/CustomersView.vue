@@ -50,7 +50,11 @@ interface updateData {
 
 export default {
     components: {ContactComp},
-    setup(props, ctx) {
+    /* Using: props, ctx */
+    setup() {
+        console.clear();
+        console.info('%cCustomersView setup ...', INFO);
+
         const customersStore = useCustomersStore();
         customersStore.fetchCustomers();
         const filter = 'all';
@@ -81,34 +85,6 @@ export default {
             },
         });
 
-        /*
-        const updatedData = reactive({
-            name: '',
-            surname: '',
-            phone: '030 - xxx xx xx',
-            email: 'xy@xy.de',
-            role: 'Print',
-            createdAt: '',
-            department: '',
-            company: {
-                companyName: '*** Neuer Firmenname ***',
-                address: '',
-                zipCode: 13555,
-                city: '',
-                street: '',
-                number: '',
-                webpage: '',
-            },
-            contact: {
-                name: '',
-                surname: '',
-                phone: '030 - xxx xx xx',
-                email: 'max.mustermann@example.com',
-                whatsUpNumber: '0176 - xxx xx xx',
-            },
-        });
-        */
-        console.log('setup');
         return {customersStore, filter, registeredData, custm_id};
     },
     data(): updateData {
@@ -149,7 +125,6 @@ export default {
         //console.clear();
         console.info('%cCustomersView mounted:', MOUNTED);
         this.visible = true;
-        //console.log('Kunden: ', this.kunden);
     },
     updated() {
         //console.clear();
@@ -170,20 +145,15 @@ export default {
         },
         handleCustomerUpdate(eve: any, kunde: []) {
             //console.clear();
-            console.info('%chandleCustomerUpdate: ', HEADING, kunde);
+            console.info('%chandleCustomerUpdate: ', HEADING, 'kunde:', kunde);
+
             const elem = eve.currentTarget;
+            this.custm_id = elem.id;
             const val = elem.value;
             elem.value = '';
-            /*
-            ,
-                this.registeredData,
-                this.updatedData,
-            this.updatedData.company.companyName =
-                this.registerData.company.companyName;
-            this.updatedData.name = this.registerData.name;
-            this.updatedData.surname = this.registerData.surname;*/
             this.registeredData = kunde;
-            console.info('%cregisteredData: ', INFO, this.registeredData, val);
+            console.info('%cregisteredData: ', INFO, this.registeredData);
+            console.info(val, elem);
             return this.registeredData;
         },
     },
@@ -219,10 +189,10 @@ export default {
                     v-for="kunde in customersStore.kunden"
                     :custm_id="kunde.id"
                     :key="kunde"
-                    @click="customersStore.updateCustomer(kunde.id, kunde)"
                 >
                     <div class="order-1 sm:ml-4 xl:ml-0 p-2">
                         <h3 class="mb-1 text-slate-900 font-semibold">
+                            <!-- Firmenname -->
                             <label
                                 class="text-1xl mb-1 block leading-6 text-red-700"
                                 >Firmenname:
@@ -235,10 +205,10 @@ export default {
                                         handleCustomerUpdate($event, kunde)
                                     "
                             /></label>
-                            <span>{{ kunde.company.companyName }}</span>
                         </h3>
                         <!-- Kundendaten -->
                         <div class="prose prose-slate prose-sm text-slate-600">
+                            <!-- Name -->
                             <label
                                 class="text-1xl mb-1 block leading-6 text-red-700"
                                 >Name:
@@ -249,9 +219,9 @@ export default {
                                     class="text-blue-500 px-2"
                                     @focusin="
                                         handleCustomerUpdate($event, kunde)
-                                    " /></label
-                            ><span>{{ kunde.name }}</span>
-
+                                    "
+                            /></label>
+                            <!-- Nachname -->
                             <label
                                 class="text-1xl mb-1 block leading-6 text-red-700"
                                 >Nachnamen:
@@ -262,9 +232,9 @@ export default {
                                     class="text-blue-500 px-2"
                                     @focusin="
                                         handleCustomerUpdate($event, kunde)
-                                    " /></label
-                            ><span>{{ kunde.surname }}</span>
-
+                                    "
+                            /></label>
+                            <!-- Telefon -->
                             <label
                                 class="text-1xl mb-1 block leading-6 text-red-700"
                                 >Telefon:
@@ -276,8 +246,8 @@ export default {
                                         handleCustomerUpdate($event, kunde)
                                     "
                                 />
-                                /> </label
-                            ><span>{{ kunde.phone }}</span>
+                            </label>
+                            <!-- Email -->
                             <label
                                 class="text-1xl mb-1 block leading-6 text-red-700"
                                 >Email:
@@ -288,12 +258,12 @@ export default {
                                     @focusin="
                                         handleCustomerUpdate($event, kunde)
                                     "
-                                /><span>{{ kunde.email }}</span>
                                 />
                             </label>
                         </div>
-                        <!-- Kontaktdaten -->
+                        <!-- Kontaktdaten/-person -->
                         <div class="prose prose-slate prose-sm text-slate-600">
+                            <!-- Name -->
                             <label
                                 class="text-1xl mb-1 block leading-6 text-red-700"
                                 >Kontaktnamen:
@@ -305,9 +275,8 @@ export default {
                                         handleCustomerUpdate($event, kunde)
                                     "
                                 />
-                                /> </label
-                            ><span>{{ kunde.contact.name }}</span>
-
+                            </label>
+                            <!-- Nachname -->
                             <label
                                 class="text-1xl mb-1 block leading-6 text-red-700"
                                 >Kontaktnachnamen:
@@ -319,9 +288,8 @@ export default {
                                         handleCustomerUpdate($event, kunde)
                                     "
                                 />
-                                /> </label
-                            ><span>{{ kunde.contact.surname }}</span>
-
+                            </label>
+                            <!-- Telefon -->
                             <label
                                 class="text-1xl mb-1 block leading-6 text-red-700"
                                 >Kontakttelefon:
@@ -333,9 +301,8 @@ export default {
                                         handleCustomerUpdate($event, kunde)
                                     "
                                 />
-                                /> </label
-                            ><span>{{ kunde.contact.phone }}</span>
-
+                            </label>
+                            <!-- Email -->
                             <label
                                 class="text-1xl mb-1 block leading-6 text-red-700"
                                 >Kontakt-Email:
@@ -347,15 +314,17 @@ export default {
                                         handleCustomerUpdate($event, kunde)
                                     "
                                 />
-                                /> </label
-                            ><span>{{ kunde.contact.email }}</span>
+                            </label>
                         </div>
                         <!-- Anchor: ... -->
                         <a
                             class="group inline-flex items-center h-9 rounded-full text-sm font-semibold whitespace-nowrap px-3 focus:outline-none focus:ring-2 bg-slate-100 text-slate-700 hover:bg-slate-200 hover:text-slate-900 focus:ring-slate-500 mt-6"
-                            href="customers-form"
+                            href="#"
+                            @click="
+                                customersStore.updateCustomer(kunde.id, kunde)
+                            "
                         >
-                            More details ...
+                            Update your changed entries
                             <svg
                                 class="overflow-visible ml-3 text-slate-300 group-hover:text-slate-400"
                                 width="3"
@@ -385,40 +354,49 @@ export default {
                                 kunde.company.companyID
                             }}</span>
                         </p>
+                        <!-- Inputs: PLZ, Stadt, Straße, Hasunr. -->
                         <div class="text-1xl text-slate-500 grid">
+                            <!-- PLZ -->
                             <label class="text-1xl text-red-500"
                                 >PLZ:<input
                                     type="text"
-                                    :value="kunde.company.zipCode"
+                                    v-model="kunde.company.zipCode"
                                     class="text-blue-500 px-2"
+                                    @focus="handleCustomerUpdate($event, kunde)"
                                 />
                             </label>
+                            <!-- Stadt -->
                             <label class="text-1xl text-red-500">
                                 Stadt:
                                 <input
                                     type="text"
-                                    :value="kunde.company.city"
+                                    v-model="kunde.company.city"
                                     class="text-blue-500 px-2"
+                                    @focus="handleCustomerUpdate($event, kunde)"
                                 />
                             </label>
+                            <!-- Straße -->
                             <label class="text-1xl text-red-500">
                                 Straße:
                                 <input
                                     type="text"
-                                    :value="kunde.company.street"
+                                    v-model="kunde.company.street"
                                     class="text-blue-500 px-2"
+                                    @focus="handleCustomerUpdate($event, kunde)"
                                 />
                             </label>
+                            <!-- Hausnr. -->
                             <label class="text-1xl text-red-500">
                                 Hausnr.:
                                 <input
                                     type="text"
-                                    :value="kunde.company.number"
+                                    v-model="kunde.company.number"
                                     class="text-blue-500 px-2"
+                                    @focus="handleCustomerUpdate($event, kunde)"
                                 />
                             </label>
                         </div>
-
+                        <!-- Firmenlogo/Image -->
                         <img
                             :src="kunde.company.logo"
                             alt="Comapny Logo"

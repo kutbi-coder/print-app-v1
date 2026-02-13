@@ -58,8 +58,6 @@ export const useCustomersStore = defineStore('customersStore', {
                 data,
             );
 
-            //console.table(customer);
-
             const res: any = await fetch('http://localhost:3000/kunden/' + id, {
                 method: 'PATCH',
                 body: JSON.stringify(data),
@@ -69,7 +67,6 @@ export const useCustomersStore = defineStore('customersStore', {
             if (res.error) {
                 console.error('An --> ERROR occured! <--', res.error);
             }
-            //console.log('updateCustomer', customer);
         },
     },
 });

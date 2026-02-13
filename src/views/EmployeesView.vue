@@ -8,6 +8,9 @@ import EmployeeForm from '../components/employees/EmployeeForm.vue';
 export default {
     components: {EmployeesDetails, EmployeeForm},
     setup() {
+        console.clear();
+        console.info('%cEmployeesView setup ...', INFO);
+
         const employeesStore = useEmployeesStore();
         employeesStore.fetchEmployees();
 
@@ -30,7 +33,7 @@ export default {
         },
     },
     mounted() {
-        console.clear();
+        //console.clear();
         console.log('%cEmployeesView mounted ...', HEADING);
     },
 };

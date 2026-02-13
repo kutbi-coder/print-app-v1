@@ -11,20 +11,20 @@
       "department": "Geschäftführung",
       "company": {
         "companyID": "001-sueper-doener",
-        "companyName": "*** Triple Döner",
+        "companyName": "Klassik Döner",
         "address": "Germany/Berlin",
-        "zipCode": 13376,
-        "city": "Berlin",
-        "street": "Hüttenstr",
-        "number": "188b",
+        "zipCode": "36358",
+        "city": "Herbstein",
+        "street": "Heisterser Str.",
+        "number": "12",
         "webpage": "www.sueper-doener.de",
         "logo": "src/assets/images/company_logos/business-logo.jpg"
       },
       "contact": {
-        "name": "Friedrich",
-        "surname": "Merz",
-        "phone": "030 - 391 44 98",
-        "email": "friedrich.merz@t-online.com",
+        "name": "Jupp",
+        "surname": "Heynckes",
+        "phone": "0156 - 987 66 55",
+        "email": "theo@web.de",
         "whatsUpNumber": "0176 - 101 80 593"
       }
     },
@@ -52,7 +52,7 @@
         "name": "Susi Jane",
         "surname": "Müller",
         "phone": "030 - 391 72 35",
-        "email": "josh.doe@gmail.com",
+        "email": "kutbiay@yahoo.de",
         "whatsUpNumber": "0176 - 101 80 593"
       }
     },
@@ -86,16 +86,16 @@
     },
     {
       "id": "967-0012",
-      "name": "Thorsten",
-      "surname": "Ditfe",
+      "name": "Lutz",
+      "surname": "Knüppel",
       "phone": "030 - 393 78 77",
-      "email": "totte@t-online.de",
+      "email": "lutz@hotmail.com",
       "role": "Druck",
       "createdAt": "2.2.2022",
       "department": "Abteilungsleiter",
       "company": {
         "companyID": "193-88-xy-z",
-        "companyName": "Flyeralarm",
+        "companyName": "Super Print",
         "address": "Germany/Berlin",
         "zipCode": 13376,
         "city": "Berlin",
@@ -105,10 +105,10 @@
         "logo": "src/assets/images/company_logos/printing-shop-logo-design-vector-templet.jpg"
       },
       "contact": {
-        "name": "Jürgen",
-        "surname": "Mann",
+        "name": "Horst",
+        "surname": "Hildebrandt",
         "phone": "0156 - 12 78 367",
-        "email": "juergen@flyeralarm.de",
+        "email": "hotte@gmail.com",
         "whatsUpNumber": "0156 - 12 78 367"
       }
     },
