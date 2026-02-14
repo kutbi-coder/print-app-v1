@@ -139,6 +139,78 @@
         "email": "sabine.mueller@web.com",
         "whatsUpNumber": "0176 - 101 80 593"
       }
+    },
+    {
+      "id": "abb1",
+      "customerID": "78de12ac-46f4-4945-8739-5f0fce66cdd1",
+      "name": "Kurt",
+      "surname": "Klein",
+      "phone": "0",
+      "email": "kurtOhneGurt@t-online.de",
+      "role": "Druck",
+      "td": 14,
+      "mnth": 1,
+      "year": 2026,
+      "createdAt": "2026-02-14T14:09:09.970Z",
+      "department": "",
+      "company": {
+        "companyID": "23d8ede3-7b2c-480f-8730-0e437584d7de",
+        "companyName": "",
+        "phone": "",
+        "email": "",
+        "country": "Germany",
+        "plz": "",
+        "city": "Berlin",
+        "street": "",
+        "number": "",
+        "createdAt": "2026-02-14T14:09:09.971Z",
+        "webpage": ""
+      },
+      "contact": {
+        "id": "86baf729-9821-482f-9074-4aa553090982",
+        "name": "",
+        "surname": "",
+        "phone": "",
+        "email": "",
+        "whatsUpNumber": "",
+        "position": ""
+      }
+    },
+    {
+      "id": "10ec",
+      "customerID": "78de12ac-46f4-4945-8739-5f0fce66cdd1",
+      "name": "Kurt",
+      "surname": "Klein",
+      "phone": "015257667275",
+      "email": "kurtOhneGurt@t-online.de",
+      "role": "Druck",
+      "td": 14,
+      "mnth": 1,
+      "year": 2026,
+      "createdAt": "2026-02-14T14:09:09.970Z",
+      "department": "kutbiay@yahoo.de",
+      "company": {
+        "companyID": "23d8ede3-7b2c-480f-8730-0e437584d7de",
+        "companyName": "Mega Druck GmbH",
+        "phone": "015257667275",
+        "email": "kutbiay@yahoo.de",
+        "country": "Germany",
+        "plz": 36358,
+        "city": "Berlin",
+        "street": "Heisterser Str.",
+        "number": 12,
+        "createdAt": "2026-02-14T14:09:09.971Z",
+        "webpage": "http://www.mega-druck.de"
+      },
+      "contact": {
+        "id": "86baf729-9821-482f-9074-4aa553090982",
+        "name": "Kubilay",
+        "surname": "Atmis",
+        "phone": "015257667275",
+        "email": "kutbiay@yahoo.de",
+        "whatsUpNumber": "0152 - 72 66 72 75",
+        "position": "CEO"
+      }
     }
   ],
   "mitarbeiter": [

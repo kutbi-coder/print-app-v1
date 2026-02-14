@@ -1,7 +1,7 @@
 <!-- Customer Main Data -->
 <template>
-    <!-- @mouseout="$emit('updateCustomerData', customerData)" -->
-    <section>
+    <!--  @addCustomerData="$emit('addCustomerData', customerData)"-->
+    <section class="m-8 p-5" @dblclick="handleData">
         <h2 class="text-green-500 text-2xl">Kundendaten</h2>
         <div data-role="" class="flex justify-between items-end">
             <!-- Name -->
@@ -87,11 +87,14 @@
 import {v4 as uuidv4} from 'uuid';
 import {ref, reactive, onMounted, onUpdated} from 'vue';
 import {useCustomersStore} from '../../stores/modules/customersStore';
+import {INFO, MOUNTED} from '../../assets/js/.config';
 
 //const customersStore = CustomersStore()
-const emit = defineEmits(['updateCustomerData']);
+const emit = defineEmits(['addCustomerData']);
 
-const customerData = {
+const custmRef = ref('Child data ...');
+
+const customerData = reactive({
     customerID: '',
     name: '',
     surname: '',
@@ -103,7 +106,7 @@ const customerData = {
     year: new Date().getFullYear(),
     createdAt: new Date(),
     department: '',
-};
+});
 
 const confirm = () => {
     //console.clear();
@@ -116,19 +119,23 @@ const confirm = () => {
     console.info(useCustomersStore().$state);
 };
 
-/*
-const handleClick = (data: any) => {
-  emit('updateCustomerData', data)
-}
-*/
+/**/
+const handleData = () => {
+    console.clear();
+    console.info('%chandleData(CustomerData): ', INFO);
+    //emit('updateCustomerData', data)
+    console.table(customerData);
+};
 
 // Vue hook
 onMounted(() => {
-    console.info('CustomerComp ... on mounted: ');
+    console.info('%cCustomerComp on mounted ... ', MOUNTED);
     customerData.customerID = uuidv4();
 
     //customerData.createdAt = new Date()
 });
+
+defineExpose({custmRef, customerData});
 </script>
 
 <style scoped>

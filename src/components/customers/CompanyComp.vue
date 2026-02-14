@@ -1,6 +1,6 @@
 <template>
     <!-- @mouseout="$emit('updateCompanyData', companyData)" -->
-    <section>
+    <section class="m-1 p-5" @dblclick="handleData">
         <h2 class="text-green-500 text-2xl">Firmendaten</h2>
         <!-- Name, Phone, Email -->
         <div data-role="" class="flex justify-between items-end">
@@ -11,7 +11,7 @@
                 >
                 <input
                     type="text"
-                    v-model="companyData.name"
+                    v-model="companyData.companyName"
                     class="bg-yellow-50 block border border-gray-300 rounded-md p-1 focus:ring-vue-green focus:border-vue-green"
                 />
             </div>
@@ -48,7 +48,7 @@
                 <input
                     type="text"
                     class="bg-yellow-50 block border border-gray-300 rounded-md p-1 focus:ring-vue-green focus:border-vue-green"
-                    v-model="companyData.address.country"
+                    v-model="companyData.country"
                 />
             </div>
             <!-- Company-ZipCode(PLZ) -->
@@ -58,7 +58,7 @@
                 >
                 <input
                     type="number"
-                    v-model="companyData.address.zipCode"
+                    v-model="companyData.plz"
                     class="bg-yellow-50 block border border-gray-300 rounded-md p-1 focus:ring-vue-green focus:border-vue-green"
                 />
             </div>
@@ -70,7 +70,7 @@
                 <input
                     type="text"
                     class="bg-yellow-50 block border border-gray-300 rounded-md p-1 focus:ring-vue-green focus:border-vue-green"
-                    v-model="companyData.address.city"
+                    v-model="companyData.city"
                 />
             </div>
         </div>
@@ -84,7 +84,7 @@
                 <input
                     type="text"
                     class="bg-yellow-50 block border border-gray-300 rounded-md p-1 focus:ring-vue-green focus:border-vue-green"
-                    v-model="companyData.address.street"
+                    v-model="companyData.street"
                 />
             </div>
             <!-- Number -->
@@ -95,7 +95,7 @@
                 <input
                     type="number"
                     class="bg-yellow-50 block border border-gray-300 rounded-md p-1 focus:ring-vue-green focus:border-vue-green"
-                    v-model="companyData.address.number"
+                    v-model="companyData.number"
                 />
             </div>
             <!-- Webpage-->
@@ -106,7 +106,7 @@
                 <input
                     type="url"
                     class="bg-yellow-50 block border border-gray-300 rounded-md p-1 focus:ring-vue-green focus:border-vue-green"
-                    v-model="companyData.address.webpage"
+                    v-model="companyData.webpage"
                 />
             </div>
         </div>
@@ -122,34 +122,36 @@ import {
     SUCCESS,
     WARNING,
     HINWEIS,
+    MOUNTED,
 } from '../../assets/js/.config.js';
 import {ref, reactive, onMounted} from 'vue';
 import {useCustomersStore} from '../../stores/modules/customersStore';
-
-const companyData = useCustomersStore();
 
 export default {
     emits: ['updateCompanyData'],
     setup(props, ctx) {
         ctx.emit('updateCompanyData');
+        const companyStore = useCustomersStore();
+        const companyData = reactive({
+            companyID: '',
+            companyName: '',
+            phone: '',
+            email: '',
+            country: 'Germany',
+            plz: '',
+            city: 'Berlin',
+            street: '',
+            number: '',
+            createdAt: new Date(),
+            webpage: '',
+        });
+
+        //defineExpose({companyData});
+        return {companyStore, companyData};
     },
     data() {
         return {
             name: 'CompanyData',
-            companyData: {
-                companyId: '',
-                name: '',
-                phone: '',
-                email: '',
-                address: {
-                    country: '',
-                    zipCode: 0,
-                    city: 'Berlin',
-                    street: '',
-                    number: '',
-                    webpage: '',
-                },
-            },
         };
     },
     components: {},
@@ -157,10 +159,15 @@ export default {
         setDetails() {
             console.log('CompanyData Details:', this.companyData);
         },
+        handleData() {
+            //console.clear();
+            console.info('%chandleData(company):', INFO);
+            console.table(this.companyData);
+        },
     },
     mounted() {
-        this.companyData.companyId = uuidv4();
-        console.log('%cCompanyComp mounted ...', INFO);
+        console.info('%cCompanyComp mounted ...', MOUNTED);
+        this.companyData.companyID = uuidv4();
     },
 };
 </script>

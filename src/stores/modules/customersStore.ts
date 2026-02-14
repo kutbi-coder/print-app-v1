@@ -46,6 +46,21 @@ export const useCustomersStore = defineStore('customersStore', {
             this.kunden = await res.json();
             this.loading = false;
         },
+        async addCustomer(data: {}) {
+            //console.clear();
+
+            console.info('%caddCustomer - STORE:', HEADING, 'Data: ', data);
+
+            const res: any = await fetch('http://localhost:3000/kunden/', {
+                method: 'POST',
+                body: JSON.stringify(data),
+                headers: {'Content-Type': 'application/json'},
+            });
+
+            if (res.error) {
+                console.error('An --> ERROR occured! <--', res.error);
+            }
+        },
         async updateCustomer(id: string, data: {}) {
             //console.clear();
             const customer = this.kunden.find((t: any) => t.id === id);

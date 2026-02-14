@@ -1,6 +1,6 @@
 <template>
     <!-- @mouseout="$emit('updateContactData', ContactData)" -->
-    <section>
+    <section class="m-1 p-5" @dblclick="handleData">
         <h1 class="text-2xl font-bold text-green-500">Kontaktdaten</h1>
         <div data-role="" class="flex justify-between items-end">
             <!-- Kontakt-Name: -->
@@ -11,9 +11,9 @@
                 <input
                     type="text"
                     class="bg-yellow-50 block border border-gray-300 rounded-md p-1 focus:ring-vue-green focus:border-vue-green"
-                    v-model="contactName"
+                    v-model="contactData.name"
                 />
-                <p class="text-sm text-red-300">{{ contactName }}</p>
+                <p class="text-sm text-red-300">{{ contactData.name }}</p>
             </div>
 
             <!-- Kontakt-Nachname:  -->
@@ -24,9 +24,9 @@
                 <input
                     type="text"
                     class="bg-yellow-50 block border border-gray-300 rounded-md p-1 focus:ring-vue-green focus:border-vue-green"
-                    v-model="contactSurname"
+                    v-model="contactData.surname"
                 />
-                <p class="text-sm text-red-300">{{ contactSurname }}</p>
+                <p class="text-sm text-red-300">{{ contactData.surname }}</p>
             </div>
 
             <!-- Kontakt-Telefon:  -->
@@ -37,9 +37,9 @@
                 <input
                     type="text"
                     class="bg-yellow-50 block border border-gray-300 rounded-md p-1 focus:ring-vue-green focus:border-vue-green"
-                    v-model="contactTelefon"
+                    v-model="contactData.phone"
                 />
-                <p class="text-sm text-red-300">{{ contactTelefon }}</p>
+                <p class="text-sm text-red-300">{{ contactData.phone }}</p>
             </div>
         </div>
 
@@ -53,9 +53,9 @@
                 <input
                     type="text"
                     class="bg-yellow-50 block border border-gray-300 rounded-md p-1 focus:ring-vue-green focus:border-vue-green"
-                    v-model="contactEmail"
+                    v-model="contactData.email"
                 />
-                <p class="text-sm text-red-300">{{ contactEmail }}</p>
+                <p class="text-sm text-red-300">{{ contactData.email }}</p>
             </div>
 
             <!-- Kontakt-WhatsUp-Number: -->
@@ -66,22 +66,25 @@
                 <input
                     type="text"
                     class="bg-yellow-50 block border border-gray-300 rounded-md p-1 focus:ring-vue-green focus:border-vue-green"
-                    v-model="contactWhatsUpNumber"
+                    v-model="contactData.whatsUpNumber"
                 />
-                <p class="text-sm text-red-300">{{ contactWhatsUpNumber }}</p>
+                <p class="text-sm text-red-300">
+                    {{ contactData.whatsUpNumber }}
+                </p>
             </div>
 
             <!-- Kontakt-Empty -->
-            <div class="col-span-2 md:col-span-1 invisible">
+            <div class="col-span-2 md:col-span-1">
                 <label class="block text-sm font-medium text-gray-700"
-                    >Position</label
+                    >Position/Rolle</label
                 >
                 <input
                     type="text"
                     class="bg-yellow-50 block border border-gray-300 rounded-md p-1 focus:ring-vue-green focus:border-vue-green"
-                    v-model="contactPosition"
+                    v-model="contactData.position"
+                    placeholder="Print"
                 />
-                <p class="text-sm text-red-300">{{ contactPosition }}</p>
+                <p class="text-sm text-red-300">{{ contactData.position }}</p>
             </div>
         </div>
     </section>
@@ -89,19 +92,11 @@
 
 <script lang="ts">
 import {v4 as uuidv4} from 'uuid';
-import {computed, ref, onMounted, onUpdated, defineEmits} from 'vue';
+import {computed, reactive, ref, onMounted, onUpdated, defineEmits} from 'vue';
 import {useCustomersStore} from '../../stores/modules/customersStore';
-import {HEADING} from '../../assets/js/.config.js';
+import {HEADING, INFO, MOUNTED} from '../../assets/js/.config.js';
 
 /**/
-const ContactData = {
-    id: '',
-    name: '',
-    surname: '',
-    phone: '',
-    email: '',
-    whatsUpNumber: '',
-};
 
 //const emit = defineEmits(['updateContactData']);
 
@@ -111,42 +106,40 @@ export default {
         const ContactStore = useCustomersStore();
         ContactStore.fetchCustomers();
         /**/
-        const contactName = ref('');
-        const contactSurname = ref('');
-        const contactTelefon = ref('');
-        const contactEmail = ref('');
-        const contactWhatsUpNumber = ref('');
-        const contactPosition = ref('');
+        const contactData = reactive({
+            id: '',
+            name: '',
+            surname: '',
+            phone: '',
+            email: '',
+            whatsUpNumber: '',
+            position: '',
+        });
 
         return {
             ContactStore,
-            contactName,
-            contactSurname,
-            contactTelefon,
-            contactEmail,
-            contactWhatsUpNumber,
-            contactPosition,
+            contactData,
         };
     },
     data() {
         return {
             name: 'ContactData',
-            kunden: [],
-            contact: {
-                name: this.contactName,
-                surname: this.contactSurname,
-                phone: this.contactTelefon,
-                email: '',
-                whatupNumber: '',
-            },
         };
     },
     mounted() {
-        console.log('%cContactComp mounted ...', HEADING);
-        console.log('kunden(mounted): ', this.contact, this.kunden);
+        console.log('%cContactComp mounted ...', MOUNTED);
+        this.contactData.id = uuidv4();
+        //console.log('kunden(mounted): ', this.ContactData);
     },
     updated() {
-        console.log('kunden(updated): ', this.contact, this.kunden);
+        console.log('kunden(updated): ', this.contactData);
+    },
+    methods: {
+        handleData() {
+            //console.clear();
+            console.info('%chandleData(contact):', INFO);
+            console.table(this.contactData);
+        },
     },
 };
 </script>
