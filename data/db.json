@@ -18,7 +18,10 @@
         "street": "Heisterser Str.",
         "number": "12",
         "webpage": "www.sueper-doener.de",
-        "logo": "src/assets/images/company_logos/business-logo.jpg"
+        "logo": {
+          "image": "business-logo.jpg",
+          "imageUrl": "src/assets/images/company_logos/business-logo.jpg"
+        }
       },
       "contact": {
         "name": "Jupp",
@@ -30,8 +33,8 @@
     },
     {
       "id": "002-Sally-Fashions",
-      "name": "Susi",
-      "surname": "Müller",
+      "name": "Anne",
+      "surname": "Will",
       "phone": "030 - 395 66 77",
       "email": "susi.mueller@t-online.de",
       "role": "CEO",
@@ -39,14 +42,17 @@
       "department": "Geschäftführung",
       "company": {
         "companyID": "00-12",
-        "companyName": "Sally Fashions",
+        "companyName": "MK Elektrotechnik",
         "address": "Germany/Berlin",
         "zipCode": 13555,
         "city": "Berlin",
         "street": "Breitbach Ufer",
         "number": "6a",
         "webpage": "www.sally-fashions.de",
-        "logo": "src/assets/images/company_logos/Elektriker-Logo-Design.png"
+        "logo": {
+          "image": "Elektriker-Logo-Design.png",
+          "imageUrl": "src/assets/images/company_logos/Elektriker-Logo-Design.png"
+        }
       },
       "contact": {
         "name": "Susi Jane",
@@ -74,7 +80,10 @@
         "street": "Calvin Str.",
         "number": "25",
         "webpage": "www.fashions-of-berlin.de",
-        "logo": "src/assets/images/company_logos/fashion-logo.jpg"
+        "logo": {
+          "image": "fashion-logo.jpg",
+          "imageUrl": "src/assets/images/company_logos/fashion-logo.jpg"
+        }
       },
       "contact": {
         "name": "Rosemarie",
@@ -102,7 +111,10 @@
         "street": "Turm Str.",
         "number": "112",
         "webpage": "www.lyeralarm.de",
-        "logo": "src/assets/images/company_logos/printing-shop-logo-design-vector-templet.jpg"
+        "logo": {
+          "image": "printing-shop-logo-design-vector-templet.jpg",
+          "imageUrl": "src/assets/images/company_logos/printing-shop-logo-design-vector-templet.jpg"
+        }
       },
       "contact": {
         "name": "Horst",
@@ -130,7 +142,10 @@
         "street": "Hüttenstr",
         "number": "125",
         "webpage": "www.berlin-moabit-schenke.de",
-        "logo": "src/assets/images/company_logos/business-logo.jpg"
+        "logo": {
+          "image": "printing-shop-logo-design-vector-templet.jpg",
+          "imageUrl": "src/assets/images/company_logos/printing-shop-logo-design-vector-templet.jpg"
+        }
       },
       "contact": {
         "name": "Walther",
@@ -164,7 +179,11 @@
         "street": "",
         "number": "",
         "createdAt": "2026-02-14T14:09:09.971Z",
-        "webpage": ""
+        "webpage": "",
+        "logo": {
+          "image": "globus-logo.jpg",
+          "imageUrl": "src/assets/images/company_logos/globus-logo.jpg"
+        }
       },
       "contact": {
         "id": "86baf729-9821-482f-9074-4aa553090982",
@@ -177,39 +196,83 @@
       }
     },
     {
-      "id": "10ec",
-      "customerID": "78de12ac-46f4-4945-8739-5f0fce66cdd1",
-      "name": "Kurt",
-      "surname": "Klein",
-      "phone": "015257667275",
-      "email": "kurtOhneGurt@t-online.de",
-      "role": "Druck",
+      "id": "f105",
+      "customerID": "49ad6a10-bbcc-498f-96c2-cd823dafd7d5",
+      "name": "Theo",
+      "surname": "von Lodz",
+      "phone": "0125 -67 456 77",
+      "email": "theo123@web.de",
+      "role": "Design & Druck",
       "td": 14,
       "mnth": 1,
       "year": 2026,
-      "createdAt": "2026-02-14T14:09:09.970Z",
-      "department": "kutbiay@yahoo.de",
+      "createdAt": "2026-02-14T20:18:25.387Z",
+      "department": "Entwicklung",
       "company": {
-        "companyID": "23d8ede3-7b2c-480f-8730-0e437584d7de",
-        "companyName": "Mega Druck GmbH",
-        "phone": "015257667275",
-        "email": "kutbiay@yahoo.de",
+        "companyID": "ec174208-9577-45e7-a689-d51b74e62710",
+        "companyName": "Mega-Company",
+        "phone": "030 - 399 34 56 78",
+        "email": "info@mega-company.de",
         "country": "Germany",
-        "plz": 36358,
+        "plz": 13556,
         "city": "Berlin",
-        "street": "Heisterser Str.",
-        "number": 12,
-        "createdAt": "2026-02-14T14:09:09.971Z",
-        "webpage": "http://www.mega-druck.de"
+        "street": "Turmstr.",
+        "number": 144,
+        "createdAt": "2026-02-14T20:18:25.389Z",
+        "webpage": "http://www.mega-company.de",
+        "logo": {
+          "image": "modern-company-logo.jpg",
+          "imageUrl": "src/assets/images/company_logos/printing-shop-logo-design-vector-templet.jpg"
+        }
       },
       "contact": {
-        "id": "86baf729-9821-482f-9074-4aa553090982",
-        "name": "Kubilay",
-        "surname": "Atmis",
-        "phone": "015257667275",
-        "email": "kutbiay@yahoo.de",
-        "whatsUpNumber": "0152 - 72 66 72 75",
-        "position": "CEO"
+        "id": "ed1c2e39-f61e-498e-9069-cd49acc505d8",
+        "name": "Fritz",
+        "surname": "Weiler",
+        "phone": "0178 - 345 56 77",
+        "email": "fritz.weiler@gmail.com",
+        "whatsUpNumber": "0156 - 76 45 899",
+        "position": "Design & Druck"
+      }
+    },
+    {
+      "id": "1e57",
+      "customerID": "9a4ba870-e9f1-476d-84f6-886ae6a0a97b",
+      "name": "",
+      "surname": "",
+      "phone": "",
+      "email": "",
+      "role": "",
+      "td": 14,
+      "mnth": 1,
+      "year": 2026,
+      "createdAt": "2026-02-14T20:32:03.197Z",
+      "department": "",
+      "company": {
+        "companyID": "c7d0abe2-1d77-48af-bd6a-a2d7763c063e",
+        "companyName": "",
+        "phone": "",
+        "email": "",
+        "country": "Germany",
+        "plz": "",
+        "city": "Berlin",
+        "street": "",
+        "number": "",
+        "createdAt": "2026-02-14T20:32:03.198Z",
+        "webpage": "",
+        "logo": {
+          "image": "brand-name-logo.jpg",
+          "imageUrl": "src/assets/images/company_logos/brand-name-logo.jpg"
+        }
+      },
+      "contact": {
+        "id": "05f7814a-21fc-4fc9-bc5d-2c3a49c70d72",
+        "name": "",
+        "surname": "",
+        "phone": "",
+        "email": "",
+        "whatsUpNumber": "",
+        "position": ""
       }
     }
   ],
@@ -372,5 +435,6 @@
         }
       }
     }
-  ]
+  ],
+  "uploads":[]
 }

@@ -57,6 +57,10 @@ export default {
                 street: '',
                 number: '',
                 webpage: '',
+                logo: {
+                    image: '',
+                    imageUrl: '',
+                },
             },
             contact: {
                 id: '',

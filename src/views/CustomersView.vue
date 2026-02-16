@@ -398,8 +398,8 @@ export default {
                         </div>
                         <!-- Firmenlogo/Image -->
                         <img
-                            :src="kunde.company.logo"
-                            alt="Comapny Logo"
+                            :src="kunde.company.logo.imageUrl"
+                            alt="Company/Firmen Logo"
                             class="mt-1"
                             width="1216"
                             height="640"
