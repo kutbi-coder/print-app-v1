@@ -253,7 +253,7 @@ export default {
             try {
                 // Replace with your backend URL ||
                 const response = await axios.post(
-                    'http://localhost:5155/public/uploads/',
+                    'http://localhost:5155/public/uploads',
                     formData,
                     {
                         /*
