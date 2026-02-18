@@ -112,40 +112,29 @@
         </div>
         <!-- Upload Company-Logo -->
         <div
-            class="file-upload w-105 border border-slate-300 bg-green-100 hover:bg-red-300 rounded p-1 mt-4"
+            class="grid border border-slate-300 bg-green-100 hover:bg-red-300 rounded my-5"
         >
             <h2>File/Logo Upload</h2>
-            <input
-                id="files"
-                type="file"
-                ref="fileInput"
-                class="file-input"
-                @change="handleFileSelect"
-                :disabled="isUploading"
-                accept="image/jpeg, image/png, image/jpg"
-            />
-            <p v-if="errorMessage" class="error">{{ errorMessage }}</p>
-            <p v-if="selectedFile" class="file-info">
-                Selected: {{ selectedFile.name }} ({{
-                    (selectedFile.size / 1024).toFixed(2)
-                }}
-                KB)
-            </p>
-            <button
-                @click="uploadFile"
-                :disabled="!selectedFile || isUploading"
-                class="upload-btn"
-            >
-                {{ isUploading ? 'Uploading...' : 'Upload File' }}
-            </button>
-            <p v-if="uploadSuccess" class="success">
-                File uploaded successfully!
-            </p>
+            <div class="container m-10">
+                <div class="card bg-white">
+                    <img :src="image" alt="card_image" />
+                    <input
+                        @change="handleImage"
+                        class="custom-input"
+                        type="file"
+                        accept="image/*"
+                    />
+                </div>
+                <div class="mt-10" style="text-align: center">
+                    <h3>SERVER IMAGE</h3>
+                    <img :src="remoteUrl" alt="" />
+                </div>
+            </div>
         </div>
     </section>
 </template>
 
-<script lang="ts">
+<script lang="js">
 import {v4 as uuidv4} from 'uuid';
 import {
     ERROR,
@@ -162,6 +151,7 @@ import axios from 'axios';
 
 export default {
     emits: ['updateCompanyData'],
+    components: {},
     setup(props, ctx) {
         ctx.emit('updateCompanyData');
         const companyStore = useCustomersStore();
@@ -182,172 +172,49 @@ export default {
                 imageUrl: '',
             },
         });
-        const fileInput: any = ref(null);
-        const selectedFile: any = ref(null);
-        const errorMessage = ref(''); // To display validation errors
-        const isUploading = ref(false); // Loading state
-        const uploadSuccess = ref(false); // Success state
-
-        const handleFileSelect = () => {
-            //console.clear();
-            const files = fileInput.value.files;
-            if (files.length === 0) return;
-
-            const file = files[0];
-            const allowedTypes = ['image/jpeg', 'image/png', 'image/jpg'];
-            const maxSize = 5 * 1024 * 1024; // 5MB
-
-            // Validate file type
-            if (!allowedTypes.includes(file.type)) {
-                errorMessage.value =
-                    'Only JPG, JPEG, and PNG files are allowed.';
-                selectedFile.value = null;
-                return;
-            }
-
-            // Validate file size
-            if (file.size > maxSize) {
-                errorMessage.value = 'File size must be less than 5MB.';
-                selectedFile.value = null;
-                return;
-            }
-
-            // Validation passed
-            errorMessage.value = '';
-            selectedFile.value = file;
-            console.log('Valid file selected:', selectedFile.value);
-
-            /*
-            if(files.length > 0){
-                selectedFile.value = files
-                console.log('Selected file:', selectedFile.value)
-            }*/
-        };
-        /**
-         * Packing Files with FormData
-         */
-        const createFormData = () => {
-            if (!selectedFile.value) return null;
-
-            const formData = new FormData();
-            formData.append('file', selectedFile.value);
-            // (Optional) Append extra data (e.g., user ID, file description)
-            //formData.append('uploadedBy', 'Vue User');
-            //formData.append('description', 'Profile picture');
-            return formData;
-        };
-
-        const uploadFile = async () => {
-            if (!selectedFile.value) {
-                errorMessage.value = 'No file selected.';
-                return;
-            }
-
-            const formData = createFormData();
-            if (!formData) return;
-
-            isUploading.value = true;
-            errorMessage.value = '';
-            uploadSuccess.value = false;
-
-            try {
-                // Replace with your backend URL ||
-                const response = await axios.post(
-                    'http://localhost:5155/public/uploads',
-                    formData,
-                    {
-                        /*
-                        headers: {
-                            'Content-Type': 'multipart/form-data',
-                        },
-                         Optional: Track upload progress
-                        onUploadProgress: (progressEvent: any) => {
-                            const percent = Math.round(
-                                (progressEvent.loaded * 100) /
-                                    progressEvent.total,
-                            );
-                            console.log(
-                                `Upload progress: ${percent}%`,
-                                formData,
-                            );
-                        },*/
-                    },
-                );
-                console.log('Response:', response.data);
-                /**/
-                if (response.status === 200) {
-                    uploadSuccess.value = true;
-                    console.log('File uploaded successfully:', response.data);
-                }
-            } catch (err: any) {
-                errorMessage.value = `Upload failed: ${err.message}`;
-                console.error('Upload error:', err);
-            } finally {
-                isUploading.value = false;
-            }
-        };
+        const fileInput = ref(null);
 
         return {
             companyStore,
             companyData,
-            handleFileSelect,
-            createFormData,
-            uploadFile,
             fileInput,
-            selectedFile,
-            errorMessage,
-            isUploading,
-            uploadSuccess,
         };
     },
     data() {
         return {
             name: 'CompanyData',
+            file: '',
             previewImage: {},
+            uploadSuccess: false,
+            isUploading: false,
+            image: '',
+            remoteUrl: '',
         };
     },
-    components: {},
     methods: {
-        setDetails() {
-            console.log('CompanyData Details:', this.companyData);
+        handleImage(e) {
+            const selectedImage = e.target.files[0];
+            this.createBase64Image(selectedImage);
         },
-        handleData() {
-            //console.clear();
-            console.info('%chandleData(company):', INFO);
-            console.table(this.companyData);
+        createBase64Image(fileObject) {
+            const reader = new FileReader();
+
+            reader.onload = (e) => {
+                this.image = e.target.result;
+                this.uploadImage();
+            };
+            reader.readAsDataURL(fileObject);
         },
-        xy() {},
-        uploadImage(e) {
-            console.clear();
-            /*const image = e.target.files[0];
-            const reader = new FileReader()
-            reader.readAsDataURL(image)
-            reader.onload = e => {
-                try{
-                   this.previewImage = e.target.result
-                    console.log(this.previewImage)
-                }catch(err){
-                    console.error('%cERROR ' + err, ERROR)
-                }
-
-            }
-
-
-            this.companyData.logo.image = file.name;
-            this.companyData.logo.imageUrl =
-                'src/assets/images/company_logos/' + file.name;
-            */
-
-            const files = this.fileInput.value.files;
-            if (files.length === 0) return;
-
-            if (files.length > 0) {
-                this.selectedFile.value = files[0];
-                console.log('companyData: ', this.selectedFile.value);
-
-                const formData = new FormData();
-                formData.append('logo', this.selectedFile.value);
-            }
+        uploadImage() {
+            const {image} = this;
+            axios
+                .post('http://127.0.0.1:5156/uploads', {image})
+                .then((response) => {
+                    this.remoteUrl = response.data.url;
+                })
+                .catch((err) => {
+                    return new ERROR(err.message);
+                });
         },
     },
     mounted() {
@@ -357,50 +224,32 @@ export default {
 };
 </script>
 
+<!-- Styling scoped -->
 <style scoped>
-.file-upload {
-    max-width: 500px;
-    margin: 2rem auto;
-    padding: 2rem;
-    border: 1px solid #ddd;
-    border-radius: 8px;
+* {
+    font-family: Arial, Helvetica, sans-serif;
 }
-.error {
-    color: #dc3545;
+body {
+    background: #d8dddb;
 }
-.file-info {
-    color: #28a745;
+.container {
+    display: flex;
+    justify-content: center;
 }
-.upload-btn {
-    margin-top: 1rem;
-    padding: 0.5rem 1rem;
-    background: #42b983;
-    color: white;
-    border: none;
-    border-radius: 4px;
-    cursor: pointer;
+.mt-10 {
+    margin-top: 10rem;
 }
-.upload-btn:disabled {
-    background: #6c757d;
-    cursor: not-allowed;
+.bg-white {
+    background: #fff;
 }
-.success {
-    color: #28a745;
-    font-weight: bold;
+.card {
+    height: 10rem;
+    width: 20rem;
+    border-radius: 10px;
+    padding: 20px;
+    text-align: center;
 }
-
-input#files {
-    color: crimson;
-    background-color: azure;
-    padding: 5px;
-    font-weight: 900;
-    margin: 3px 0;
-}
-input#files:hover,
-label:hover {
-    display: block;
-    color: crimson;
-    background-color: silver;
-    cursor: pointer;
+img {
+    width: 7rem;
 }
 </style>

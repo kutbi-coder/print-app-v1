@@ -7,6 +7,9 @@ import { Tab, Tabs } from 'vue3-tabs-component';
 import App from './App.vue';
 import router from './router';
 
+/**
+ * Vue 3 App
+ */
 const app = createApp(App);
 //app.config.globalProperties.config = config;
 
