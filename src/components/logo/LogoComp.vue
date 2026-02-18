@@ -6,7 +6,7 @@
             data-role="logo"
             @click="$router.push('/neu')"
         >
-            <img class="" src="../../assets/images/dp_Logo.png" />
+            <img class="" src="../../assets/images/company_logos/dp_logo.png" />
         </div>
         <!-- Duruprint Data -->
         <div class="">

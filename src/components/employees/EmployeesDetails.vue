@@ -79,7 +79,7 @@ export default {
 
 <style scoped>
 img {
-    margin: 0.25rem;
+    margin: 1.25rem;
 }
 [data-role='icons'] {
     margin: 2rem 3rem;
