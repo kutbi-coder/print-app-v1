@@ -111,26 +111,7 @@
             </div>
         </div>
         <!-- Upload Company-Logo -->
-        <div
-            class="grid border border-slate-300 bg-green-100 hover:bg-red-300 rounded my-5"
-        >
-            <h2>File/Logo Upload</h2>
-            <div class="container m-10">
-                <div class="card bg-white">
-                    <img :src="image" alt="card_image" />
-                    <input
-                        @change="handleImage"
-                        class="custom-input"
-                        type="file"
-                        accept="image/*"
-                    />
-                </div>
-                <div class="mt-10" style="text-align: center">
-                    <h3>SERVER IMAGE</h3>
-                    <img :src="remoteUrl" alt="" />
-                </div>
-            </div>
-        </div>
+        <UploadCompanyLogo />
     </section>
 </template>
 
@@ -145,13 +126,14 @@ import {
     HINWEIS,
     MOUNTED,
 } from '../../assets/js/.config.js';
+import UploadCompanyLogo from './UploadCompanyLogo.vue';
 import {ref, reactive, onMounted} from 'vue';
 import {useCustomersStore} from '../../stores/modules/customersStore';
 import axios from 'axios';
 
 export default {
     emits: ['updateCompanyData'],
-    components: {},
+    components: {UploadCompanyLogo},
     setup(props, ctx) {
         ctx.emit('updateCompanyData');
         const companyStore = useCustomersStore();
@@ -183,12 +165,6 @@ export default {
     data() {
         return {
             name: 'CompanyData',
-            file: '',
-            previewImage: {},
-            uploadSuccess: false,
-            isUploading: false,
-            image: '',
-            remoteUrl: '',
         };
     },
     methods: {
@@ -232,13 +208,7 @@ export default {
 body {
     background: #d8dddb;
 }
-.container {
-    display: flex;
-    justify-content: center;
-}
-.mt-10 {
-    margin-top: 10rem;
-}
+
 .bg-white {
     background: #fff;
 }
