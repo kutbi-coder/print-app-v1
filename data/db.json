@@ -20,7 +20,7 @@
         "webpage": "www.sueper-doener.de",
         "logo": {
           "image": "business-logo.jpg",
-          "imageUrl": "src/assets/images/company_logos/business-logo.jpg"
+          "imageUrl": "src/assets/images/company_logos/brand-name-logo.jpg"
         }
       },
       "contact": {
@@ -51,7 +51,7 @@
         "webpage": "www.sally-fashions.de",
         "logo": {
           "image": "Elektriker-Logo-Design.png",
-          "imageUrl": "src/assets/images/company_logos/Elektriker-Logo-Design.png"
+          "imageUrl": "src/assets/images/company_logos/simple-company-logo-design.jpg"
         }
       },
       "contact": {
@@ -234,126 +234,6 @@
         "whatsUpNumber": "0156 - 76 45 899",
         "position": "Design & Druck"
       }
-    },
-    {
-      "id": "1e57",
-      "customerID": "9a4ba870-e9f1-476d-84f6-886ae6a0a97b",
-      "name": "",
-      "surname": "",
-      "phone": "",
-      "email": "",
-      "role": "",
-      "td": 14,
-      "mnth": 1,
-      "year": 2026,
-      "createdAt": "2026-02-14T20:32:03.197Z",
-      "department": "",
-      "company": {
-        "companyID": "c7d0abe2-1d77-48af-bd6a-a2d7763c063e",
-        "companyName": "",
-        "phone": "",
-        "email": "",
-        "country": "Germany",
-        "plz": "",
-        "city": "Berlin",
-        "street": "",
-        "number": "",
-        "createdAt": "2026-02-14T20:32:03.198Z",
-        "webpage": "",
-        "logo": {
-          "image": "brand-name-logo.jpg",
-          "imageUrl": "src/assets/images/company_logos/brand-name-logo.jpg"
-        }
-      },
-      "contact": {
-        "id": "05f7814a-21fc-4fc9-bc5d-2c3a49c70d72",
-        "name": "",
-        "surname": "",
-        "phone": "",
-        "email": "",
-        "whatsUpNumber": "",
-        "position": ""
-      }
-    },
-    {
-      "id": "d002",
-      "customerID": "7ec1205a-f767-4bfb-8d8c-8627a10501c3",
-      "name": "",
-      "surname": "",
-      "phone": "",
-      "email": "",
-      "role": "",
-      "td": 16,
-      "mnth": 1,
-      "year": 2026,
-      "createdAt": "2026-02-16T19:07:22.808Z",
-      "department": "",
-      "company": {
-        "companyID": "d1451186-2bb0-4c36-9078-555c18530478",
-        "companyName": "",
-        "phone": "",
-        "email": "",
-        "country": "Germany",
-        "plz": "",
-        "city": "Berlin",
-        "street": "",
-        "number": "",
-        "createdAt": "2026-02-16T19:07:56.586Z",
-        "webpage": "",
-        "logo": {
-          "image": "",
-          "imageUrl": ""
-        }
-      },
-      "contact": {
-        "id": "581a857a-842d-46ff-9ef4-69a3c2d3e02f",
-        "name": "",
-        "surname": "",
-        "phone": "",
-        "email": "",
-        "whatsUpNumber": "",
-        "position": ""
-      }
-    },
-    {
-      "id": "25ac",
-      "customerID": "f745bc84-b87f-45bf-9c61-82f55eec0c29",
-      "name": "",
-      "surname": "",
-      "phone": "",
-      "email": "",
-      "role": "",
-      "td": 17,
-      "mnth": 1,
-      "year": 2026,
-      "createdAt": "2026-02-17T15:54:08.780Z",
-      "department": "",
-      "company": {
-        "companyID": "d9359014-e387-40a5-99f9-acd01dddff34",
-        "companyName": "",
-        "phone": "",
-        "email": "",
-        "country": "Germany",
-        "plz": "",
-        "city": "Berlin",
-        "street": "",
-        "number": "",
-        "createdAt": "2026-02-17T15:54:08.782Z",
-        "webpage": "",
-        "logo": {
-          "image": "",
-          "imageUrl": ""
-        }
-      },
-      "contact": {
-        "id": "a530b6e8-d837-47a7-bf14-8515df8af5e8",
-        "name": "",
-        "surname": "",
-        "phone": "",
-        "email": "",
-        "whatsUpNumber": "",
-        "position": ""
-      }
     }
   ],
   "mitarbeiter": [
@@ -503,7 +383,7 @@
       "mobile": "015257667275",
       "image": "../src/assets/images/avatars/Avatar_Michael.png",
       "isLogged": true,
-      "favs": false,
+      "favs": true,
       "company_since": "2026-02-02",
       "private": {
         "address": {

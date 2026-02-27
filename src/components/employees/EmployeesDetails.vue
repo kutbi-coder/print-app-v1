@@ -82,12 +82,12 @@ img {
     margin: 1.25rem;
 }
 [data-role='icons'] {
-    margin: 2rem 3rem;
+    margin: 0rem;
     padding: 0.5rem;
     color: darkorange;
 }
 [data-role='icons'] i {
-    margin-left: 0.5rem;
+    margin: 1.5rem 0.5rem;
     font-size: 24pt;
 }
 .active {

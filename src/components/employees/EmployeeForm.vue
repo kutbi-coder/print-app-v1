@@ -238,14 +238,14 @@
                 </div>
             </div>
             <!-- Buttons -->
-            <div class="col-span-2 w-full px-3 m-3">
+            <div class="flex w-full px-3 ml-25">
                 <button
-                    class="bg-slate-500 hover:bg-red-700 text-white font-bold py-2 px-4 rounded-full m-3"
+                    class="bg-slate-500 hover:bg-red-700 text-white font-bold py-2 px-4 rounded-3xl m-3"
                 >
                     Abbrechen
                 </button>
                 <button
-                    class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded-full m-3"
+                    class="bg-blue-500 hover:bg-green-700 text-white font-bold py-2 px-4 rounded-3xl m-3"
                 >
                     Hinzufügen
                 </button>
