@@ -64,8 +64,9 @@ export default {
             remoteUrl: '',
             imageData: {
                 blob: Blob,
-                remoteUrl: '',
-                imageName: '',
+                url: '',
+                name: '',
+                type: '',
             },
         };
     },
@@ -74,34 +75,28 @@ export default {
             //console.clear();
             const selectedImage = (this.companyLogo.blob = e.target.files[0]);
             this.companyLogo.name = selectedImage.name;
-            /*
-            console.info(
-                '%cselectedImage:',
-                INFO,
-                selectedImage,
-                this.imageName,
-            );
-            */
             this.createBase64Image(selectedImage);
         },
         createBase64Image(fileObject) {
             const reader = new FileReader();
+            console.info('%cfileObject:', INFO, fileObject, reader);
+            this.imageData.name = fileObject.name;
 
             reader.onload = (e) => {
-                this.image = e.target.result;
-                this.uploadImage();
+                this.image = this.imageData.blob = e.target.result;
+                this.uploadImage(this.imageData);
             };
-            //console.info('%cfileObject:', INFO, fileObject);
+
             reader.readAsDataURL(fileObject);
         },
-        uploadImage() {
-            const {image} = this;
+        uploadImage(data) {
+            const image = data;
 
             axios
-                .post('http://127.0.0.1:5156/uploads', {image})
+                .post('http://127.0.0.1:5156/uploads', image)
                 .then((response) => {
-                    this.remoteUrl = response.data.url;
-                    //this.companyLogo.name = response.data.imageName;
+                    this.imageData.url = this.remoteUrl = response.data.url;
+                    console.info('%cimageData: ', INFO, this.imageData);
                     this.uploadSuccess = true;
                 })
                 .catch((err) => {

@@ -14,13 +14,13 @@ express_app.use(express.static('./src/assets/images/company_logos'));
 express_app.use(bodyParser.json({limit: '50mb', name: 'default'}));
 
 express_app.post('/uploads', (req, res) => {
-    const {image} = req.body;
+    const image = req.body;
     //console.info('UPLOAD _req.body:', image);
-    /**/
+    /* base64Img(): https://www.npmjs.com/package/base64-img */
     base64Img.img(
-        image,
+        image.blob,
         './src/assets/images/company_logos',
-        Date.now(),
+        image.name,
         function (err, filepath) {
             const pathArr = filepath.split('/');
             const fileName = pathArr[pathArr.length - 1];
