@@ -46,8 +46,9 @@ export default {
     setup() {
         const companyStore = useCustomersStore();
         const companyLogo = {
-            image: '',
-            imageUrl: '',
+            name: '',
+            blob: Blob,
+            remoteUrl: '',
         };
 
         return {companyStore, companyLogo};
@@ -61,11 +62,26 @@ export default {
             isUploading: false,
             image: '',
             remoteUrl: '',
+            imageData: {
+                blob: Blob,
+                remoteUrl: '',
+                imageName: '',
+            },
         };
     },
     methods: {
         handleImage(e) {
-            const selectedImage = e.target.files[0];
+            //console.clear();
+            const selectedImage = (this.companyLogo.blob = e.target.files[0]);
+            this.companyLogo.name = selectedImage.name;
+            /*
+            console.info(
+                '%cselectedImage:',
+                INFO,
+                selectedImage,
+                this.imageName,
+            );
+            */
             this.createBase64Image(selectedImage);
         },
         createBase64Image(fileObject) {
@@ -75,17 +91,17 @@ export default {
                 this.image = e.target.result;
                 this.uploadImage();
             };
+            //console.info('%cfileObject:', INFO, fileObject);
             reader.readAsDataURL(fileObject);
-            console.info('%cfileObject:', INFO, fileObject, reader);
         },
         uploadImage() {
             const {image} = this;
-            console.info('%cimage:', INFO, this.image);
+
             axios
                 .post('http://127.0.0.1:5156/uploads', {image})
                 .then((response) => {
                     this.remoteUrl = response.data.url;
-                    console.info('%cresponseData:', INFO, response.data, image);
+                    //this.companyLogo.name = response.data.imageName;
                     this.uploadSuccess = true;
                 })
                 .catch((err) => {

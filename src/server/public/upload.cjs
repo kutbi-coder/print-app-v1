@@ -11,10 +11,12 @@ const port = 5156;
 express_app.use(cors());
 // './src/server/public'
 express_app.use(express.static('./src/assets/images/company_logos'));
-express_app.use(bodyParser.json({limit: '50mb'}));
+express_app.use(bodyParser.json({limit: '50mb', name: 'default'}));
 
 express_app.post('/uploads', (req, res) => {
     const {image} = req.body;
+    //console.info('UPLOAD _req.body:', image);
+    /**/
     base64Img.img(
         image,
         './src/assets/images/company_logos',
@@ -26,6 +28,7 @@ express_app.post('/uploads', (req, res) => {
             res.status(200).json({
                 success: true,
                 url: `http://127.0.0.1:${port}/${fileName}`,
+                name: `${fileName}`,
             });
         },
     );
