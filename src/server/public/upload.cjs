@@ -15,7 +15,9 @@ express_app.use(bodyParser.json({limit: '50mb', name: 'default'}));
 
 express_app.post('/uploads', (req, res) => {
     const image = req.body;
-    //console.info('UPLOAD _req.body:', image);
+
+    console.info('UPLOAD _req.body:', image);
+
     /* base64Img(): https://www.npmjs.com/package/base64-img */
     base64Img.img(
         image.blob,

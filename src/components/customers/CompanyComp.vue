@@ -111,7 +111,7 @@
             </div>
         </div>
         <!-- Upload Company-Logo -->
-        <UploadCompanyLogo />
+        <UploadCompanyLogo class="child" @setLogoData="getLogoData" />
     </section>
 </template>
 
@@ -132,7 +132,7 @@ import {useCustomersStore} from '../../stores/modules/customersStore';
 import axios from 'axios';
 
 export default {
-    emits: ['updateCompanyData'],
+    emits: ['updateCompanyData', 'updateLogoData'],
     components: {UploadCompanyLogo},
     setup(props, ctx) {
         ctx.emit('updateCompanyData');
@@ -150,8 +150,13 @@ export default {
             createdAt: new Date(),
             webpage: '',
             logo: {
-                image: '',
-                imageUrl: '',
+                blob: Blob,
+                name: 'business-logo.jpg',
+                url: 'src/assets/images/company_logos/business-logo.jpg',
+                type: '',
+                lastModified: null,
+                lastModifiedDate: null,
+                size: 0,
             },
         });
         const fileInput = ref(null);
@@ -168,34 +173,34 @@ export default {
         };
     },
     methods: {
-        handleImage(e) {
-            const selectedImage = e.target.files[0];
-            this.createBase64Image(selectedImage);
+        handleData() {
+            console.clear();
+            console.info('%chandleData(CompanyData): ', INFO);
+            //this.companyData.logo = UploadCompanyLogo.data().imageData;
+            console.table(this.companyData);
         },
-        createBase64Image(fileObject) {
-            const reader = new FileReader();
-
-            reader.onload = (e) => {
-                this.image = e.target.result;
-                this.uploadImage();
-            };
-            reader.readAsDataURL(fileObject);
-        },
-        uploadImage() {
-            const {image} = this;
-            axios
-                .post('http://127.0.0.1:5156/uploads', {image})
-                .then((response) => {
-                    this.remoteUrl = response.data.url;
-                })
-                .catch((err) => {
-                    return new ERROR(err.message);
-                });
+        getLogoData(uploadedLogoData) {
+            this.companyData.logo = uploadedLogoData;
+            console.table(this.companyData.logo);
+            alert('Uploaded data: ' + uploadedLogoData);
         },
     },
     mounted() {
         console.info('%cCompanyComp mounted ...', MOUNTED);
         this.companyData.companyID = uuidv4();
+    },
+    updated() {
+        this.companyStore = this.companyData;
+
+        /*
+        console.info(
+            '%cupdated CompanyComp',
+            WARNING,
+            this.companyStore,
+            this.companyData,
+            UploadCompanyLogo.data().imageData,
+        );
+        */
     },
 };
 </script>

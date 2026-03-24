@@ -16,7 +16,7 @@
                     placeholder="Max"
                 />
             </div>
-            <!-- Telefon -->
+            <!-- Nachname -->
             <div class="col-span-2 md:col-span-1">
                 <label class="block text-sm font-medium text-gray-700"
                     >Nachname</label
@@ -28,7 +28,7 @@
                     placeholder="Mustermann"
                 />
             </div>
-            <!-- Role -->
+            <!-- Rolle/Position -->
             <div class="col-span-2 md:col-span-1">
                 <label class="block text-sm font-medium text-gray-700"
                     >Role</label
@@ -41,7 +41,7 @@
                 />
             </div>
         </div>
-        <!-- -->
+        <!-- Email | Telefon | Abteilung -->
         <div data-role="" class="flex justify-between items-end">
             <!-- Email -->
             <div class="col-span-2 md:col-span-1">
@@ -76,7 +76,7 @@
                     type="text"
                     v-model="customerData.department"
                     class="bg-yellow-50 mt-1 block border border-gray-300 rounded-md p-1 focus:ring-vue-green focus:border-vue-green"
-                    placeholder="m.mustermann@exam.com"
+                    placeholder="Planung & Design | Druck"
                 />
             </div>
         </div>
@@ -137,7 +137,7 @@ onMounted(() => {
 
 defineExpose({custmRef, customerData});
 </script>
-
+<!-- Scoped-Styles-Part -->
 <style scoped>
 section {
     background-color: inherit;

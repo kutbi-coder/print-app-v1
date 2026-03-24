@@ -1,3 +1,4 @@
+<!-- Template-Part -->
 <template>
     <!-- MAIN -->
     <main class="bg-white mt-5 p-5">
@@ -19,7 +20,7 @@
         </form>
     </main>
 </template>
-
+<!-- Script-Part -->
 <script lang="ts">
 import {useRouter} from 'vue-router';
 import ContactComp from '@/components/customers/ContactComp.vue';
@@ -58,8 +59,13 @@ export default {
                 number: '',
                 webpage: '',
                 logo: {
-                    image: '',
-                    imageUrl: '',
+                    blob: Blob,
+                    url: '',
+                    name: '',
+                    type: '',
+                    lastModified: 0,
+                    lastModifiedDate: Date,
+                    size: 0,
                 },
             },
             contact: {
@@ -86,21 +92,24 @@ export default {
     },
     methods: {
         addNewCustomer() {
-            console.clear();
-            console.info('%cSubmit ...', INFO);
-            console.log('%cNewKunde: ', INFO, this.newkunde, this.data);
+            //console.clear();
+            console.info('%caddNewCustomer -> Submit ...', INFO);
+
             try {
                 if (
                     this.$refs.custmItems &&
                     this.$refs.compItems &&
                     this.$refs.contItems
                 ) {
+                    console.log('%cNewKunde: ', INFO, this.newkunde, this.data);
+                    /*
                     console.log(
                         'custmChild-Data:',
                         this.$refs.custmItems['customerData'],
                         this.$refs.compItems['companyData'],
                         this.$refs.contItems['contactData'],
                     );
+                    */
                     this.data = this.$refs.custmItems['customerData'];
                     this.data.company = this.$refs.compItems['companyData'];
                     this.data.contact = this.$refs.contItems['contactData'];
@@ -116,3 +125,5 @@ export default {
     },
 };
 </script>
+<!-- Scoped-Styles-Part -->
+<style scoped></style>
