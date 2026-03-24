@@ -350,5 +350,17 @@
       }
     }
   ],
-  "uploads": []
+  "uploads": [],
+  "links": [
+    {
+      "webpage": "https://itechtuts.com/emitting-events-from-child-to-parent-in-vuejs",
+      "issue": "Emitting Events from Child to Parent in Vue.js",
+      "description": "This in-depth tutorial explores how to emit events from child to parent in Vue.js.It guides you step by step with practical examples, professional explanations, and best practices. Whether you’re new to Vue or polishing your advanced skills, this guide will make parent-child communication in Vue.js crystal clear."
+    },
+    {
+      "webpage": "https://stackoverflow.com/questions/11956710/git-recover-deleted-file-where-no-commit-was-made-after-the-delete",
+      "issue": "git recover deleted file",
+      "description": "git recover deleted file where no commit was made after the delete"
+    }
+  ]
 }
