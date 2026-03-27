@@ -3,14 +3,14 @@ import { computed, ref } from 'vue';
 
 import { CVSStore } from './modules/canvasStore';
 import { useEmployeesStore } from './modules/employeesStore';
-import { orderStore } from './modules/orderStore';
+import { useOrderStore } from './modules/orderStore';
 
 export const useStore = defineStore('store', () => {
     const count = ref(0);
     const items = ref([]);
 
     //const Employees = handleEmployees();
-    const Order = orderStore();
+    const Order = useOrderStore();
     const CVSData = CVSStore();
 
     function confirmOrder(orderId: string, confirmationData: any) {

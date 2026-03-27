@@ -14,7 +14,7 @@
                     class="bg-yellow-50 block border border-gray-300 rounded-md p-1 focus:ring-vue-green focus:border-vue-green"
                     v-model="contactData.name"
                 />
-                <!--
+                <!-- Suchfeld Name
                 <p class="text-sm text-red-300">{{ contactData.name }}</p>
                 -->
             </div>

@@ -61,7 +61,7 @@ import {
     HINWEIS,
 } from '../assets/js/.config.js';
 
-import {orderStore} from '../stores/modules/orderStore';
+import {useOrderStore} from '../stores/modules/orderStore';
 
 import ContactComp from '../components/customers/ContactComp.vue';
 import ProductArtComp from '../components/products/ProductArtComp.vue';
@@ -72,7 +72,7 @@ import OrderSignatureComp from '../components/products/OrderSignatureComp.vue';
 
 console.info('%cNewOrderView setup ...', INFO);
 const router = useRouter();
-const order: any = orderStore();
+const order: any = useOrderStore();
 
 const form = reactive({
     id: '',
@@ -92,16 +92,18 @@ let sig = reactive({});
 onMounted(() => {
     //console.clear()
     console.log('%cNewOrderView mounted ...', HEADING);
+
     console.info('Letzter Kunde: ', form);
 });
 
 // Handling Submit: Calls orderStore.createOrder()
 const handleSubmit = () => {
     //console.clear()
-    console.log('%chandleSubmit is working', HINWEIS);
-    order.createOrder({...form});
+    console.log('%chandleSubmit is working', HINWEIS, order, form);
+    order.addOrder({...form});
+    //order.createOrder({...form});
     //console.log(form)
-    router.push('/');
+    //router.push('/');
 };
 </script>
 

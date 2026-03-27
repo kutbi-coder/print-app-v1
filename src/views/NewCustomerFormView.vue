@@ -29,7 +29,6 @@ import CompanyComp from '@/components/customers/CompanyComp.vue';
 import {useCustomersStore} from '../stores/modules/customersStore';
 import {HEADING, WARNING, INFO, ERROR} from '../assets/js/.config.js';
 import {reactive, ref, useTemplateRef} from 'vue';
-import {CustomersStore} from '../../../storage_mongodb/src/stores/modules/customersStore';
 
 export default {
     components: {ContactComp, CustomerComp, CompanyComp},
