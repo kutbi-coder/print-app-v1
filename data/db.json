@@ -361,6 +361,36 @@
       "webpage": "https://stackoverflow.com/questions/11956710/git-recover-deleted-file-where-no-commit-was-made-after-the-delete",
       "issue": "git recover deleted file",
       "description": "git recover deleted file where no commit was made after the delete"
+    },
+    {
+      "webpage": "https://www.vuescript.com/best-file-upload/",
+      "issue": "7 Best File Upload Components",
+      "description": "As a frontend developer, have you ever been in need of a modern and user-friendly file upload component? If you’ve answered both yes, it’s great that you came here."
+    },
+    {
+      "webpage": "https://www.vuescript.com/dragndrop-multifile-upload/",
+      "issue": "Drag’n’drop Multifile Upload Component For Vue",
+      "description": "A lightweight and elegant file upload component for Vue.js, supports drag and drop upload, directory upload, chunk upload, image crop, and much more."
+    },
+    {
+      "webpage": "https://v3.primevue.org/fileupload/",
+      "issue": "PrimeVue File Upload",
+      "description": "FileUpload is an advanced uploader with dragdrop support, multi file uploads, auto uploading, progress tracking and validations."
+    },
+    {
+      "webpage": "https://gist.github.com/ashwch/946ad983977c9107db7ee9abafeb95bd",
+      "issue": "Git Worktrees: From Zero to Hero",
+      "description": "Git worktrees let you have: Multiple working directories from the same repository - Different branches checked out simultaneously - Independent work in each directory"
+    },
+    {
+      "webpage": "",
+      "issue": "",
+      "description": ""
+    },
+    {
+      "webpage": "",
+      "issue": "",
+      "description": ""
     }
   ]
 }

@@ -284,6 +284,8 @@
 <script setup lang="ts">
 import {reactive, ref, onMounted, onUpdated} from 'vue';
 import {
+    MOUNTED,
+    UPDATED,
     ERROR,
     HEADING,
     INFO,
@@ -314,14 +316,24 @@ const data = reactive({
 });
 
 onMounted(() => {
-    console.info('%cFalzenVeredeln mounted ...', HEADING);
+    console.info('%cFalzenVeredeln ... onMounted', MOUNTED);
 });
 
 onUpdated(() => {
     console.clear();
-    console.info('Falzen ... updated: ');
+    console.info('%cFalzen ... onUpdated: ', UPDATED);
     console.info(data);
 });
+
+const handleProductFalzenHeftenData = () => {
+    //console.clear();
+    /* OrderStore is also empty not added to OrderStore (form);
+     */
+    console.info('%chandleProductFalzenHeftenData: ', INFO, data);
+
+    console.table(data);
+    return data;
+};
 </script>
 
 <style scoped></style>

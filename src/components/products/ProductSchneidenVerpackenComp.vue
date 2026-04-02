@@ -1,4 +1,3 @@
-import { reactive, onMounted } from 'vue';
 <template>
     <div class="grid grid-cols-1">
         <h2 class="text-2xl text-red-900">Nur schneiden und verpacken</h2>
@@ -13,7 +12,8 @@ import { reactive, onMounted } from 'vue';
 </template>
 
 <script setup lang="ts">
-import {onMounted} from 'vue';
+import {HEADING, INFO, MOUNTED} from '../../assets/js/.config.js';
+import {reactive, onMounted, onUpdated} from 'vue';
 
 const confirm = () => {
     //console.clear()
@@ -25,6 +25,10 @@ const confirm = () => {
 };
 
 onMounted(() => {
-    console.log('SchneidenVerpacken mounted ...');
+    console.info('%cProductSchneidenVerpackenComp ... onMounted: ', MOUNTED);
+});
+
+onUpdated(() => {
+    console.info('%cProductSchneidenVerpackenComp ... onMounted: ', INFO);
 });
 </script>

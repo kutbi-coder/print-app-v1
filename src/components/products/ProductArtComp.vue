@@ -1,6 +1,10 @@
+<!-- Script-Part-Beegin -->
 <script setup>
+import {useOrderStore} from '../../stores/modules/orderStore';
 import {reactive, ref, computed, onMounted, onUpdated} from 'vue';
+import {HEADING, INFO, MOUNTED} from '../../assets/js/.config.js';
 
+const OrderStore = useOrderStore();
 const form = reactive({
     productType: '',
     productPages: '',
@@ -83,11 +87,7 @@ const grammatur = reactive([
 ]);
 
 onMounted(() => {
-    console.info(
-        '%conMounted: ',
-        'color:darkgreen;font-size:13pt;font-weight:bold;',
-        form,
-    );
+    console.info('%cProductArtComp ... onMounted: ', MOUNTED, form);
 });
 
 onUpdated(() => {
@@ -96,29 +96,20 @@ onUpdated(() => {
     form.productMaterial = material;
     form.productGrammatur = grammatur;
     */
-    console.log('updated: ', form);
+    //console.log('updated: ', form);
 });
 
 const handleProductArtData = () => {
-    console.clear();
-    console.info(
-        '%chandleProductArtData: ',
-        'color:darkblue;font-size:11pt;font-weight:bold;',
-        form,
-    );
-};
+    //console.clear();
+    /* OrderStore is also empty not added to OrderStore (form);
+     */
+    console.info('%chandleProductArtData: ', INFO);
 
-/*
-const getProductType = computed(() => {
-  return `${productType.value}`
-})
-  */
-const getProductType = (val) => {
-    console.clear();
-    return 'what ...' + val;
+    console.table(form);
+    return form;
 };
 </script>
-
+<!-- Template-Part-Begin -->
 <template>
     <section
         class="grid grid-cols-3 gap-6 my-5"
@@ -239,7 +230,7 @@ const getProductType = (val) => {
         </div>
     </section>
 </template>
-
+<!-- Scoped-Styles-Part -->
 <style scoped>
 section {
     margin-top: 0.5rem;

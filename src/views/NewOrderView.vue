@@ -11,7 +11,7 @@
     </div>
 
     <!-- Customer Components -->
-    <ContactComp />
+    <ProductCompanySearch />
 
     <!-- v-model="form.customer" muss eingefügt werden!-->
     <form @submit.prevent="handleSubmit" class="grid grid-cols-1 gap-12">
@@ -47,12 +47,29 @@
     </form>
 </template>
 
-<script setup lang="ts">
+<script setup lang="js">
 console.clear();
-
+/*
+interface Item {
+    id: String;
+    customer: String;
+    productArt: {
+        type: String;
+        format: String;
+        weight: Number;
+        quantity: Number;
+    };
+    status: String;
+    createdAt: Date;
+    employeeJpeg: String;
+    customerJpeg: String;
+}
+*/
+//import {HEADING, INFO, MOUNTED} from '../assets/js/.config.js';
 import {reactive, onMounted} from 'vue';
 import {useRouter} from 'vue-router';
 import {
+    MOUNTED,
     ERROR,
     HEADING,
     INFO,
@@ -63,46 +80,75 @@ import {
 
 import {useOrderStore} from '../stores/modules/orderStore';
 
-import ContactComp from '../components/customers/ContactComp.vue';
+import ProductCompanySearch from '../components/products/ProductCompanySearch.vue';
 import ProductArtComp from '../components/products/ProductArtComp.vue';
 import ProductVerarbeitungComp from '../components/products/ProductVerarbeitungComp.vue';
 import ProductVorstufeComp from '../components/products/ProductVorstufeComp.vue';
 import ProductSkizzeComp from '../components/products/ProductSkizzeComp.vue';
 import OrderSignatureComp from '../components/products/OrderSignatureComp.vue';
+import {v4 as uuidv4} from 'uuid';
 
 console.info('%cNewOrderView setup ...', INFO);
 const router = useRouter();
-const order: any = useOrderStore();
+const orderStore = useOrderStore();
 
-const form = reactive({
+const order = reactive({
     id: '',
-    customer: '',
-    productType: '',
-    paperFormat: '',
-    paperWeight: 0,
-    quantity: 0,
-    status: '',
+    customer: {
+        contactId: '',
+        contactName: '',
+        companyId: '',
+        companyName: '',
+    },
+    productArt: {
+        type: '',
+        format: '',
+        weight: 0,
+        quantity: 0,
+    },
+    status: ['Auftragseingang', 'Bearbeitung', 'Stornieren', 'Erledigt'],
     createdAt: 0,
+    productPrestage: {
+        layout: '',
+        layouttermin: '',
+        liefertermin: '',
+        musteransicht: [],
+        druck: '',
+        preisstaffelung: [],
+        stueckzahl: 0,
+        produktpreis: 0,
+    },
     employeeJpeg: '',
     customerJpeg: '',
 });
-let sig = reactive({});
+
+const orders = [];
 
 // OnMounted
 onMounted(() => {
     //console.clear()
-    console.log('%cNewOrderView mounted ...', HEADING);
-
-    console.info('Letzter Kunde: ', form);
+    console.log('%cNewOrderView mounted ...', MOUNTED);
+    console.info('Order - Data: ', order);
 });
+
+const createOrder = () => {
+    order.id = uuidv4();
+    order.createdAt = Date();
+    order.customer.contactId = uuidv4();
+    order.customer.contactName = 'Lutz';
+
+    return order;
+};
 
 // Handling Submit: Calls orderStore.createOrder()
 const handleSubmit = () => {
-    //console.clear()
-    console.log('%chandleSubmit is working', HINWEIS, order, form);
-    order.addOrder({...form});
+    console.clear();
+    console.log('%chandleSubmit is working', HINWEIS, 'Order: ', order);
+    orders.push(createOrder());
+    console.log('Bestellungen: ', orders);
+    orderStore.addOrder(orders);
     //order.createOrder({...form});
-    //console.log(form)
+
     //router.push('/');
 };
 </script>

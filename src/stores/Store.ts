@@ -29,6 +29,7 @@ export const useStore = defineStore('store', () => {
         }
     }
 
+    // Creating Order
     const createOrder = (obj: any) => {
         obj.id = '_' + obj.customer + '_' + ++obj.id;
         obj.status = 'Auftragsannahme: ';
