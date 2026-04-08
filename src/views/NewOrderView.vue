@@ -11,12 +11,12 @@
     </div>
 
     <!-- Customer Components -->
-    <ProductCompanySearch />
+    <ProductCompanySearch @updateContactData="getCustomerData" />
 
     <!-- v-model="form.customer" muss eingefügt werden!-->
     <form @submit.prevent="handleSubmit" class="grid grid-cols-1 gap-12">
         <!-- form.productType-->
-        <ProductArtComp />
+        <ProductArtComp @updateProductArtData="getProductArtData" />
 
         <!-- form.productFormat -->
         <ProductVerarbeitungComp />
@@ -27,7 +27,7 @@
         <!-- Freihandskizze - Canvas -->
         <ProductSkizzeComp />
         <!-- Canvas -> (Unterschrift) -->
-        <OrderSignatureComp />
+        <OrderSignatureComp @storeSignatureData="storeOrderSignature" />
 
         <!-- Buttons: Abbrechen & Confirm/Bestätigen -->
         <div class="flex justify-end gap-3 mt-4 pt-3">
@@ -45,10 +45,19 @@
             </button>
         </div>
     </form>
+    <!-- For Testing something -->
+    <footer>
+        <button
+            class="bg-gray-500 px-4 py-2 text-white hover:bg-red-500 rounded-md"
+            @click="cleanOrder"
+        >
+            Clean Order
+        </button>
+    </footer>
 </template>
 
 <script setup lang="js">
-console.clear();
+//console.clear();
 /*
 interface Item {
     id: String;
@@ -65,18 +74,9 @@ interface Item {
     customerJpeg: String;
 }
 */
-//import {HEADING, INFO, MOUNTED} from '../assets/js/.config.js';
+
 import {reactive, onMounted} from 'vue';
 import {useRouter} from 'vue-router';
-import {
-    MOUNTED,
-    ERROR,
-    HEADING,
-    INFO,
-    SUCCESS,
-    WARNING,
-    HINWEIS,
-} from '../assets/js/.config.js';
 
 import {useOrderStore} from '../stores/modules/orderStore';
 
@@ -87,39 +87,84 @@ import ProductVorstufeComp from '../components/products/ProductVorstufeComp.vue'
 import ProductSkizzeComp from '../components/products/ProductSkizzeComp.vue';
 import OrderSignatureComp from '../components/products/OrderSignatureComp.vue';
 import {v4 as uuidv4} from 'uuid';
-
+import {
+    HEADING,
+    INFO,
+    MOUNTED,
+    MAIN_VIEW,
+    CHILD_VIEW,
+    HELPER,
+} from '../assets/js/.config.js';
 console.info('%cNewOrderView setup ...', INFO);
 const router = useRouter();
 const orderStore = useOrderStore();
 
+// ['Auftragseingang', 'Bearbeitung', 'Stornieren', 'Erledigt']
 const order = reactive({
-    id: '',
+    order_id: '',
+    status: '',
+    createdAt: new Date(),
     customer: {
         contactId: '',
         contactName: '',
         companyId: '',
         companyName: '',
     },
-    productArt: {
-        type: '',
-        format: '',
-        weight: 0,
-        quantity: 0,
+    produkt: {
+        produktAuswahl: {
+            productType: '',
+            productPages: '',
+            productMaterial: '',
+            productGrammatur: '',
+            productFormat: '',
+            pdf: null,
+        },
+        produktVerarbeitung: {
+            weiterverarbeitung: {
+                falzen: '',
+                heften: '',
+                sonstiges: [],
+                nummerierung: '',
+                hardcover: '',
+                schrauben: '',
+                metallecken: '',
+                eckenAbrunden: '',
+            },
+            veredelung: {
+                laminierung: [],
+                praegung_lackierung: [],
+                stanzen: [],
+                doppeltbogen: [],
+            },
+            schneidenVerpacken: false,
+        },
+        produktVorstufe: {
+            layout: '',
+            layouttermin: '',
+            liefertermin: '',
+            musteransicht: [],
+            druck: '',
+            preisstaffelung: [],
+            stueckzahl: 0,
+            produktpreis: 0,
+        },
+        skizze: {
+            imageData: {},
+            blob: Blob,
+            png: null,
+            jpeg: null,
+            link: HTMLAnchorElement,
+            toDataUrl: '',
+        },
     },
-    status: ['Auftragseingang', 'Bearbeitung', 'Stornieren', 'Erledigt'],
-    createdAt: 0,
-    productPrestage: {
-        layout: '',
-        layouttermin: '',
-        liefertermin: '',
-        musteransicht: [],
-        druck: '',
-        preisstaffelung: [],
-        stueckzahl: 0,
-        produktpreis: 0,
+    signature: {
+        employeeJpeg: '',
+        employeeLink: document.createElement('a'),
+        employeePNG: '',
+        customerJpeg: '',
+        customerLink: document.createElement('a'),
+        customerPNG: '',
     },
-    employeeJpeg: '',
-    customerJpeg: '',
 });
 
 const orders = [];
@@ -127,6 +172,7 @@ const orders = [];
 // OnMounted
 onMounted(() => {
     //console.clear()
+    order.order_id = uuidv4();
     console.log('%cNewOrderView mounted ...', MOUNTED);
     console.info('Order - Data: ', order);
 });
@@ -144,12 +190,63 @@ const createOrder = () => {
 const handleSubmit = () => {
     console.clear();
     console.log('%chandleSubmit is working', HINWEIS, 'Order: ', order);
-    orders.push(createOrder());
+    //createOrder({...order});
+    orders.push(createOrder({...order}));
     console.log('Bestellungen: ', orders);
     orderStore.addOrder(orders);
-    //order.createOrder({...form});
 
     //router.push('/');
+};
+
+const getCustomerData = (data) => {
+    //console.clear();
+    console.info('%cgetCustomerData(NewOrderView):', MAIN_VIEW);
+    //const obj = {...data};
+    iterateObjectData2ViewData(data, order.customer);
+    //console.log(obj);
+};
+/**
+ * Storing data from child(ProductArtComp) to parent(NewOrderView)
+ * @param data: Object
+ */
+const getProductArtData = (data) => {
+    console.info('%cgetProductArtData(NewOrderView):', MAIN_VIEW);
+    iterateObjectData2ViewData(data, order.produkt.produktAuswahl);
+};
+/**
+ * Storing signature from child(OrderSignatureComp) to parent.
+ *
+ * @param data
+ */
+const storeOrderSignature = (data) => {
+    //console.clear();
+    console.info('%cstoreOrderSignature(NewOrderView):', MAIN_VIEW, data);
+    // Source - https://stackoverflow.com/a/14379304
+    // Posted by Denys Séguret, modified by community. See post 'Timeline' for change history
+    // Retrieved 2026-04-07, License - CC BY-SA 4.0
+
+    iterateObjectData2ViewData(data, order.signature);
+};
+
+const cleanOrder = () => {
+    console.info('%ccleanOrder:', INFO);
+    console.table(order);
+    const obj = {...order};
+    console.log(obj);
+};
+
+/***** HELPER-FUNCTIONS *****/
+const iterateObjectData2ViewData = (obj, toData) => {
+    console.info('%citerateObjectData2ViewData(NewOrderView):', HELPER, obj);
+    if (Object.keys(obj).length > 0) {
+        for (let key in obj) {
+            if (obj.hasOwnProperty(key)) {
+                console.log('Data:', key);
+                toData[key] = obj[key];
+            }
+        }
+    }
+    console.log(order);
 };
 </script>
 

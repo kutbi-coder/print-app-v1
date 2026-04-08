@@ -12,7 +12,7 @@
 </template>
 
 <script setup lang="ts">
-import {HEADING, INFO, MOUNTED} from '../../assets/js/.config.js';
+import {HEADING, INFO, MOUNTED, CHILD_VIEW} from '../../assets/js/.config.js';
 import {reactive, onMounted, onUpdated} from 'vue';
 
 const confirm = () => {

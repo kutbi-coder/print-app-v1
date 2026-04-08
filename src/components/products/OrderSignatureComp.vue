@@ -1,6 +1,6 @@
 <template>
     <!-- Unterschriftsfelder -->
-    <div>
+    <div @mouseout="storeData">
         <header
             class="text-2xl text-red-400 hover:text-green-400 cursor-pointer"
             @click="isVisible"
@@ -12,7 +12,6 @@
             class="flex cols-span-2 gap-2"
             data-role="signatures"
             v-show="props.visible"
-            @dblclick="storeData"
         >
             <div class="cols-span">
                 <h2
@@ -61,9 +60,16 @@
 
 <script setup lang="ts">
 import {onMounted, onUpdated, reactive, ref} from 'vue';
-import {useStore} from '../../stores/Store';
+import {useOrderStore} from '../../stores/modules/orderStore';
+import {
+    HEADING,
+    INFO,
+    MOUNTED,
+    MAIN_VIEW,
+    CHILD_VIEW,
+} from '../../assets/js/.config.js';
 
-const store = useStore();
+const orderSignatureStore = useOrderStore();
 const cvsEmployee: any = ref(null);
 const cvsCustomer: any = ref(null);
 let ctxEmployee: any = ref(null);
@@ -72,15 +78,32 @@ const width: number = 300;
 const height: number = 150;
 let isDrawing = false;
 
+const emit = defineEmits(['storeSignatureData']);
+
 const props = {
     visible: false,
 };
 
-const sig = reactive({
-    customerJpeg: '',
+interface SignatureData {
+    // Employee
+    employeePNG: String;
+    employeeJpeg: String;
+    employeeLink: HTMLAnchorElement;
+    // Customer
+    customerJpeg: String;
+    customerPNG: String;
+    customerLink: HTMLAnchorElement;
+}
+
+const sig: SignatureData = reactive({
+    // Employee
+    employeePNG: '',
     employeeJpeg: '',
-    customerDataURL: '',
-    employeeDataURL: '',
+    employeeLink: document.createElement('a'),
+    // Customer
+    customerJpeg: '',
+    customerPNG: '',
+    customerLink: document.createElement('a'),
 });
 
 let lastX = 0;
@@ -88,7 +111,11 @@ let lastY = 0;
 
 const initContext = () => {
     ctxEmployee = cvsEmployee.value.getContext('2d');
+    ctxEmployee.fillStyle = 'orange';
+    ctxEmployee.fillRect(1, 1, 298, 148);
     ctxCustomer = cvsCustomer.value.getContext('2d');
+    ctxCustomer.fillStyle = 'white';
+    ctxCustomer.fillRect(1, 1, 298, 148);
 };
 const initDrawing = (e: any) => {
     console.log('... is drawing', lastX, lastY, e.offsetX, e.offsetY);
@@ -176,26 +203,25 @@ const isVisible = (e: any) => {
  * @param e
  */
 const storeData = (e: any) => {
-    //console.clear()
-    const customerEmployee = ctxEmployee.getImageData(0, 0, width, height);
-    const customerSignature = ctxCustomer.getImageData(0, 0, width, height);
-    const employeeDataURL = cvsEmployee.value.toDataURL();
-    const customerDataURL = cvsCustomer.value.toDataURL();
-
-    const employeeJpegURL = cvsEmployee.value.toDataURL({
-        mimeType: 'image/jpeg',
-        quality: 0.8,
-    });
-    const customerJpegURL = cvsCustomer.value.toDataURL({
-        mimeType: 'image/jpeg',
-        quality: 0.8,
-    });
-    sig.employeeDataURL = employeeDataURL;
-    sig.customerDataURL = customerDataURL;
-    sig.employeeJpeg = employeeJpegURL;
-    sig.customerJpeg = employeeJpegURL;
-
-    console.info(sig);
+    console.clear();
+    // Canvas to data url in jpeg & png format
+    orderSignatureStore.order.signature.employeeJpeg = sig.employeeJpeg =
+        cvsEmployee.value.toDataURL('image/jpeg', 0.8);
+    orderSignatureStore.order.signature.customerJpeg = sig.customerJpeg =
+        cvsCustomer.value.toDataURL('image/jpeg', 0.8);
+    orderSignatureStore.order.signature.employeePNG = sig.employeePNG =
+        cvsEmployee.value.toDataURL('image/png', 0.8);
+    orderSignatureStore.order.signature.customerPNG = sig.customerPNG =
+        cvsCustomer.value.toDataURL('image/png', 0.8);
+    // Links for download
+    /*
+    orderSignatureStore.order.signature.customerLink = sig.customerLink =
+        createLink('customer-signature', sig.customerPNG);
+    orderSignatureStore.order.signature.employeeLink = sig.employeeLink =
+        createLink('employee-signature', sig.employeePNG);
+    */
+    //console.info(sig, orderSignatureStore.order.signature);
+    getSignatureData(sig);
 };
 /** Unterschrift in neuem Fenster ausgben.
  *
@@ -207,7 +233,22 @@ const openInNewWindow = (DataURL: any) => {
     /**/
     win.document.write(`<img src="${DataURL}" alt="Signature of Employee"/>`);
 };
+const createLink = (name: String, href: any) => {
+    const link = document.createElement('a');
+    link.download = name + '.png';
+    link.href = href;
+    link.click();
+    return link;
+};
 
+const getSignatureData = (sig: any) => {
+    //console.clear();
+    emit('storeSignatureData', sig);
+    console.info('%cgetSignatureData(OrderSignatureData):', CHILD_VIEW, sig);
+    //return sig;
+};
+
+// Lifecycle Hooks
 onMounted(() => {
     console.info('OrderSignature mounted ...');
     initContext();

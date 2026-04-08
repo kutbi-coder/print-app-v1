@@ -13,10 +13,72 @@ interface Item {
 
 export const useOrderStore = defineStore('orders', {
     state: () => ({
-        order_id: '',
-        customer_id: '',
-        company_id: '',
-        data: [],
+        order: {
+            order_id: '',
+            createdAt: new Date(),
+            customer: {
+                contactId: '',
+                contactName: '',
+                companyId: '',
+                companyName: '',
+            },
+            produkt: {
+                produktAuswahl: {
+                    produktArt: '',
+                    seiten: 0,
+                    format: '',
+                    material: '',
+                    grammatur: '',
+                    pdf: null,
+                },
+                produktVerarbeitung: {
+                    weiterverarbeitung: {
+                        falzen: '',
+                        heften: '',
+                        sonstiges: [],
+                        nummerierung: '',
+                        hardcover: '',
+                        schrauben: '',
+                        metallecken: '',
+                        eckenAbrunden: '',
+                    },
+                    veredelung: {
+                        laminierung: [],
+                        praegung_lackierung: [],
+                        stanzen: [],
+                        doppeltbogen: [],
+                    },
+                    schneidenVerpacken: false,
+                },
+                produktVorstufe: {
+                    layout: '',
+                    layouttermin: '',
+                    liefertermin: '',
+                    musteransicht: [],
+                    druck: '',
+                    preisstaffelung: [],
+                    stueckzahl: 0,
+                    produktpreis: 0,
+                },
+                skizze: {
+                    imageData: {},
+                    blob: Blob,
+                    png: null,
+                    jpeg: null,
+                    link: HTMLAnchorElement,
+                    toDataUrl: '',
+                },
+            },
+            signature: {
+                employeeJpeg: '',
+                employeeLink: document.createElement('a'),
+                employeePNG: '',
+                customerJpeg: '',
+                customerLink: document.createElement('a'),
+                customerPNG: '',
+            },
+        },
+        orders: [],
     }),
     getters: {},
     actions: {
@@ -24,11 +86,11 @@ export const useOrderStore = defineStore('orders', {
             //console.clear();
             // An expected type using type assertions
             if (typeof item === 'object') {
-                this.data.push(item);
+                this.orders.push(item);
             } else if (typeof item === 'string') {
                 alert('NEVER');
             }
-            console.info('Order(data, id): ', this.data);
+            console.info('Order(data, id): ', this.orders);
             return 0;
         },
     },

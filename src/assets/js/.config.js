@@ -13,4 +13,23 @@ const MOUNTED =
 const UPDATED =
     'color:darkorange;font-size:11pt;font-style:italic;text-decoration:underline;';
 
-export {HEADING, INFO, WARNING, SUCCESS, ERROR, HINWEIS, MOUNTED, UPDATED};
+const MAIN_VIEW =
+    'color:brown;font-size:12pt;font-style:normal;text-decoration:underline;font-weight:bold';
+const CHILD_VIEW =
+    'color:purple;font-size:12pt;font-style:normal;text-decoration:underline;font-weight:bold';
+const HELPER =
+    'color:red;font-size:12pt;font-style:italic;text-decoration:underline;';
+
+export {
+    HEADING,
+    INFO,
+    WARNING,
+    SUCCESS,
+    ERROR,
+    HINWEIS,
+    MOUNTED,
+    UPDATED,
+    MAIN_VIEW,
+    CHILD_VIEW,
+    HELPER,
+};

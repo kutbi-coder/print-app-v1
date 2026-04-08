@@ -10,6 +10,9 @@ import {
     SUCCESS,
     WARNING,
 } from '../../assets/js/.config.js';
+import {useOrderStore} from '../../stores/modules/orderStore';
+
+const orderVorstufeData = useOrderStore();
 
 const props = ref({
     layout: ['Neu erstellen', 'Kundenwunsch', 'Nachdruck', 'mit Änderungen'],
@@ -41,9 +44,16 @@ const vorstufeData = reactive({
 var musteransichtViewAll = true;
 
 onMounted(() => {
-    vorstufeData.layouttermin = new Date().toLocaleDateString('en-CA');
-    vorstufeData.liefertermin = setDate(14).toLocaleDateString('en-CA');
-    console.info('%cProductVorstufeComp ... onMounted', MOUNTED, vorstufeData);
+    orderVorstufeData.order.produkt.produktVorstufe.layouttermin =
+        vorstufeData.layouttermin = new Date().toLocaleDateString('en-CA');
+    orderVorstufeData.order.produkt.produktVorstufe.liefertermin =
+        vorstufeData.liefertermin = setDate(14).toLocaleDateString('en-CA');
+    console.info(
+        '%cProductVorstufeComp ... onMounted',
+        MOUNTED,
+        vorstufeData,
+        orderVorstufeData.order.produkt.produktVorstufe,
+    );
 });
 
 onUpdated(() => {
@@ -53,7 +63,7 @@ onUpdated(() => {
     console.table(vorstufeData);
 });
 
-const handleProductProductVorstufeData = () => {
+const handleProductVorstufeData = () => {
     //console.clear();
     /* OrderStore is also empty not added to OrderStore (form);
      */
@@ -120,13 +130,28 @@ const handlePreisstaffelung = (item) => {
     );
     switch (item.key) {
         case 'Staffelpreis A':
-            alert(item.key + ' : ' + item.value);
+            vorstufeData.preisstaffelung.Preisstaffel_A.value = item.value;
+            console.log(
+                item.key + ' : ' + item.value,
+                vorstufeData.preisstaffelung.Preisstaffel_A.value,
+            );
+
             break;
         case 'Staffelpreis B':
-            alert(item.key + ' : ' + item.value);
+            vorstufeData.preisstaffelung.Preisstaffel_B.value = item.value;
+
+            console.log(
+                item.key + ' : ' + item.value,
+                vorstufeData.preisstaffelung.Preisstaffel_B.value,
+            );
             break;
         case 'Staffelpreis C':
-            alert(item.key + ' : ' + item.value);
+            vorstufeData.preisstaffelung.Preisstaffel_C.value = item.value;
+
+            console.log(
+                item.key + ' : ' + item.value,
+                vorstufeData.preisstaffelung.Preisstaffel_C.value,
+            );
             break;
     }
 };
@@ -135,7 +160,7 @@ const handlePreisstaffelung = (item) => {
 <template>
     <section
         class="grid grid-cols-3 gap-6"
-        @dblclick="handleProductProductVorstufeData"
+        @dblclick="handleProductVorstufeData"
     >
         <!-- Produktvorstufe Beschreibung -->
         <div class="col-span-1 text-gray-500">
@@ -168,7 +193,7 @@ const handlePreisstaffelung = (item) => {
                     >Neu erstellen:
                     <input
                         type="radio"
-                        value="erstellen"
+                        value="Neu erstellen"
                         v-model="vorstufeData.layout"
                         name="layout"
                 /></label>
@@ -176,7 +201,7 @@ const handlePreisstaffelung = (item) => {
                     >Kundenwunsch:
                     <input
                         type="radio"
-                        value="kundenwunsch"
+                        value="Nach kundenwunsch"
                         v-model="vorstufeData.layout"
                         name="layout"
                 /></label>
@@ -184,7 +209,7 @@ const handlePreisstaffelung = (item) => {
                     >Nachdruck:
                     <input
                         type="radio"
-                        value="nachdruck"
+                        value="Nachdruck"
                         v-model="vorstufeData.layout"
                         name="layout"
                 /></label>
@@ -192,7 +217,7 @@ const handlePreisstaffelung = (item) => {
                     >mit Änderungen:
                     <input
                         type="radio"
-                        value="mit aenderungen"
+                        value="Mit Änderungen"
                         v-model="vorstufeData.layout"
                         name="layout"
                 /></label>
@@ -286,66 +311,49 @@ const handlePreisstaffelung = (item) => {
             </div>
             <hr />
             <!-- Preisstaffelung -->
-            <h2 class="text-2xl text-green-500">Preistaffelung in €</h2>
-            <div class="grid grid-cols-1 my-3">
-                <label v-for="item in props.preisstaffelung" key="index"
-                    >{{ item.key }}
+            <div class="w-full my-3">
+                <h2 class="text-2xl text-green-500">Preistaffelung in €</h2>
+                <label
+                    v-for="item in props.preisstaffelung"
+                    key="index"
+                    class="text-blue-700"
+                    >{{ item.key }} <br />
                     <input
                         type="number"
+                        step="0.01"
                         v-model="item.value"
-                        name="price_a"
-                        class="block bg-yellow-100 w-25"
+                        class="bg-yellow-100 text-red-500 w-25"
                         :placeholder="`${item.value}`"
-                        :id="item"
-                        :name="item"
+                        :id="item.key"
+                        :name="item.key"
                         @input="handlePreisstaffelung(item)"
-                /></label>
-                <!--
-                <label
-                    >Staffelpreis B:
-                    <input
-                        type="number"
-                        :value="props.preisstaffelung.Preisstaffel_B"
-                        name="price_b"
-                        class="bg-yellow-100"
-                        placeholder="250€"
-                /></label>
-                <label
-                    >Staffelpreis C:
-                    <input
-                        type="number"
-                        :value="props.preisstaffelung[2]"
-                        name="price_c"
-                        class="bg-yellow-100"
-                        placeholder="500€"
-                /></label>
-                -->
+                    />
+                    €</label
+                >
             </div>
             <!-- Stückzahl -->
-            <div class="w-full text-blue-500">
-                <h3>Produktpreis:</h3>
+            <div class="w-full text-blue-700">
+                <h3>Stückzahl:</h3>
                 <label>
                     <input
                         type="number"
-                        value="100"
                         name="amount"
-                        class="bg-yellow-100 w-25"
-                        placeholder="100 Stk."
+                        class="bg-yellow-100 text-red-500 w-25"
+                        placeholder="100"
                         v-model="vorstufeData.stueckzahl"
                     />
                     Stk.</label
                 >
             </div>
             <!-- Produktpreis -->
-            <div class="w-full text-blue-500">
+            <div class="w-full text-blue-700">
                 <h3>Produktpreis:</h3>
                 <label
                     ><input
                         type="number"
-                        value="59.90"
                         name="product_price"
-                        class="bg-yellow-100 w-25"
-                        placeholder="100€"
+                        class="bg-yellow-100 text-red-500 w-25"
+                        placeholder="100"
                         v-model="vorstufeData.produktpreis"
                     />
                     €</label

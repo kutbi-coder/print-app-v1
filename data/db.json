@@ -383,6 +383,41 @@
       "description": "Git worktrees let you have: Multiple working directories from the same repository - Different branches checked out simultaneously - Independent work in each directory"
     },
     {
+      "webpage": "https://v1.tailwindcss.com/components/buttons",
+      "issue": "Tailwind CSS Buttons Styles Examples",
+      "description": "Tailwind doesn't include pre-designed button styles out of the box, but they're easy to build using existing utilities."
+    },
+    {
+      "webpage": "https://medium.com/@bobjunior542/how-to-solve-property-does-not-exist-on-type-in-typescript-f90cbf4593cf",
+      "issue": "How to solve “Property does not exist on type” in Typescript",
+      "description": "TypeScript is a powerful programming language that has many benefits, including static typing, strong type checking, and enhanced error checking. However, even with these advantages, developers can still face some common TypeScript problems. One such problem is the error message “Property does not exist on type.”"
+    },
+    {
+      "webpage": "https://www.webdevtutor.net/blog/typescript-property-prototype-does-not-exist-on-type",
+      "issue": "Understanding the 'prototype Error' in typescript",
+      "description": "If you've encountered the error message property 'prototype' does not exist on type in your Typescript code, you're not alone."
+    },
+    {
+      "webpage": "",
+      "issue": "",
+      "description": ""
+    },
+    {
+      "webpage": "",
+      "issue": "",
+      "description": ""
+    },
+    {
+      "webpage": "",
+      "issue": "",
+      "description": ""
+    },
+    {
+      "webpage": "",
+      "issue": "",
+      "description": ""
+    },
+    {
       "webpage": "",
       "issue": "",
       "description": ""
@@ -392,5 +427,6 @@
       "issue": "",
       "description": ""
     }
-  ]
+  ],
+  "orders":[]
 }

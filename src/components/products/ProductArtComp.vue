@@ -2,14 +2,23 @@
 <script setup>
 import {useOrderStore} from '../../stores/modules/orderStore';
 import {reactive, ref, computed, onMounted, onUpdated} from 'vue';
-import {HEADING, INFO, MOUNTED} from '../../assets/js/.config.js';
+import {
+    HEADING,
+    INFO,
+    MOUNTED,
+    MAIN_VIEW,
+    CHILD_VIEW,
+} from '../../assets/js/.config.js';
 
-const OrderStore = useOrderStore();
+const emit = defineEmits(['updateProductArtData']);
+
+//const OrderStore = useOrderStore();
 const form = reactive({
     productType: '',
     productPages: '',
     productMaterial: '',
     productGrammatur: '',
+    productFormat: '',
 });
 
 const type = reactive([
@@ -100,20 +109,24 @@ onUpdated(() => {
 });
 
 const handleProductArtData = () => {
-    //console.clear();
+    console.clear();
     /* OrderStore is also empty not added to OrderStore (form);
      */
     console.info('%chandleProductArtData: ', INFO);
+    updateProductArtData(form);
+};
 
-    console.table(form);
-    return form;
+const updateProductArtData = (data) => {
+    console.info('%cupdateProductSearchData(ProductArtComp):', CHILD_VIEW);
+    emit('updateProductArtData', data);
+    console.log(data);
 };
 </script>
 <!-- Template-Part-Begin -->
 <template>
     <section
         class="grid grid-cols-3 gap-6 my-5"
-        @dblclick="handleProductArtData"
+        @mouseout="handleProductArtData"
     >
         <!-- HEADER -->
         <header class="col-span-1">

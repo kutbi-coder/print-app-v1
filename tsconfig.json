@@ -12,7 +12,8 @@
     "allowJs": true,
     "allowSyntheticDefaultImports": true,
     "baseUrl": ".",
-    "target": "es6",
+    "target": "es5",      // Transpiled to ES5 from ES6
+    "lib": ["es6", "dom", "dom.iterable"],
     "module": "es2022", // "module": "commonjs" "es2022",
     "strict": true,
     "esModuleInterop": true,
