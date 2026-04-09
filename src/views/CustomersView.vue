@@ -1,164 +1,3 @@
-<script lang="ts">
-import {reactive, ref, defineComponent} from 'vue';
-import {RouterLink, RouterView} from 'vue-router';
-/* Import CustomersStore & Components */
-import {useCustomersStore} from '../stores/modules/customersStore';
-import {
-    HEADING,
-    SUCCESS,
-    WARNING,
-    ERROR,
-    INFO,
-    HINWEIS,
-    MOUNTED,
-    UPDATED,
-} from '../assets/js/.config.js';
-import ContactComp from '../components/customers/ContactComp.vue';
-
-interface updateData {
-    kunden: [];
-    count: number;
-    visible: boolean;
-    replace: boolean;
-    id: string;
-    updatedData: {
-        name: String;
-        surname: String;
-        phone: String;
-        email: string;
-        role: string;
-        createdAt: Date;
-        department: String;
-        company: {
-            companyName: String;
-            address: String;
-            zipCode: Number;
-            city: string;
-            street: string;
-            number: string;
-            webpage: string;
-        };
-        contact: {
-            name: string;
-            surname: string;
-            phone: string;
-            email: string;
-            whatsUpNumber: string;
-        };
-    };
-}
-
-export default {
-    components: {ContactComp},
-    /* Using: props, ctx */
-    setup() {
-        console.clear();
-        console.info('%cCustomersView setup ...', INFO);
-
-        const customersStore = useCustomersStore();
-        customersStore.fetchCustomers();
-        const filter = 'all';
-        const custm_id = ref('');
-        const registeredData: {} = reactive({
-            name: '',
-            surname: '',
-            phone: '030 - xxx xx xx',
-            email: 'xy@xy.de',
-            role: 'Print',
-            createdAt: '',
-            department: '',
-            company: {
-                companyName: '*** Neuer Firmenname ***',
-                address: '',
-                zipCode: 13555,
-                city: '',
-                street: '',
-                number: '',
-                webpage: '',
-            },
-            contact: {
-                name: '',
-                surname: '',
-                phone: '030 - xxx xx xx',
-                email: 'max.mustermann@example.com',
-                whatsUpNumber: '0176 - xxx xx xx',
-            },
-        });
-
-        return {customersStore, filter, registeredData, custm_id};
-    },
-    data(): updateData {
-        return {
-            kunden: [],
-            count: 0,
-            visible: false,
-            replace: false,
-            id: 'Default-Id',
-            updatedData: {
-                name: '',
-                surname: '',
-                phone: '030 - xxx xx xx',
-                email: 'xy@xy.de',
-                role: 'Print',
-                createdAt: new Date(),
-                department: '',
-                company: {
-                    companyName: '*** Neuer Firmenname ***',
-                    address: '',
-                    zipCode: 13555,
-                    city: '',
-                    street: '',
-                    number: '',
-                    webpage: '',
-                },
-                contact: {
-                    name: '',
-                    surname: '',
-                    phone: '030 - xxx xx xx',
-                    email: 'max.mustermann@example.com',
-                    whatsUpNumber: '0176 - xxx xx xx',
-                },
-            },
-        };
-    },
-    mounted() {
-        //console.clear();
-        console.info('%cCustomersView mounted:', MOUNTED);
-        this.visible = true;
-    },
-    updated() {
-        //console.clear();
-
-        console.info('%cCustomersView updated:', UPDATED, this.id);
-        /*
-        console.log(
-            'updatedData:',
-            this.updatedData,
-            'registredData:',
-            this.registeredData,
-        );*/
-    },
-    methods: {
-        handleCustomer: (msg: string) => {
-            console.clear();
-            console.info('%chandleCustomer ...', HEADING, msg);
-        },
-        handleCustomerUpdate(eve: any, kunde: []) {
-            //console.clear();
-            console.info('%chandleCustomerUpdate: ', HEADING, 'kunde:', kunde);
-
-            const elem = eve.currentTarget;
-            this.custm_id = elem.id;
-            const val = elem.value;
-            elem.value = '';
-            this.registeredData = kunde;
-            console.info('%cregisteredData: ', INFO, this.registeredData);
-            console.info(val, elem);
-            return this.registeredData;
-        },
-    },
-};
-</script>
 <!-- Template-Part -->
 <template>
     <!-- HEADER -->
@@ -410,6 +249,162 @@ export default {
         </div>
     </main>
 </template>
+<script lang="ts">
+import {reactive, ref, defineComponent} from 'vue';
+import {RouterLink, RouterView} from 'vue-router';
+/* Import CustomersStore & Components */
+import {useCustomersStore} from '../stores/modules/customersStore';
+import {
+    HEADING,
+    SUCCESS,
+    WARNING,
+    ERROR,
+    INFO,
+    HINWEIS,
+    MOUNTED,
+    UPDATED,
+} from '../assets/js/.config.js';
+import ContactComp from '../components/customers/ContactComp.vue';
+
+interface updateData {
+    kunden: [];
+    count: number;
+    visible: boolean;
+    replace: boolean;
+    id: string;
+    updatedData: {
+        name: String;
+        surname: String;
+        phone: String;
+        email: string;
+        role: string;
+        createdAt: Date;
+        department: String;
+        company: {
+            companyName: String;
+            address: String;
+            zipCode: Number;
+            city: string;
+            street: string;
+            number: string;
+            webpage: string;
+        };
+        contact: {
+            name: string;
+            surname: string;
+            phone: string;
+            email: string;
+            whatsUpNumber: string;
+        };
+    };
+}
+
+export default {
+    components: {ContactComp},
+    /* Using: props, ctx */
+    setup() {
+        console.clear();
+        console.info('%cCustomersView setup ...', INFO);
+
+        const customersStore = useCustomersStore();
+        customersStore.fetchCustomers();
+        const filter = 'all';
+        const custm_id = ref('');
+        const registeredData: {} = reactive({
+            name: '',
+            surname: '',
+            phone: '030 - xxx xx xx',
+            email: 'xy@xy.de',
+            role: 'Print',
+            createdAt: '',
+            department: '',
+            company: {
+                companyName: '*** Neuer Firmenname ***',
+                address: '',
+                zipCode: 13555,
+                city: '',
+                street: '',
+                number: '',
+                webpage: '',
+            },
+            contact: {
+                name: '',
+                surname: '',
+                phone: '030 - xxx xx xx',
+                email: 'max.mustermann@example.com',
+                whatsUpNumber: '0176 - xxx xx xx',
+            },
+        });
+
+        return {customersStore, filter, registeredData, custm_id};
+    },
+    data(): updateData {
+        return {
+            kunden: [],
+            count: 0,
+            visible: false,
+            replace: false,
+            id: 'Default-Id',
+            updatedData: {
+                name: '',
+                surname: '',
+                phone: '030 - xxx xx xx',
+                email: 'xy@xy.de',
+                role: 'Print',
+                createdAt: new Date(),
+                department: '',
+                company: {
+                    companyName: '*** Neuer Firmenname ***',
+                    address: '',
+                    zipCode: 13555,
+                    city: '',
+                    street: '',
+                    number: '',
+                    webpage: '',
+                },
+                contact: {
+                    name: '',
+                    surname: '',
+                    phone: '030 - xxx xx xx',
+                    email: 'max.mustermann@example.com',
+                    whatsUpNumber: '0176 - xxx xx xx',
+                },
+            },
+        };
+    },
+    mounted() {
+        //console.clear();
+        // this.kunden: Ist hier noch leer(Proxy)
+        console.info('%cCustomersView mounted:', MOUNTED);
+        this.visible = true;
+    },
+    updated() {
+        //console.clear();
+
+        console.info('%cCustomersView updated:', UPDATED, this.id);
+    },
+    methods: {
+        handleCustomer: (msg: string) => {
+            console.clear();
+            console.info('%chandleCustomer ...', HEADING, msg);
+        },
+        handleCustomerUpdate(eve: any, kunde: []) {
+            //console.clear();
+            console.info('%chandleCustomerUpdate: ', HEADING, 'kunde:', kunde);
+
+            const elem = eve.currentTarget;
+            this.custm_id = elem.id;
+            const val = elem.value;
+            elem.value = '';
+            this.registeredData = kunde;
+            console.info('%cregisteredData: ', INFO, this.registeredData);
+            console.info(val, elem);
+            return this.registeredData;
+        },
+    },
+};
+</script>
+
 <!-- Scoped-Style--Part -->
 <style scoped>
 header {

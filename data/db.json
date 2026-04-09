@@ -398,9 +398,9 @@
       "description": "If you've encountered the error message property 'prototype' does not exist on type in your Typescript code, you're not alone."
     },
     {
-      "webpage": "",
-      "issue": "",
-      "description": ""
+      "webpage": "https://www.vuemastery.com/blog/data-fetching-and-caching-with-swr-and-vuejs/#fetching-with-swrv",
+      "issue": "Data Fetching & Caching with SWRV + Vue.js",
+      "description": "Data fetching is a recurrent theme in modern JavaScript app development. The fetching itself is simple enough, all we really need is the fetch function or a third-party library like Axios."
     },
     {
       "webpage": "",

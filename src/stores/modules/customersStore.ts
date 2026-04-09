@@ -44,6 +44,7 @@ export const useCustomersStore = defineStore('customersStore', {
             this.loading = true;
             const res = await fetch('http://localhost:3000/kunden/');
             this.kunden = await res.json();
+            console.log(this.kunden);
             this.loading = false;
         },
         async addCustomer(data: {}) {

@@ -79,7 +79,7 @@ import {reactive, onMounted} from 'vue';
 import {useRouter} from 'vue-router';
 
 import {useOrderStore} from '../stores/modules/orderStore';
-
+//import {useCustomersStore} from '../stores/modules/customersStore';
 import ProductCompanySearch from '../components/products/ProductCompanySearch.vue';
 import ProductArtComp from '../components/products/ProductArtComp.vue';
 import ProductVerarbeitungComp from '../components/products/ProductVerarbeitungComp.vue';

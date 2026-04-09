@@ -109,7 +109,7 @@ onUpdated(() => {
 });
 
 const handleProductArtData = () => {
-    console.clear();
+    //console.clear();
     /* OrderStore is also empty not added to OrderStore (form);
      */
     console.info('%chandleProductArtData: ', INFO);

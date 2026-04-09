@@ -47,6 +47,28 @@
                 -->
             </div>
         </div>
+        <!-- Kundentreffer anzeigen -->
+        <div v-show="loading">
+            <h2>Kunden-/Kontaktdaten:</h2>
+            <ul class="flex text-gray-500 italic">
+                <li
+                    v-for="item in kundenData.contact"
+                    class="inline-block mx-3"
+                >
+                    {{ item }}
+                </li>
+                <li class="text-red-500">Id: {{ kundenData.id }}</li>
+            </ul>
+            <h4>Firmendaten:</h4>
+            <ul class="flex text-gray-500 italic">
+                <li class="inline-block mx-3">
+                    Firma: {{ kundenData.company.companyName }}
+                </li>
+                <li class="inline-block mx-3">
+                    Firmen-Id: {{ kundenData.company.companyID }}
+                </li>
+            </ul>
+        </div>
     </section>
 </template>
 
@@ -55,7 +77,7 @@ import {v4 as uuidv4} from 'uuid';
 import {computed, reactive, ref, onMounted, onUpdated, defineEmits} from 'vue';
 import {useCustomersStore} from '../../stores/modules/customersStore';
 import {useOrderStore} from '../../stores/modules/orderStore';
-import {HEADING, INFO, MOUNTED} from '../../assets/js/.config.js';
+import {HEADING, INFO, MOUNTED, UPDATED} from '../../assets/js/.config.js';
 
 /**/
 
@@ -63,9 +85,9 @@ export default {
     props: ['filter'],
     emits: ['updateContactData'],
     setup(props, ctx) {
-        const ContactStore = useCustomersStore();
-        ContactStore.fetchCustomers();
-        /**/
+        console.info('%cProductCompanySearch setup ...', INFO);
+        const customersStore = useCustomersStore();
+        customersStore.fetchCustomers();
 
         const CustomerSearchData = reactive({
             searchId: '',
@@ -78,36 +100,76 @@ export default {
         });
 
         return {
-            ContactStore,
+            customersStore,
             CustomerSearchData,
         };
     },
     data() {
         return {
             name: 'ProductCompanySearch',
+            kunden: [],
+            kunde: {},
+            loading: false,
+            visible: false,
+            id: 'Default-Id',
+            prom: null,
+            kundenData: {
+                name: '',
+                surname: '',
+                phone: '030 - xxx xx xx',
+                email: 'xy@xy.de',
+                role: 'Print',
+                createdAt: new Date(),
+                department: '',
+                company: {
+                    companyName: '*** Neuer Firmenname ***',
+                    address: '',
+                    zipCode: 13555,
+                    city: '',
+                    street: '',
+                    number: '',
+                    webpage: '',
+                },
+                contact: {
+                    name: '',
+                    surname: '',
+                    phone: '030 - xxx xx xx',
+                    email: 'max.mustermann@example.com',
+                    whatsUpNumber: '0176 - xxx xx xx',
+                },
+            },
         };
     },
     mounted() {
-        //console.clear();
+        //console.clear(); this.CustomerSearchData,
+        this.visible = true;
+        const customers = JSON.parse(
+            JSON.stringify(this.customersStore.$state),
+        );
+        this.kunden = customers;
+
         console.log(
             '%cProductCompanySearch mounted ...',
             MOUNTED,
-            this.CustomerSearchData,
-            this.ContactStore,
+            'kunden(fetched proxy):',
+            this.kunden,
+            'customers(fetched object)',
+            customers,
         );
     },
     updated() {
-        /*
+        //console.clear();
         console.log(
-            'ProductCustomerSearch(updated): ',
+            '%cProductCompanySearch updated ... ',
+            UPDATED,
             this.CustomerSearchData,
         );
-        */
     },
     methods: {
         handleData() {
             console.clear();
             console.info('%cProductCustomerSearch - handleData:', INFO);
+
             /* Is still empty - not added to orderStore
             console.info(
                 '%cData(OrderStore): ',
@@ -116,12 +178,80 @@ export default {
             );
             */
             console.table(this.CustomerSearchData);
+            this.setCustomerValues();
             this.$emit('updateContactData', this.CustomerSearchData);
-            return this.CustomerSearchData;
+            //return this.CustomerSearchData;
         },
         updateContactData() {
             console.info('%cupdateContactData - handleData:', INFO, form);
             emit('updateContactData', this.CustomerSearchData);
+        },
+        setCustomerValues() {
+            //console.clear();
+            let companySearchName = this.CustomerSearchData.companySearchName;
+            let customerSearchName = this.CustomerSearchData.customerSearchName;
+            let searchId = this.CustomerSearchData.searchId;
+            console.info('%csetCustomerValues():', INFO, this.kunden);
+
+            /**/
+            for (let i = 0; i < this.kunden.kunden.length; i++) {
+                console.log(
+                    this.kunden.kunden[i],
+                    companySearchName,
+                    customerSearchName,
+                    searchId,
+                );
+
+                if (this.kunden.kunden[i].name === customerSearchName) {
+                    'FOUND! ' + customerSearchName;
+                    this.kundenData = {...this.kunden.kunden[i]};
+                    this.loading = true;
+                }
+
+                if (
+                    this.kunden.kunden[i].company.companyName ===
+                    companySearchName
+                ) {
+                    console.log('FOUND! ' + companySearchName);
+                    this.kundenData = {...this.kunden.kunden[i]};
+                    this.loading = true;
+                }
+
+                if (this.kunden.kunden[i].id === searchId) {
+                    console.log('FOUND! ' + searchId);
+                    this.kundenData = {...this.kunden.kunden[i]};
+                    this.loading = true;
+                }
+
+                if (
+                    customerSearchName === '' &&
+                    companySearchName === '' &&
+                    searchId === ''
+                ) {
+                    console.clear();
+
+                    this.loading = false;
+                }
+            }
+            /** Storing the search data */
+            if (this.kundenData) {
+                this.CustomerSearchData.companyId =
+                    this.kundenData.company.companyID;
+                this.CustomerSearchData.companyName =
+                    this.kundenData.company.companyName;
+                this.CustomerSearchData.customerId = this.kundenData.id;
+                this.CustomerSearchData.customerName =
+                    this.kundenData.contact.name +
+                    ' ' +
+                    this.kundenData.contact.surname;
+                console.log(
+                    'kundenData: ',
+                    this.kundenData,
+                    this.CustomerSearchData,
+                );
+            } else {
+                this.loading = false;
+            }
         },
     },
 };
