@@ -19,10 +19,12 @@
         <ProductArtComp @updateProductArtData="getProductArtData" />
 
         <!-- form.productFormat -->
-        <ProductVerarbeitungComp />
+        <ProductVerarbeitungComp
+            @collectVerarbeitunsData="storeVerarbeitunsgData"
+        />
 
         <!-- form.productVorstufe -->
-        <ProductVorstufeComp />
+        <ProductVorstufeComp @updateVorstufeData="storeProductVorstufeData" />
 
         <!-- Freihandskizze - Canvas -->
         <ProductSkizzeComp />
@@ -58,22 +60,6 @@
 
 <script setup lang="js">
 //console.clear();
-/*
-interface Item {
-    id: String;
-    customer: String;
-    productArt: {
-        type: String;
-        format: String;
-        weight: Number;
-        quantity: Number;
-    };
-    status: String;
-    createdAt: Date;
-    employeeJpeg: String;
-    customerJpeg: String;
-}
-*/
 
 import {reactive, onMounted} from 'vue';
 import {useRouter} from 'vue-router';
@@ -90,6 +76,7 @@ import {v4 as uuidv4} from 'uuid';
 import {
     HEADING,
     INFO,
+    HINWEIS,
     MOUNTED,
     MAIN_VIEW,
     CHILD_VIEW,
@@ -188,22 +175,20 @@ const createOrder = () => {
 
 // Handling Submit: Calls orderStore.createOrder()
 const handleSubmit = () => {
-    console.clear();
-    console.log('%chandleSubmit is working', HINWEIS, 'Order: ', order);
-    //createOrder({...order});
-    orders.push(createOrder({...order}));
-    console.log('Bestellungen: ', orders);
-    orderStore.addOrder(orders);
+    //console.clear();
+    order.status = 'Auftragseingang/-annahme';
+    console.log('%chandleSubmit is working', HINWEIS);
+    console.log('%cBestellungen: ', HINWEIS, order);
+    //orders.push(order);
+    orderStore.addOrder(order);
 
-    //router.push('/');
+    router.push('/neu');
 };
 
 const getCustomerData = (data) => {
     //console.clear();
     console.info('%cgetCustomerData(NewOrderView):', MAIN_VIEW);
-    //const obj = {...data};
     iterateObjectData2ViewData(data, order.customer);
-    //console.log(obj);
 };
 /**
  * Storing data from child(ProductArtComp) to parent(NewOrderView)
@@ -213,6 +198,22 @@ const getProductArtData = (data) => {
     console.info('%cgetProductArtData(NewOrderView):', MAIN_VIEW);
     iterateObjectData2ViewData(data, order.produkt.produktAuswahl);
 };
+
+const storeVerarbeitunsgData = (data) => {
+    //console.clear();
+    console.info('%cstoreVerarbeitungsData(NewOrderView):', MAIN_VIEW);
+
+    iterateObjectData2ViewData(data, order.produkt.produktVerarbeitung);
+    console.log(data, order.produkt.produktVerarbeitung);
+};
+
+const storeProductVorstufeData = (data) => {
+    //console.clear();
+    console.info('%cstoreProductVorstufeData(NewOrderView):', MAIN_VIEW);
+    iterateObjectData2ViewData(data, order.produkt.produktVorstufe);
+    console.log(data, order.produkt.produktVorstufe);
+};
+
 /**
  * Storing signature from child(OrderSignatureComp) to parent.
  *
@@ -220,7 +221,7 @@ const getProductArtData = (data) => {
  */
 const storeOrderSignature = (data) => {
     //console.clear();
-    console.info('%cstoreOrderSignature(NewOrderView):', MAIN_VIEW, data);
+    console.info('%cstoreOrderSignature(NewOrderView):', MAIN_VIEW);
     // Source - https://stackoverflow.com/a/14379304
     // Posted by Denys Séguret, modified by community. See post 'Timeline' for change history
     // Retrieved 2026-04-07, License - CC BY-SA 4.0
@@ -237,16 +238,16 @@ const cleanOrder = () => {
 
 /***** HELPER-FUNCTIONS *****/
 const iterateObjectData2ViewData = (obj, toData) => {
-    console.info('%citerateObjectData2ViewData(NewOrderView):', HELPER, obj);
+    console.info('%citerateObjectData2ViewData(NewOrderView):', HELPER);
     if (Object.keys(obj).length > 0) {
         for (let key in obj) {
             if (obj.hasOwnProperty(key)) {
-                console.log('Data:', key);
+                //console.log('Data:', key);
                 toData[key] = obj[key];
             }
         }
+        console.log('%cOrder entries:', HINWEIS, order);
     }
-    console.log(order);
 };
 </script>
 

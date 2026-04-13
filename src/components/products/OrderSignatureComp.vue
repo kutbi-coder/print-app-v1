@@ -244,8 +244,7 @@ const createLink = (name: String, href: any) => {
 const getSignatureData = (sig: any) => {
     //console.clear();
     emit('storeSignatureData', sig);
-    console.info('%cgetSignatureData(OrderSignatureData):', CHILD_VIEW, sig);
-    //return sig;
+    console.info('%cgetSignatureData(OrderSignatureData):', CHILD_VIEW);
 };
 
 // Lifecycle Hooks

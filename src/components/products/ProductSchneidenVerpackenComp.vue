@@ -13,19 +13,28 @@
 
 <script setup lang="ts">
 import {HEADING, INFO, MOUNTED, CHILD_VIEW} from '../../assets/js/.config.js';
-import {reactive, onMounted, onUpdated} from 'vue';
+import {reactive, onMounted, onUpdated, onUnmounted} from 'vue';
 
+const emit = defineEmits(['updateSchneidenVerpackenData']);
+const data = reactive({
+    schneidenVerpacken: false,
+});
 const confirm = () => {
-    //console.clear()
-    console.info(
-        '%cNur Schneiden & Verpacken - confirm()',
-        'color:crimson;font-size:16pt;',
-    );
-    //console.info('Sie haben alle Einträge verloren!')
+    console.clear();
+    console.info('%cNur Schneiden & Verpacken - confirm()', CHILD_VIEW);
+    data.schneidenVerpacken = true;
+    emit('updateSchneidenVerpackenData', data);
+    console.info('Sie haben alle Einträge verloren!');
 };
 
 onMounted(() => {
     console.info('%cProductSchneidenVerpackenComp ... onMounted: ', MOUNTED);
+    data.schneidenVerpacken = false;
+    emit('updateSchneidenVerpackenData', data);
+});
+
+onUnmounted(() => {
+    console.info('%cProductSchneidenVerpackenComp ... onUnmounted: ', MOUNTED);
 });
 
 onUpdated(() => {

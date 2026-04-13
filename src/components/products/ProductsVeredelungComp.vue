@@ -163,6 +163,7 @@
 <script setup lang="ts">
 import { reactive, ref, onMounted, onUpdated } from 'vue'
 
+const emit = defineEmits(['updateVeredelungsData'])
 const props = ref({
   laminierung: ['Matt(kratzfest)', 'Glänzend', 'Softtouch', 'Lederstruktur', '100 mic matt', '125 mic matt', '250 mic matt'],
   praegung: ['einseitig', 'beidseitig', 'Goldfolie', 'Silberfolie', 'Blindprägung', 'UV-Lackierung', 'Individuell'],
@@ -184,6 +185,7 @@ onMounted(()=>{
 onUpdated(()=>{
   console.clear()
   console.info('Veredelung ... updated: ')
+  emit('updateVeredelungsData', veredelung)
   console.info(veredelung)
 })
 

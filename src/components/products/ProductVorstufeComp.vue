@@ -10,10 +10,10 @@ import {
     SUCCESS,
     WARNING,
 } from '../../assets/js/.config.js';
-import {useOrderStore} from '../../stores/modules/orderStore';
+//import {useOrderStore} from '../../stores/modules/orderStore';
 
-const orderVorstufeData = useOrderStore();
-
+//const orderVorstufeData = useOrderStore();
+const emit = defineEmits(['updateVorstufeData']);
 const props = ref({
     layout: ['Neu erstellen', 'Kundenwunsch', 'Nachdruck', 'mit Änderungen'],
     musteransicht: ['Alles', 'per Mail', "What's up", 'vor Ort'],
@@ -36,24 +36,17 @@ const vorstufeData = reactive({
         Preisstaffel_B: {key: 'Staffelpreis B', value: 250, stk: 500},
         Preisstaffel_C: {key: 'Staffelpreis C', value: 500, stk: 1000},
     },
-    stueckzahl: 0,
-    produktpreis: 0,
+    stueckzahl: 1000,
+    produktpreis: 9.99,
     musteransicht: [],
 });
 
 var musteransichtViewAll = true;
 
 onMounted(() => {
-    orderVorstufeData.order.produkt.produktVorstufe.layouttermin =
-        vorstufeData.layouttermin = new Date().toLocaleDateString('en-CA');
-    orderVorstufeData.order.produkt.produktVorstufe.liefertermin =
-        vorstufeData.liefertermin = setDate(14).toLocaleDateString('en-CA');
-    console.info(
-        '%cProductVorstufeComp ... onMounted',
-        MOUNTED,
-        vorstufeData,
-        orderVorstufeData.order.produkt.produktVorstufe,
-    );
+    /**/
+
+    console.info('%cProductVorstufeComp ... onMounted', MOUNTED, vorstufeData);
 });
 
 onUpdated(() => {
@@ -67,10 +60,13 @@ const handleProductVorstufeData = () => {
     //console.clear();
     /* OrderStore is also empty not added to OrderStore (form);
      */
-    console.info('%chandleProductProductVorstufeData: ', INFO, vorstufeData);
+    vorstufeData.layouttermin = new Date().toLocaleDateString('en-CA');
 
+    vorstufeData.liefertermin = setDate(14).toLocaleDateString('en-CA');
+
+    console.info('%chandleProductProductVorstufeData: ', INFO, vorstufeData);
+    emit('updateVorstufeData', vorstufeData);
     console.table(vorstufeData);
-    return vorstufeData;
 };
 
 const setDate = (days) => {
@@ -160,7 +156,7 @@ const handlePreisstaffelung = (item) => {
 <template>
     <section
         class="grid grid-cols-3 gap-6"
-        @dblclick="handleProductVorstufeData"
+        @mouseout="handleProductVorstufeData"
     >
         <!-- Produktvorstufe Beschreibung -->
         <div class="col-span-1 text-gray-500">
@@ -196,6 +192,7 @@ const handlePreisstaffelung = (item) => {
                         value="Neu erstellen"
                         v-model="vorstufeData.layout"
                         name="layout"
+                        checked="checked"
                 /></label>
                 <label
                     >Kundenwunsch:
@@ -291,6 +288,7 @@ const handlePreisstaffelung = (item) => {
                         value="digital"
                         v-model="vorstufeData.druck"
                         name="print"
+                        checked="checked"
                 /></label>
                 <label
                     >Offset:
@@ -339,7 +337,7 @@ const handlePreisstaffelung = (item) => {
                         type="number"
                         name="amount"
                         class="bg-yellow-100 text-red-500 w-25"
-                        placeholder="100"
+                        placeholder="1000"
                         v-model="vorstufeData.stueckzahl"
                     />
                     Stk.</label
@@ -353,8 +351,9 @@ const handlePreisstaffelung = (item) => {
                         type="number"
                         name="product_price"
                         class="bg-yellow-100 text-red-500 w-25"
-                        placeholder="100"
+                        placeholder="9.99"
                         v-model="vorstufeData.produktpreis"
+                        step="0.001"
                     />
                     €</label
                 >

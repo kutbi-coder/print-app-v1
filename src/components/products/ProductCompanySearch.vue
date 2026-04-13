@@ -1,13 +1,13 @@
 <template>
     <!-- @mouseout="$emit('updateContactData', ContactData)" -->
     <section class="pb-5" @mouseout="handleData">
-        <h1 class="text-2xl font-bold text-green-500">Kontaktdaten</h1>
+        <h1 class="text-2xl font-bold text-green-500">Kundendaten</h1>
         <!-- Kontaktdaten(Name, Nachname und Telefon): Falls abweichend, bitte ausfüllen! -->
         <div data-role="" class="flex justify-between items-end pt-3">
-            <!-- Kontakt-Name: -->
+            <!-- Kunden-Name: -->
             <div class="col-span-2 md:col-span-1">
                 <label class="block text-xl font-medium text-blue-500"
-                    >Kontaktname</label
+                    >Kunden-/Kontaktname</label
                 >
                 <input
                     type="text"
@@ -32,10 +32,10 @@
                 <p class="text-sm text-red-300">{{ contactData.surname }}</p>
                 -->
             </div>
-            <!-- Kontakt-Id:  -->
+            <!-- Kunden- oder Firmen-Id:  -->
             <div class="col-span-2 md:col-span-1">
                 <label class="block text-xl font-medium text-blue-500"
-                    >Kontakt-Id || Firmen-Id
+                    >Kunden-Id || Firmen-Id
                 </label>
                 <input
                     type="text"
@@ -50,14 +50,21 @@
         <!-- Kundentreffer anzeigen -->
         <div v-show="loading">
             <h2>Kunden-/Kontaktdaten:</h2>
+            <ul class="inline-flex text-gray-500 italic">
+                <h3 class="">Kunde:</h3>
+                <li class="text-red-500 mx-3">
+                    {{ kundenData.name }} {{ kundenData.surname }}
+                </li>
+                <li>Id: {{ kundenData.id }}</li>
+            </ul>
             <ul class="flex text-gray-500 italic">
+                <h3>Kontakt:</h3>
                 <li
                     v-for="item in kundenData.contact"
                     class="inline-block mx-3"
                 >
                     {{ item }}
                 </li>
-                <li class="text-red-500">Id: {{ kundenData.id }}</li>
             </ul>
             <h4>Firmendaten:</h4>
             <ul class="flex text-gray-500 italic">
@@ -167,20 +174,12 @@ export default {
     },
     methods: {
         handleData() {
-            console.clear();
+            //console.clear();
             console.info('%cProductCustomerSearch - handleData:', INFO);
 
-            /* Is still empty - not added to orderStore
-            console.info(
-                '%cData(OrderStore): ',
-                'color:darkblue;font-size:11pt;font-weight:bold;',
-                this.OrderStore.$state.data,
-            );
-            */
-            console.table(this.CustomerSearchData);
+            // Get/Store Customer Data
             this.setCustomerValues();
             this.$emit('updateContactData', this.CustomerSearchData);
-            //return this.CustomerSearchData;
         },
         updateContactData() {
             console.info('%cupdateContactData - handleData:', INFO, form);
@@ -202,7 +201,10 @@ export default {
                     searchId,
                 );
 
-                if (this.kunden.kunden[i].name === customerSearchName) {
+                if (
+                    this.kunden.kunden[i].name === customerSearchName ||
+                    this.kunden.kunden[i].contact.name === customerSearchName
+                ) {
                     'FOUND! ' + customerSearchName;
                     this.kundenData = {...this.kunden.kunden[i]};
                     this.loading = true;
@@ -217,7 +219,10 @@ export default {
                     this.loading = true;
                 }
 
-                if (this.kunden.kunden[i].id === searchId) {
+                if (
+                    this.kunden.kunden[i].id === searchId ||
+                    this.kunden.kunden[i].company.companyID === searchId
+                ) {
                     console.log('FOUND! ' + searchId);
                     this.kundenData = {...this.kunden.kunden[i]};
                     this.loading = true;
@@ -244,11 +249,13 @@ export default {
                     this.kundenData.contact.name +
                     ' ' +
                     this.kundenData.contact.surname;
+                /*
                 console.log(
                     'kundenData: ',
                     this.kundenData,
                     this.CustomerSearchData,
                 );
+                */
             } else {
                 this.loading = false;
             }

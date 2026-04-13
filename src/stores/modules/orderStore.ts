@@ -1,20 +1,81 @@
 import { defineStore } from 'pinia';
+import { useRouter } from 'vue-router';
 
-/*
-interface Item {
+/**/
+interface OrderData {
+    order_id: '';
+    status: '';
+    createdAt: Date;
     customer: {
-        contactId: String,
-        contactName: String,
-        companyId: String,
-        companyName: String,
-    }
+        contactId: '';
+        contactName: '';
+        companyId: '';
+        companyName: '';
+    };
+    produkt: {
+        produktAuswahl: {
+            produktArt: '';
+            seiten: 0;
+            format: '';
+            material: '';
+            grammatur: '';
+            pdf: null;
+        };
+        produktVerarbeitung: {
+            weiterverarbeitung: {
+                falzen: '';
+                heften: '';
+                sonstiges: [];
+                nummerierung: '';
+                hardcover: '';
+                schrauben: '';
+                metallecken: '';
+                eckenAbrunden: '';
+            };
+            veredelung: {
+                laminierung: [];
+                praegung_lackierung: [];
+                stanzen: [];
+                doppeltbogen: [];
+            };
+            schneidenVerpacken: false;
+        };
+        produktVorstufe: {
+            layout: '';
+            layouttermin: '';
+            liefertermin: '';
+            musteransicht: [];
+            druck: '';
+            preisstaffelung: [];
+            stueckzahl: 0;
+            produktpreis: 0;
+        };
+        skizze: {
+            imageData: {};
+            blob: Blob;
+            png: null;
+            jpeg: null;
+            link: HTMLAnchorElement;
+            toDataUrl: '';
+        };
+    };
+    signature: {
+        employeeJpeg: '';
+        employeeLink: null;
+        employeePNG: '';
+        customerJpeg: '';
+        customerLink: null;
+        customerPNG: '';
+    };
+    orders: [];
 }
-*/
 
 export const useOrderStore = defineStore('orders', {
     state: () => ({
+        /* */
         order: {
             order_id: '',
+            status: '',
             createdAt: new Date(),
             customer: {
                 contactId: '',
@@ -71,10 +132,10 @@ export const useOrderStore = defineStore('orders', {
             },
             signature: {
                 employeeJpeg: '',
-                employeeLink: document.createElement('a'),
+                employeeLink: null,
                 employeePNG: '',
                 customerJpeg: '',
-                customerLink: document.createElement('a'),
+                customerLink: null,
                 customerPNG: '',
             },
         },
@@ -82,16 +143,14 @@ export const useOrderStore = defineStore('orders', {
     }),
     getters: {},
     actions: {
-        addOrder(item: never) {
+        addOrder(item: any) {
+            const router = useRouter();
             //console.clear();
-            // An expected type using type assertions
-            if (typeof item === 'object') {
-                this.orders.push(item);
-            } else if (typeof item === 'string') {
-                alert('NEVER');
-            }
-            console.info('Order(data, id): ', this.orders);
-            return 0;
+            this.order = {...item};
+            this.orders.push(this.order);
+            console.log('NEVER - OrderStore(addOrder)', this.order);
+            console.info('OrderStore(add): ', this.orders);
+            router.push('/neu');
         },
     },
 });

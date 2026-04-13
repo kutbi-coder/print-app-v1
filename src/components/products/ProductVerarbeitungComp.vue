@@ -6,50 +6,23 @@ import ProductsFalzenHeftenComp from './ProductsFalzenHeftenComp.vue';
 import ProductsVeredelungComp from './ProductsVeredelungComp.vue';
 import ProductSchneidenVerpackenComp from './ProductSchneidenVerpackenComp.vue';
 
-const productData = reactive({
+const emit = defineEmits(['collectVerarbeitunsData']);
+let produktVerarbeitung = reactive({
     weiterverarbeitung: {
         falzen: '',
         heften: '',
-        sonstiges: {
-            nuten: false,
-            perforieren: false,
-            lochen: false,
-            blockleimung: false,
-            nummerierung: false,
-            hardcover: false,
-            schrauben: false,
-            metallecken: false,
-            eckenabrunden: false,
-        },
+        sonstiges: [],
+        nummerierung: '',
+        hardcover: '',
+        schrauben: '',
+        metallecken: '',
+        eckenAbrunden: '',
     },
-    verdelung: {
-        laminierung: {
-            matt_kratzfest: false,
-            glaenzend: false,
-            softtouch: false,
-            lederstruktur: false,
-            mic_matt_100: false,
-            mic_matt_125: false,
-            mic_matt_250: false,
-        },
-        praegung: {
-            einseitig: false,
-            beidseitig: false,
-            goldfolie: false,
-            silberfolie: false,
-            blindpraegung: false,
-            uv_lackierung: false,
-            individuell: false,
-        },
-        stanzen: {
-            lochstanzung: false,
-            formstanzung: false,
-            anstanzung: false,
-        },
-        doppeltbogen: {
-            standard: false,
-            mit_kernblatt: false,
-        },
+    veredelung: {
+        laminierung: [],
+        praegung_lackierung: [],
+        stanzen: [],
+        doppeltbogen: [],
     },
     schneidenVerpacken: false,
 });
@@ -58,30 +31,68 @@ onMounted(() => {
     console.info(
         '%cProductVerarbeitungComp ... onMounted: ',
         MOUNTED,
-        productData,
+        produktVerarbeitung,
     );
 });
 
 onUpdated(() => {
-    console.log('%cProductVerarbeitungComp ... onUpdated: ', INFO, productData);
+    console.log(
+        '%cProductVerarbeitungComp ... onUpdated: ',
+        INFO,
+        produktVerarbeitung,
+    );
+    handleProductWeiterverarbeitungData();
 });
 
-const handleProductWeiterverarbeitungData = () => {
+const handleProductWeiterverarbeitungData = (data) => {
     console.clear();
     /* OrderStore is also empty not added to OrderStore (form);
      */
     console.info('%chandleProductWeiterverarbeitungData: ', INFO);
+    //produktVerarbeitung = data;
 
-    console.table(productData);
-    return productData;
+    /**/
+    if (data.hasOwnProperty('falzen')) {
+        console.clear();
+        console.info('%cweiterverarbeitung', INFO);
+        produktVerarbeitung.weiterverarbeitung = data;
+        console.info(
+            'weiterverarbeitung',
+            produktVerarbeitung.weiterverarbeitung,
+        );
+    }
+
+    if (data.hasOwnProperty('doppeltbogen')) {
+        console.clear();
+        console.info('%cveredelung', INFO);
+
+        produktVerarbeitung.veredelung = data;
+    }
+
+    if (data.hasOwnProperty('schneidenVerpacken')) {
+        console.clear();
+        produktVerarbeitung.schneidenVerpacken = data.schneidenVerpacken;
+        console.info('schneidenVerpacken', produktVerarbeitung);
+    }
+
+    //toggleData();
+    emit('collectVerarbeitunsData', produktVerarbeitung);
+    console.table(data);
+};
+
+const toggleData = () => {
+    produktVerarbeitung.schneidenVerpacken =
+        !produktVerarbeitung.schneidenVerpacken;
+    console.log(produktVerarbeitung.schneidenVerpacken);
 };
 </script>
 <!-- Template-Part:
       Includes Components{ProductsFalzenHeftenComp, ProductsVeredelungComp &
       ProductSchneidenVerpackenComp}
+      @mouseout="handleProductWeiterverarbeitungData"
 -->
 <template>
-    <section class="" @dblclick="handleProductWeiterverarbeitungData">
+    <section class="">
         <!-- Produktverarbeitung & -veredelung -->
         <div class="col-span-1 md:col-span-1 w-full">
             <h2 class="text-2xl text-red-500">
@@ -92,13 +103,25 @@ const handleProductWeiterverarbeitungData = () => {
                     name="Weiterverarbeitung"
                     class="is-active col-span-2 md:col-span-2 hover:text-green-500"
                 >
-                    <ProductsFalzenHeftenComp />
+                    <ProductsFalzenHeftenComp
+                        @update-verarbeitungs-data="
+                            handleProductWeiterverarbeitungData
+                        "
+                    />
                 </tab>
                 <tab name="Veredelung" class="hover:text-green-500">
-                    <ProductsVeredelungComp />
+                    <ProductsVeredelungComp
+                        @update-veredelungs-data="
+                            handleProductWeiterverarbeitungData
+                        "
+                    />
                 </tab>
                 <tab name="Schneiden/Verpacken" class="hover:text-green-500">
-                    <ProductSchneidenVerpackenComp />
+                    <ProductSchneidenVerpackenComp
+                        @update-schneiden-verpacken-data="
+                            handleProductWeiterverarbeitungData
+                        "
+                    />
                 </tab>
             </tabs>
         </div>
