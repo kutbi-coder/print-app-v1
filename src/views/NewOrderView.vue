@@ -202,16 +202,15 @@ const getProductArtData = (data) => {
 const storeVerarbeitunsgData = (data) => {
     //console.clear();
     console.info('%cstoreVerarbeitungsData(NewOrderView):', MAIN_VIEW);
-
     iterateObjectData2ViewData(data, order.produkt.produktVerarbeitung);
-    console.log(data, order.produkt.produktVerarbeitung);
+    //console.log(data, order.produkt.produktVerarbeitung);
 };
 
 const storeProductVorstufeData = (data) => {
     //console.clear();
     console.info('%cstoreProductVorstufeData(NewOrderView):', MAIN_VIEW);
     iterateObjectData2ViewData(data, order.produkt.produktVorstufe);
-    console.log(data, order.produkt.produktVorstufe);
+    //console.log(data, order.produkt.produktVorstufe);
 };
 
 /**

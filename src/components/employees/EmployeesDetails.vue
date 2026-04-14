@@ -58,11 +58,13 @@ export default {
     },
     setup() {
         const employeeStore = useEmployeesStore();
+
         return {employeeStore};
     },
     data() {
         return {
             employees: [],
+            mitarbeiterData: [],
         };
     },
     methods: {},

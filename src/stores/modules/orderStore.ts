@@ -73,7 +73,7 @@ interface OrderData {
 export const useOrderStore = defineStore('orders', {
     state: () => ({
         /* */
-        order: {
+        order: <any>{
             order_id: '',
             status: '',
             createdAt: new Date(),
@@ -139,7 +139,7 @@ export const useOrderStore = defineStore('orders', {
                 customerPNG: '',
             },
         },
-        orders: [],
+        orders: <any>[],
     }),
     getters: {},
     actions: {

@@ -1,6 +1,6 @@
 <!-- Script-Part -->
 <script setup>
-import {HEADING, INFO, MOUNTED} from '../../assets/js/.config.js';
+import {HEADING, INFO, MOUNTED, UPDATED} from '../../assets/js/.config.js';
 import {reactive, ref, onMounted, onUpdated} from 'vue';
 import ProductsFalzenHeftenComp from './ProductsFalzenHeftenComp.vue';
 import ProductsVeredelungComp from './ProductsVeredelungComp.vue';
@@ -28,56 +28,53 @@ let produktVerarbeitung = reactive({
 });
 
 onMounted(() => {
-    console.info(
-        '%cProductVerarbeitungComp ... onMounted: ',
-        MOUNTED,
-        produktVerarbeitung,
-    );
+    console.info('%cProductVerarbeitungComp ... onMounted: ', MOUNTED);
 });
 
 onUpdated(() => {
     console.log(
         '%cProductVerarbeitungComp ... onUpdated: ',
-        INFO,
+        UPDATED,
         produktVerarbeitung,
     );
     handleProductWeiterverarbeitungData();
 });
 
 const handleProductWeiterverarbeitungData = (data) => {
-    console.clear();
-    /* OrderStore is also empty not added to OrderStore (form);
-     */
+    //console.clear();
+
     console.info('%chandleProductWeiterverarbeitungData: ', INFO);
-    //produktVerarbeitung = data;
 
     /**/
     if (data.hasOwnProperty('falzen')) {
-        console.clear();
-        console.info('%cweiterverarbeitung', INFO);
+        //console.clear();
         produktVerarbeitung.weiterverarbeitung = data;
         console.info(
-            'weiterverarbeitung',
+            '%cweiterverarbeitung',
+            INFO,
             produktVerarbeitung.weiterverarbeitung,
         );
     }
 
     if (data.hasOwnProperty('doppeltbogen')) {
-        console.clear();
-        console.info('%cveredelung', INFO);
-
+        //console.clear();
         produktVerarbeitung.veredelung = data;
+        console.info('%cveredelung', INFO, produktVerarbeitung.veredelung);
     }
 
     if (data.hasOwnProperty('schneidenVerpacken')) {
-        console.clear();
+        //console.clear();
         produktVerarbeitung.schneidenVerpacken = data.schneidenVerpacken;
-        console.info('schneidenVerpacken', produktVerarbeitung);
+        console.info(
+            '%cschneidenVerpacken',
+            INFO,
+            produktVerarbeitung.schneidenVerpacken,
+        );
     }
 
     //toggleData();
     emit('collectVerarbeitunsData', produktVerarbeitung);
-    console.table(data);
+    //console.table(data);
 };
 
 const toggleData = () => {

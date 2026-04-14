@@ -66,7 +66,7 @@ const handleProductVorstufeData = () => {
 
     console.info('%chandleProductProductVorstufeData: ', INFO, vorstufeData);
     emit('updateVorstufeData', vorstufeData);
-    console.table(vorstufeData);
+    //console.table(vorstufeData);
 };
 
 const setDate = (days) => {
