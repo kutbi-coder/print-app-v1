@@ -35,7 +35,7 @@
         "email": "theo@web.de",
         "whatsUpNumber": "0176 - 101 80 593"
       },
-      "bestellungen":[]
+      "bestellungen": []
     },
     {
       "id": "002-Sally-Fashions",
@@ -71,7 +71,8 @@
         "phone": "030 - 391 72 35",
         "email": "kutbiay@yahoo.de",
         "whatsUpNumber": "0176 - 101 80 593"
-      },"bestellungen":[]
+      },
+      "bestellungen": []
     },
     {
       "id": "0011-Fashions-of-Berlin-5612",
@@ -107,7 +108,8 @@
         "phone": "030 - 391 72 35",
         "email": "claudia@hotmail.com",
         "whatsUpNumber": "0176 - 101 80 593"
-      },"bestellungen":[]
+      },
+      "bestellungen": []
     },
     {
       "id": "967-0012",
@@ -143,7 +145,8 @@
         "phone": "0156 - 12 78 367",
         "email": "hotte@gmail.com",
         "whatsUpNumber": "0156 - 12 78 367"
-      },"bestellungen":[]
+      },
+      "bestellungen": []
     },
     {
       "id": "8264",
@@ -188,7 +191,8 @@
         "email": "kutbiay@yahoo.de",
         "whatsUpNumber": "0152 -101 80 593",
         "position": "Print"
-      },"bestellungen":[]
+      },
+      "bestellungen": []
     }
   ],
   "mitarbeiter": [
@@ -305,6 +309,72 @@
         ]
       },
       "any": []
+    },
+    {
+      "id": "CEO_94",
+      "name": "Kubilay",
+      "surname": "Atmis",
+      "role": "CEO",
+      "email": "kutbiay@yahoo.de",
+      "phone": "",
+      "mobile": "015257667275",
+      "image": "./src/assets/images/avatars/Avatar_Michael.png",
+      "isLogged": true,
+      "favs": true,
+      "company_since": "2026-06-13",
+      "private": {
+        "address": {
+          "country": "Germany",
+          "zipCode": 36358,
+          "city": "Herbstein",
+          "street": "Heisterser Str.",
+          "number": "12"
+        }
+      }
+    },
+    {
+      "id": "Design",
+      "name": "Hilde",
+      "surname": "die Wilde",
+      "role": "Design",
+      "email": "wilde.hilde@hotmail.de",
+      "phone": "030 - 391 27 75",
+      "mobile": "0156 -781 12 34",
+      "image": "./src/assets/images/avatars/FaceWoman.png",
+      "isLogged": true,
+      "favs": false,
+      "company_since": "2026-06-13",
+      "private": {
+        "address": {
+          "country": "Germany",
+          "zipCode": 12553,
+          "city": "Berlin",
+          "street": "Waldtsr.",
+          "number": "42a"
+        }
+      }
+    },
+    {
+      "id": "CEO",
+      "name": "Hediye",
+      "surname": "Atmis",
+      "role": "CEO",
+      "email": "hediye.atmis@yahoo.de",
+      "phone": "015257667275",
+      "mobile": "015257667275",
+      "image": "../src/assets/images/avatars/FaceWoman.png",
+      "isLogged": true,
+      "favs": false,
+      "company_since": "2026-06-13",
+      "private": {
+        "address": {
+          "country": "Germany",
+          "zipCode": 36358,
+          "city": "Herbstein",
+          "street": "Heisterser Str.",
+          "number": "12"
+        }
+      }
     }
   ],
   "uploads": [],
@@ -312,77 +382,92 @@
     {
       "webpage": "https://itechtuts.com/emitting-events-from-child-to-parent-in-vuejs",
       "issue": "Emitting Events from Child to Parent in Vue.js",
-      "description": "This in-depth tutorial explores how to emit events from child to parent in Vue.js.It guides you step by step with practical examples, professional explanations, and best practices. Whether you’re new to Vue or polishing your advanced skills, this guide will make parent-child communication in Vue.js crystal clear."
+      "description": "This in-depth tutorial explores how to emit events from child to parent in Vue.js.It guides you step by step with practical examples, professional explanations, and best practices. Whether you’re new to Vue or polishing your advanced skills, this guide will make parent-child communication in Vue.js crystal clear.",
+      "id": "fecc"
     },
     {
       "webpage": "https://stackoverflow.com/questions/11956710/git-recover-deleted-file-where-no-commit-was-made-after-the-delete",
       "issue": "git recover deleted file",
-      "description": "git recover deleted file where no commit was made after the delete"
+      "description": "git recover deleted file where no commit was made after the delete",
+      "id": "301d"
     },
     {
       "webpage": "https://www.vuescript.com/best-file-upload/",
       "issue": "7 Best File Upload Components",
-      "description": "As a frontend developer, have you ever been in need of a modern and user-friendly file upload component? If you’ve answered both yes, it’s great that you came here."
+      "description": "As a frontend developer, have you ever been in need of a modern and user-friendly file upload component? If you’ve answered both yes, it’s great that you came here.",
+      "id": "ae55"
     },
     {
       "webpage": "https://www.vuescript.com/dragndrop-multifile-upload/",
       "issue": "Drag’n’drop Multifile Upload Component For Vue",
-      "description": "A lightweight and elegant file upload component for Vue.js, supports drag and drop upload, directory upload, chunk upload, image crop, and much more."
+      "description": "A lightweight and elegant file upload component for Vue.js, supports drag and drop upload, directory upload, chunk upload, image crop, and much more.",
+      "id": "4bbe"
     },
     {
       "webpage": "https://v3.primevue.org/fileupload/",
       "issue": "PrimeVue File Upload",
-      "description": "FileUpload is an advanced uploader with dragdrop support, multi file uploads, auto uploading, progress tracking and validations."
+      "description": "FileUpload is an advanced uploader with dragdrop support, multi file uploads, auto uploading, progress tracking and validations.",
+      "id": "dea6"
     },
     {
       "webpage": "https://gist.github.com/ashwch/946ad983977c9107db7ee9abafeb95bd",
       "issue": "Git Worktrees: From Zero to Hero",
-      "description": "Git worktrees let you have: Multiple working directories from the same repository - Different branches checked out simultaneously - Independent work in each directory"
+      "description": "Git worktrees let you have: Multiple working directories from the same repository - Different branches checked out simultaneously - Independent work in each directory",
+      "id": "b6c6"
     },
     {
       "webpage": "https://v1.tailwindcss.com/components/buttons",
       "issue": "Tailwind CSS Buttons Styles Examples",
-      "description": "Tailwind doesn't include pre-designed button styles out of the box, but they're easy to build using existing utilities."
+      "description": "Tailwind doesn't include pre-designed button styles out of the box, but they're easy to build using existing utilities.",
+      "id": "eee2"
     },
     {
       "webpage": "https://medium.com/@bobjunior542/how-to-solve-property-does-not-exist-on-type-in-typescript-f90cbf4593cf",
       "issue": "How to solve “Property does not exist on type” in Typescript",
-      "description": "TypeScript is a powerful programming language that has many benefits, including static typing, strong type checking, and enhanced error checking. However, even with these advantages, developers can still face some common TypeScript problems. One such problem is the error message “Property does not exist on type.”"
+      "description": "TypeScript is a powerful programming language that has many benefits, including static typing, strong type checking, and enhanced error checking. However, even with these advantages, developers can still face some common TypeScript problems. One such problem is the error message “Property does not exist on type.”",
+      "id": "8b65"
     },
     {
       "webpage": "https://www.webdevtutor.net/blog/typescript-property-prototype-does-not-exist-on-type",
       "issue": "Understanding the 'prototype Error' in typescript",
-      "description": "If you've encountered the error message property 'prototype' does not exist on type in your Typescript code, you're not alone."
+      "description": "If you've encountered the error message property 'prototype' does not exist on type in your Typescript code, you're not alone.",
+      "id": "df81"
     },
     {
       "webpage": "https://www.vuemastery.com/blog/data-fetching-and-caching-with-swr-and-vuejs/#fetching-with-swrv",
       "issue": "Data Fetching & Caching with SWRV + Vue.js",
-      "description": "Data fetching is a recurrent theme in modern JavaScript app development. The fetching itself is simple enough, all we really need is the fetch function or a third-party library like Axios."
+      "description": "Data fetching is a recurrent theme in modern JavaScript app development. The fetching itself is simple enough, all we really need is the fetch function or a third-party library like Axios.",
+      "id": "f12b"
     },
     {
       "webpage": "",
       "issue": "",
-      "description": ""
+      "description": "",
+      "id": "6401"
     },
     {
       "webpage": "",
       "issue": "",
-      "description": ""
+      "description": "",
+      "id": "3f86"
     },
     {
       "webpage": "",
       "issue": "",
-      "description": ""
+      "description": "",
+      "id": "4f9f"
     },
     {
       "webpage": "",
       "issue": "",
-      "description": ""
+      "description": "",
+      "id": "91be"
     },
     {
       "webpage": "",
       "issue": "",
-      "description": ""
+      "description": "",
+      "id": "7732"
     }
   ],
   "orders": []

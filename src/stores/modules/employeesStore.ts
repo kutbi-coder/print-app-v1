@@ -1,7 +1,7 @@
 /**
  * Employees Data Store
  */
-import { defineStore } from 'pinia';
+import {defineStore} from 'pinia';
 
 export const useEmployeesStore = defineStore('employees', {
     state: () => ({
@@ -49,7 +49,7 @@ export const useEmployeesStore = defineStore('employees', {
             });
 
             if (res.error) {
-                console.error('An --> ERROR occured! <--', res.error);
+                console.error('--> An  ERROR occured! <--', res.error);
             }
         },
         async deleteEmployee(id: string) {

@@ -269,8 +269,10 @@ export default {
         const newEmployeeWhatsup = ref('');
         const newEmployeeTelefon = ref('');
         const newEmployeeEmail = ref('');
-        const defaultImgPathMen = '../src/assets/images/Avatar_Michael.png';
-        const defaultImgPathWomen = '../src/assets/images/FaceWoman.png';
+        const defaultImgPathMen =
+            '../src/assets/images/avatars/Avatar_Michael.png';
+        const defaultImgPathWomen =
+            '../src/assets/images/avatars/FaceWoman.png';
         const newEmployeeCity = ref('Berlin');
         const newEmployeeZipCode = ref('');
         const newEmployeeStreet = ref('');
@@ -279,6 +281,7 @@ export default {
 
         const handleSubmit = () => {
             console.clear();
+
             const empData = {
                 name: newEmployeeName.value,
                 surname: newEmployeeSurname.value,
@@ -287,7 +290,10 @@ export default {
                 email: newEmployeeEmail.value,
                 phone: newEmployeeTelefon.value,
                 mobile: newEmployeeWhatsup.value,
-                image: defaultImgPathMen,
+                image:
+                    newEmployeeGender === 'men'
+                        ? defaultImgPathMen
+                        : defaultImgPathWomen,
                 isLogged: true,
                 favs: false,
                 company_since: new Date().toISOString().slice(0, 10),
