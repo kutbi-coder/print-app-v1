@@ -179,14 +179,14 @@ const veredelung = reactive({
 })
 
 onMounted(()=>{
-  console.info('Verdelung mounted ...')
+  //console.info('Verdelung mounted ...')
 })
 
 onUpdated(()=>{
-  console.clear()
-  console.info('Veredelung ... updated: ')
+  //console.clear()
+  //console.info('Veredelung ... updated: ')
   emit('updateVeredelungsData', veredelung)
-  console.info(veredelung)
+  //console.info(veredelung)
 })
 
 </script>

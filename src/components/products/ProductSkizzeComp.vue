@@ -104,7 +104,7 @@ const initContext = () => {
  * @param e: EventHandler(Canvas Element)
  */
 const initDrawing = (e: any) => {
-    console.log('... is drawing', e.offsetX, e.offsetY);
+    //console.log('... is drawing', e.offsetX, e.offsetY);
     isDrawing = true;
 
     [lastX, lastY] = [e.offsetX, e.offsetY];
@@ -136,10 +136,11 @@ const drawing = (e: any) => {
  * @param e: EventHandler(Canvas Element)
  */
 const clearCVS = (e: any) => {
+    /*
     console.clear();
     console.log('cleared canvas ...', width, height);
-    //let cx = cvs.value.getContext('2d')
-    console.log(ctx);
+    let cx = cvs.value.getContext('2d')
+    console.log(ctx);*/
 
     ctx.clearRect(0, 0, width, height);
     ctx.fillStyle = 'lightgreen';
@@ -179,8 +180,8 @@ const isVisible = (e: any) => {
 };
 
 const storeJpeg = () => {
-    console.clear();
-    console.info('%cstoreJpeg:', INFO);
+    //console.clear();
+    //console.info('%cstoreJpeg:', INFO);
     const skizze = ctx.getImageData(0, 0, width, height);
     const JpegURL = cvs.value.toDataURL('image/jpeg', 0.8);
 
@@ -188,14 +189,14 @@ const storeJpeg = () => {
     //orderSkizze.order.produkt.skizze.jpeg =
     orderSkizze.order.produkt.skizze.jpeg = JpegURL;
     orderSkizze.order.produkt.skizze.imageData = skizze.data;
-    console.log('storeJpeg', skizzeData, orderSkizze.order);
+    //console.log('storeJpeg', skizzeData, orderSkizze.order);
 };
 /**
  * skizze: any
  */
 const saveCanvas = () => {
-    console.clear();
-    console.info('%csaveCanvas:', INFO);
+    //console.clear();
+    //console.info('%csaveCanvas:', INFO);
     const link = document.createElement('a') as HTMLAnchorElement;
     link.download = 'canvas-image.png';
     skizzeData.toDataUrl = cvs.value.toDataURL('image/png', 0.8);
@@ -204,7 +205,7 @@ const saveCanvas = () => {
     skizzeData.link = link;
     storeJpeg();
     orderSkizze.order.produkt.skizze.toDataUrl = skizzeData.toDataUrl;
-    orderSkizze.order.produkt.skizze.link = link;
+    //orderSkizze.order.produkt.skizze.link = link;
     console.log('saveCanvas - orderSkizze:', orderSkizze.order.produkt.skizze);
 };
 
@@ -212,11 +213,12 @@ const saveCanvas = () => {
  * Initialisieren des Canvas-2d-Contexts.
  */
 onMounted(() => {
+    /*
     console.info(
         '%cProductSkizze ... mounted -> skizzeData:',
         MOUNTED,
         skizzeData,
-    );
+    );*/
     initContext();
 
     //console.log();
@@ -225,6 +227,7 @@ onMounted(() => {
  * Nur eine Kontrollausgabe der Mausposition.
  */
 onUpdated(() => {
+    /*
     console.clear();
     console.log(
         '%cProductSkizze ... updated: ... is drawing',
@@ -233,6 +236,7 @@ onUpdated(() => {
         cvs.value.offsetY,
         skizzeData,
     );
+    */
     storeJpeg;
 });
 </script>

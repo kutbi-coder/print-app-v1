@@ -28,48 +28,54 @@ let produktVerarbeitung = reactive({
 });
 
 onMounted(() => {
-    console.info('%cProductVerarbeitungComp ... onMounted: ', MOUNTED);
+    //console.info('%cProductVerarbeitungComp ... onMounted: ', MOUNTED);
 });
 
 onUpdated(() => {
+    /*
     console.log(
         '%cProductVerarbeitungComp ... onUpdated: ',
         UPDATED,
         produktVerarbeitung,
     );
+    */
     handleProductWeiterverarbeitungData();
 });
 
 const handleProductWeiterverarbeitungData = (data) => {
     //console.clear();
 
-    console.info('%chandleProductWeiterverarbeitungData: ', INFO);
+    //console.info('%chandleProductWeiterverarbeitungData: ', INFO);
 
     /**/
     if (data.hasOwnProperty('falzen')) {
         //console.clear();
         produktVerarbeitung.weiterverarbeitung = data;
+        /*
         console.info(
             '%cweiterverarbeitung',
             INFO,
             produktVerarbeitung.weiterverarbeitung,
         );
+        */
     }
 
     if (data.hasOwnProperty('doppeltbogen')) {
         //console.clear();
         produktVerarbeitung.veredelung = data;
-        console.info('%cveredelung', INFO, produktVerarbeitung.veredelung);
+        //console.info('%cveredelung', INFO, produktVerarbeitung.veredelung);
     }
 
     if (data.hasOwnProperty('schneidenVerpacken')) {
         //console.clear();
         produktVerarbeitung.schneidenVerpacken = data.schneidenVerpacken;
+        /*
         console.info(
             '%cschneidenVerpacken',
             INFO,
             produktVerarbeitung.schneidenVerpacken,
         );
+        */
     }
 
     //toggleData();

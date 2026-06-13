@@ -45,30 +45,31 @@ var musteransichtViewAll = true;
 
 onMounted(() => {
     /**/
-
-    console.info('%cProductVorstufeComp ... onMounted', MOUNTED, vorstufeData);
+    //console.info('%cProductVorstufeComp ... onMounted', MOUNTED, vorstufeData);
 });
 
 onUpdated(() => {
     //console.clear();
-    console.info('%cProductVorstufeComp ... onUpdated: ', UPDATED);
-
-    console.table(vorstufeData);
+    //console.info('%cProductVorstufeComp ... onUpdated: ', UPDATED);
+    //console.table(vorstufeData);
 });
 
+/** Vorstufe Layouttermin & Liefertermin
+ * werden gesetzt.
+ * Emitted @updateVorstufeData
+ */
 const handleProductVorstufeData = () => {
     //console.clear();
-    /* OrderStore is also empty not added to OrderStore (form);
-     */
+    //console.info('%chandleProductProductVorstufeData: ', INFO, vorstufeData);
     vorstufeData.layouttermin = new Date().toLocaleDateString('en-CA');
-
     vorstufeData.liefertermin = setDate(14).toLocaleDateString('en-CA');
-
-    console.info('%chandleProductProductVorstufeData: ', INFO, vorstufeData);
     emit('updateVorstufeData', vorstufeData);
     //console.table(vorstufeData);
 };
-
+/** setDate()
+ * Ermitteln des zu setzenden Datums
+ * @param days
+ */
 const setDate = (days) => {
     let today = new Date();
     let liefertermin = new Date();
@@ -78,14 +79,15 @@ const setDate = (days) => {
 };
 // Handling Musteransicht-Data & Styles(hidden, checked)
 const handleMusteransichtView = (eve) => {
-    console.clear();
+    //console.clear();
     const el = document.getElementById('Alles');
+    /*
     console.info(
         '%chandleMusteransichView -> Alles',
         INFO,
         vorstufeData.musteransicht,
     );
-    /**/
+    */
     if (eve.target.value === 'Alles') {
         el.style.display = 'none';
         el.parentElement.style.color = 'crimson';
@@ -105,6 +107,7 @@ const handleMusteransichtView = (eve) => {
             el.checked = false;
             vorstufeData.musteransicht.push(eve.target.value);
         }
+        /*
         console.info('Alle anderen Elemente ...');
         console.log(
             '%cNicht Alles',
@@ -112,18 +115,21 @@ const handleMusteransichtView = (eve) => {
             vorstufeData.musteransicht,
             eve.target.value,
         );
+        */
     }
 };
 /**
  *
  */
 const handlePreisstaffelung = (item) => {
+    /*
     console.info(
         '%chandlePreisstaffelung',
         INFO,
         vorstufeData.preisstaffelung,
         item,
     );
+    */
     switch (item.key) {
         case 'Staffelpreis A':
             vorstufeData.preisstaffelung.Preisstaffel_A.value = item.value;

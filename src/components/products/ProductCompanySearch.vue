@@ -1,3 +1,4 @@
+<!-- Template-Part -->
 <template>
     <!-- @mouseout="$emit('updateContactData', ContactData)" -->
     <section class="pb-5" @mouseout="handleData">
@@ -78,21 +79,24 @@
         </div>
     </section>
 </template>
-
+<!-- Script-Part -->
 <script lang="js">
-import {v4 as uuidv4} from 'uuid';
 import {computed, reactive, ref, onMounted, onUpdated, defineEmits} from 'vue';
 import {useCustomersStore} from '../../stores/modules/customersStore';
-import {useOrderStore} from '../../stores/modules/orderStore';
-import {HEADING, INFO, MOUNTED, UPDATED} from '../../assets/js/.config.js';
-
-/**/
+import {
+    HEADING,
+    INFO,
+    MOUNTED,
+    UPDATED,
+    UNMOUNTED,
+    WARNING,
+} from '../../assets/js/.config.js';
 
 export default {
     props: ['filter'],
     emits: ['updateContactData'],
     setup(props, ctx) {
-        console.info('%cProductCompanySearch setup ...', INFO);
+        //console.info('%cProductCompanySearch setup ...', INFO);
         const customersStore = useCustomersStore();
         customersStore.fetchCustomers();
 
@@ -154,7 +158,7 @@ export default {
             JSON.stringify(this.customersStore.$state),
         );
         this.kunden = customers;
-
+        /*
         console.log(
             '%cProductCompanySearch mounted ...',
             MOUNTED,
@@ -163,19 +167,29 @@ export default {
             'customers(fetched object)',
             customers,
         );
+        */
     },
     updated() {
         //console.clear();
+        /*
         console.log(
             '%cProductCompanySearch updated ... ',
             UPDATED,
             this.CustomerSearchData,
+        );*/
+    },
+    unmounted() {
+        console.log(
+            '%cProductCompanySearch unmounted ... ',
+            UNMOUNTED,
+            this.CustomerSearchData,
+            this.kunde,
         );
     },
     methods: {
         handleData() {
             //console.clear();
-            console.info('%cProductCustomerSearch - handleData:', INFO);
+            //console.info('%cProductCustomerSearch - handleData:', INFO);
 
             // Get/Store Customer Data
             this.setCustomerValues();
@@ -190,17 +204,10 @@ export default {
             let companySearchName = this.CustomerSearchData.companySearchName;
             let customerSearchName = this.CustomerSearchData.customerSearchName;
             let searchId = this.CustomerSearchData.searchId;
-            console.info('%csetCustomerValues():', INFO, this.kunden);
+            //console.info('%csetCustomerValues():', INFO, this.kunden);
 
             /**/
             for (let i = 0; i < this.kunden.kunden.length; i++) {
-                console.log(
-                    this.kunden.kunden[i],
-                    companySearchName,
-                    customerSearchName,
-                    searchId,
-                );
-
                 if (
                     this.kunden.kunden[i].name === customerSearchName ||
                     this.kunden.kunden[i].contact.name === customerSearchName
@@ -214,7 +221,8 @@ export default {
                     this.kunden.kunden[i].company.companyName ===
                     companySearchName
                 ) {
-                    console.log('FOUND! ' + companySearchName);
+                    //console.clear();
+                    //console.log('FOUND! ' + companySearchName);
                     this.kundenData = {...this.kunden.kunden[i]};
                     this.loading = true;
                 }
@@ -223,7 +231,8 @@ export default {
                     this.kunden.kunden[i].id === searchId ||
                     this.kunden.kunden[i].company.companyID === searchId
                 ) {
-                    console.log('FOUND! ' + searchId);
+                    //console.clear();
+                    //console.log('%cFOUND! ' + searchId, INFO);
                     this.kundenData = {...this.kunden.kunden[i]};
                     this.loading = true;
                 }
@@ -233,9 +242,12 @@ export default {
                     companySearchName === '' &&
                     searchId === ''
                 ) {
-                    console.clear();
-
+                    //console.clear();
                     this.loading = false;
+                    console.info(
+                        '%cBitte wählen Sie einen Kunden aus!',
+                        WARNING,
+                    );
                 }
             }
             /** Storing the search data */
@@ -259,6 +271,8 @@ export default {
             } else {
                 this.loading = false;
             }
+
+            //return this.kundenData;
         },
     },
 };

@@ -10,6 +10,7 @@ import router from './router';
 /**
  * Vue 3 App
  */
+const pinia = createPinia();
 const app = createApp(App);
 //app.config.globalProperties.config = config;
 
@@ -20,7 +21,7 @@ app.component('tab', Tab);
 app.config.compilerOptions.isCustomElement = (tag) =>
   ['v-sheet', 'v-tabs', 'v-tab', 'v-divider', 'v-tabs-window', 'v-tabs-window-item'].includes(tag)
 */
-app.use(createPinia());
+app.use(pinia);
 app.use(router);
 
 app.mount('#app');

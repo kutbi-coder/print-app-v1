@@ -1,5 +1,6 @@
 import { defineStore } from 'pinia';
-import { useRouter } from 'vue-router';
+
+import { SUCCESS, WARNING } from '../../assets/js/.config.js';
 
 /**/
 interface OrderData {
@@ -70,10 +71,16 @@ interface OrderData {
     orders: [];
 }
 
+const storeOrders = (arr: any, item: any) => {
+    arr.push(item);
+};
+
+//const orders = [];
+
 export const useOrderStore = defineStore('orders', {
     state: () => ({
         /* */
-        order: <any>{
+        order: {
             order_id: '',
             status: '',
             createdAt: new Date(),
@@ -140,17 +147,21 @@ export const useOrderStore = defineStore('orders', {
             },
         },
         orders: <any>[],
+        cleanData: {},
+        cleanUp: false,
     }),
     getters: {},
     actions: {
         addOrder(item: any) {
-            const router = useRouter();
             //console.clear();
             this.order = {...item};
             this.orders.push(this.order);
-            console.log('NEVER - OrderStore(addOrder)', this.order);
-            console.info('OrderStore(add): ', this.orders);
-            router.push('/neu');
+
+            console.log('%cORDER - OrderStore(addOrder)', WARNING, this.order);
+            console.info('%cORDERS - OrderStore(add): ', SUCCESS, this.orders);
+        },
+        cleanEntries(d: any) {
+            this.order.produkt.produktAuswahl = d; // Update state: Cleaning all entries from order
         },
     },
 });

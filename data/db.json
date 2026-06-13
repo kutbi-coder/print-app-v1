@@ -34,7 +34,8 @@
         "phone": "0156 - 987 66 55",
         "email": "theo@web.de",
         "whatsUpNumber": "0176 - 101 80 593"
-      }
+      },
+      "bestellungen":[]
     },
     {
       "id": "002-Sally-Fashions",
@@ -70,7 +71,7 @@
         "phone": "030 - 391 72 35",
         "email": "kutbiay@yahoo.de",
         "whatsUpNumber": "0176 - 101 80 593"
-      }
+      },"bestellungen":[]
     },
     {
       "id": "0011-Fashions-of-Berlin-5612",
@@ -106,7 +107,7 @@
         "phone": "030 - 391 72 35",
         "email": "claudia@hotmail.com",
         "whatsUpNumber": "0176 - 101 80 593"
-      }
+      },"bestellungen":[]
     },
     {
       "id": "967-0012",
@@ -142,7 +143,7 @@
         "phone": "0156 - 12 78 367",
         "email": "hotte@gmail.com",
         "whatsUpNumber": "0156 - 12 78 367"
-      }
+      },"bestellungen":[]
     },
     {
       "id": "8264",
@@ -187,111 +188,123 @@
         "email": "kutbiay@yahoo.de",
         "whatsUpNumber": "0152 -101 80 593",
         "position": "Print"
-      }
+      },"bestellungen":[]
     }
   ],
   "mitarbeiter": [
     {
-        "id": "buero-100",
-        "name": "John James",
-        "surname": "Doe",
-        "phone": "030 86 32 86 184",
-        "mobile": "0177 - 23 4343 89",
-        "email": "john.doe@duruprint.de",
-        "role": "Student/Auszubildnener 3.Lehrjahr",
-        "image": "./src/assets/images/avatars/Avatar-Employee-Green.png",
-        "company_since": "1.10.2024",
-        "isLoggedId": false,
-        "favs": false,
-        "private": {
-            "address":  {
-                "country": "Germany",
-                "zipCode": 13555,
-                "city":  "Berlin",
-                "street":  "Unbekannt",
-                "number":  "unbekannt"
-            },
-            "steuerklasse": 1,
-            "fuehrerschein": [3]
+      "id": "buero-100",
+      "name": "John James",
+      "surname": "Doe",
+      "phone": "030 86 32 86 184",
+      "mobile": "0177 - 23 4343 89",
+      "email": "john.doe@duruprint.de",
+      "role": "Student/Auszubildnener 3.Lehrjahr",
+      "image": "./src/assets/images/avatars/Avatar-Employee-Green.png",
+      "company_since": "1.10.2024",
+      "isLoggedId": false,
+      "favs": false,
+      "private": {
+        "address": {
+          "country": "Germany",
+          "zipCode": 13555,
+          "city": "Berlin",
+          "street": "Unbekannt",
+          "number": "unbekannt"
         },
-        "any": []
+        "steuerklasse": 1,
+        "fuehrerschein": [
+          3
+        ]
+      },
+      "any": []
     },
     {
-        "id": "buero-001",
-        "name": "Fuat Kamil",
-        "surname": "Tuncer",
-        "phone": "030 86 32 86 180",
-        "mobile": "0177 - 23 4343 89",
-        "email": "fuat.tuncer@duruprint.de",
-        "role": "CEO - Geschäftsführer",
-        "image": "./src/assets/images/avatars/man-avatar.png",
-        "company_since": "12.1.1986",
-        "isLoggedId": false,
-        "favs": true,
-        "private":{
-            "address":  {
-                "country": "Germany",
-                "zipCode": 13559,
-                "city":  "Berlin",
-                "street":  "Alt-Moabit",
-                "number":  "127a"
-            },
-            "steuerklasse": 3,
-            "fuehrerschein":[ 1, 2, 3]
+      "id": "buero-001",
+      "name": "Fuat Kamil",
+      "surname": "Tuncer",
+      "phone": "030 86 32 86 180",
+      "mobile": "0177 - 23 4343 89",
+      "email": "fuat.tuncer@duruprint.de",
+      "role": "CEO - Geschäftsführer",
+      "image": "./src/assets/images/avatars/man-avatar.png",
+      "company_since": "12.1.1986",
+      "isLoggedId": false,
+      "favs": true,
+      "private": {
+        "address": {
+          "country": "Germany",
+          "zipCode": 13559,
+          "city": "Berlin",
+          "street": "Alt-Moabit",
+          "number": "127a"
         },
-        "any": []
+        "steuerklasse": 3,
+        "fuehrerschein": [
+          1,
+          2,
+          3
+        ]
+      },
+      "any": []
     },
     {
-        "id": "buero-002",
-        "name": "Tahsin",
-        "surname": "Baskan",
-        "phone": "030 86 32 86 181",
-        "mobile": "0177 - 23 4343 89",
-        "email": "tahsin.baskan@duruprint.de",
-        "role": "Designer - Creative Producer",
-        "image": "./src/assets/images/avatars/man-avatar.png",
-        "createdAt": "",
-        "isLoggedId": false,
-        "favs": true,
-        "private": {
-            "address":  {
-                "country": "Germany",
-                "zipCode": 13559,
-                "city":  "Berlin",
-                "street":  "Zwillinge Str.",
-                "number":  "12"
-            },
-            "steuerklasse": 3,
-            "fuehrerschein":[ 1, 2, 3]
-
+      "id": "buero-002",
+      "name": "Tahsin",
+      "surname": "Baskan",
+      "phone": "030 86 32 86 181",
+      "mobile": "0177 - 23 4343 89",
+      "email": "tahsin.baskan@duruprint.de",
+      "role": "Designer - Creative Producer",
+      "image": "./src/assets/images/avatars/man-avatar.png",
+      "createdAt": "",
+      "isLoggedId": false,
+      "favs": true,
+      "private": {
+        "address": {
+          "country": "Germany",
+          "zipCode": 13559,
+          "city": "Berlin",
+          "street": "Zwillinge Str.",
+          "number": "12"
         },
-        "any": []
+        "steuerklasse": 3,
+        "fuehrerschein": [
+          1,
+          2,
+          3
+        ]
+      },
+      "any": []
     },
     {
-        "id": "druck-003",
-        "name": "Hakan",
-        "surname": "Bilir",
-        "phone": "030 86 32 86 182",
-        "mobile": "0177 - 23 4343 89",
-        "email": "hakan.bilir@duruprint.de",
-        "role": "Druckereimeister",
-        "image": "./src/assets/images/avatars/Avatar-Employee-Green.png",
-        "company_since": "1.1.1990",
-        "isLoggedId": false,
-        "favs": true,
-        "private": {
-            "address":  {
-                "country": "Germany",
-                "zipCode": 13559,
-                "city":  "Berlin",
-                "street":  "Zwillinge Str.",
-                "number":  "12"
-            },
-            "steuerklasse": 3,
-            "fuehrerschein":[ 1, 2, 3]
-
+      "id": "druck-003",
+      "name": "Hakan",
+      "surname": "Bilir",
+      "phone": "030 86 32 86 182",
+      "mobile": "0177 - 23 4343 89",
+      "email": "hakan.bilir@duruprint.de",
+      "role": "Druckereimeister",
+      "image": "./src/assets/images/avatars/Avatar-Employee-Green.png",
+      "company_since": "1.1.1990",
+      "isLoggedId": false,
+      "favs": false,
+      "private": {
+        "address": {
+          "country": "Germany",
+          "zipCode": 13559,
+          "city": "Berlin",
+          "street": "Zwillinge Str.",
+          "number": "12"
         },
-        "any": []
+        "steuerklasse": 3,
+        "fuehrerschein": [
+          1,
+          2,
+          3
+        ]
+      },
+      "any": []
     }
   ],
   "uploads": [],
@@ -372,5 +385,5 @@
       "description": ""
     }
   ],
-  "orders":[]
+  "orders": []
 }

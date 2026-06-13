@@ -1,7 +1,16 @@
 <!-- Script-Part-Beegin -->
 <script setup>
 import {useOrderStore} from '../../stores/modules/orderStore';
-import {reactive, ref, computed, onMounted, onUpdated} from 'vue';
+import {
+    reactive,
+    ref,
+    computed,
+    defineProps,
+    inject,
+    onMounted,
+    onUpdated,
+    onUnmounted,
+} from 'vue';
 import {
     HEADING,
     INFO,
@@ -10,10 +19,12 @@ import {
     CHILD_VIEW,
 } from '../../assets/js/.config.js';
 
-const emit = defineEmits(['updateProductArtData']);
+const emit = defineEmits(['updateProductArtData', 'resetProduktAuswahl']);
 
-//const OrderStore = useOrderStore();
-const form = reactive({
+//const productArtData = ref({});
+
+const orderStore = useOrderStore();
+var form = reactive({
     productType: '',
     productPages: '',
     productMaterial: '',
@@ -95,35 +106,47 @@ const grammatur = reactive([
     'individuell',
 ]);
 
+//const resetData = inject('resetProductArtData');
+
 onMounted(() => {
-    console.info('%cProductArtComp ... onMounted: ', MOUNTED, form);
+    //console.info('%cProductArtComp ... onMounted: ', MOUNTED, form);
+    setTimeout(() => {
+        resetProductArtData();
+    }, 3000);
 });
 
 onUpdated(() => {
-    /*form.productType = type;
-    form.productPages = pages;
-    form.productMaterial = material;
-    form.productGrammatur = grammatur;
-    */
-    //console.log('updated: ', form);
+    //console.log('updated: ');
+});
+
+onUnmounted(() => {
+    //return ();
 });
 
 const handleProductArtData = () => {
     //console.clear();
     /* OrderStore is also empty not added to OrderStore (form);
      */
-    console.info('%chandleProductArtData: ', INFO);
+    //console.info('%chandleProductArtData: ', INFO);
     updateProductArtData(form);
 };
 
 const updateProductArtData = (data) => {
-    console.info('%cupdateProductSearchData(ProductArtComp):', CHILD_VIEW);
+    //console.info('%cupdateProductSearchData(ProductArtComp):', CHILD_VIEW);
     emit('updateProductArtData', data);
-    console.log(data);
+    //console.log(data);
+};
+
+const resetProductArtData = (data) => {
+    //console.clear();
+    emit('resetProduktAuswahl', data);
+    form = {...data};
+    //console.log('Reset ProduktAuswahl:', form, data);
 };
 </script>
 <!-- Template-Part-Begin -->
 <template>
+    <!-- @dblclick="resetProductArtData" -->
     <section
         class="grid grid-cols-3 gap-6 my-5"
         @mouseout="handleProductArtData"

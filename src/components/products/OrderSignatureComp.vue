@@ -166,17 +166,18 @@ const drawingCustomer = (e: any) => {
 };
 
 const clearCVSEmployee = (e: any) => {
-    console.clear();
+    /*console.clear();
     console.log('cleared canvas ...', width, height);
-    console.log(ctxEmployee);
+    console.log(ctxEmployee);*/
 
     ctxEmployee.clearRect(0, 0, 300, 150);
 };
 
 const clearCVSCustomer = (e: any) => {
+    /*
     console.clear();
     console.log('cleared canvas ...', width, height);
-    console.log(ctxCustomer);
+    console.log(ctxCustomer);*/
 
     ctxCustomer.clearRect(0, 0, 300, 150);
 };
@@ -196,14 +197,14 @@ const isVisible = (e: any) => {
         container.style.display = 'flex';
         container.style.cursor = 'pointer';
     }
-    console.log(`%ccontainer isVisble: ${props.visible} `, 'color:red;');
+    //console.log(`%ccontainer isVisble: ${props.visible} `, 'color:red;');
 };
 /** storeData - Unterschriften in Base64 speichern
  *
  * @param e
  */
 const storeData = (e: any) => {
-    console.clear();
+    //console.clear();
     // Canvas to data url in jpeg & png format
     orderSignatureStore.order.signature.employeeJpeg = sig.employeeJpeg =
         cvsEmployee.value.toDataURL('image/jpeg', 0.8);
@@ -244,21 +245,23 @@ const createLink = (name: String, href: any) => {
 const getSignatureData = (sig: any) => {
     //console.clear();
     emit('storeSignatureData', sig);
-    console.info('%cgetSignatureData(OrderSignatureData):', CHILD_VIEW);
+    //console.info('%cgetSignatureData(OrderSignatureData):', CHILD_VIEW);
 };
 
 // Lifecycle Hooks
 onMounted(() => {
-    console.info('OrderSignature mounted ...');
+    //console.info('OrderSignature mounted ...');
     initContext();
 });
 
 onUpdated(() => {
+    /*
     console.log(
         'updated: ... is drawing',
         cvsEmployee.value.offsetX,
         cvsEmployee.value.offsetY,
     );
+    */
 });
 </script>
 

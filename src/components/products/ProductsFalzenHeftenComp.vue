@@ -321,20 +321,20 @@ const data = reactive({
 });
 
 onMounted(() => {
-    console.info('%cFalzenVeredeln ... onMounted', MOUNTED);
+    //console.info('%cFalzenVeredeln ... onMounted', MOUNTED);
 });
 
 onUpdated(() => {
     //console.clear();
-    console.info('%cFalzen ... onUpdated: ', UPDATED);
-    console.info(data);
+    //console.info('%cFalzen ... onUpdated: ', UPDATED);
+    //console.info(data);
 });
 
 const handleProductFalzenHeftenData = () => {
     //console.clear();
     /* OrderStore is also empty not added to OrderStore (form);
      */
-    console.info('%chandleProductFalzenHeftenData: ', CHILD_VIEW);
+    //console.info('%chandleProductFalzenHeftenData: ', CHILD_VIEW);
     emit('updateVerarbeitungsData', data);
 };
 </script>

@@ -28,16 +28,16 @@ const confirm = () => {
 };
 
 onMounted(() => {
-    console.info('%cProductSchneidenVerpackenComp ... onMounted: ', MOUNTED);
+    //console.info('%cProductSchneidenVerpackenComp ... onMounted: ', MOUNTED);
     data.schneidenVerpacken = false;
     emit('updateSchneidenVerpackenData', data);
 });
 
 onUnmounted(() => {
-    console.info('%cProductSchneidenVerpackenComp ... onUnmounted: ', MOUNTED);
+    //console.info('%cProductSchneidenVerpackenComp ... onUnmounted: ', MOUNTED);
 });
 
 onUpdated(() => {
-    console.info('%cProductSchneidenVerpackenComp ... onMounted: ', INFO);
+    //console.info('%cProductSchneidenVerpackenComp ... onMounted: ', INFO);
 });
 </script>

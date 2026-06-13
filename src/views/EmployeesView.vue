@@ -8,8 +8,8 @@ import EmployeeForm from '../components/employees/EmployeeForm.vue';
 export default {
     components: {EmployeesDetails, EmployeeForm},
     setup() {
-        console.clear();
-        console.info('%cEmployeesView setup ...', INFO);
+        //console.clear();
+        //console.info('%cEmployeesView setup ...', INFO);
 
         const employeesStore = useEmployeesStore();
         employeesStore.fetchEmployees();
@@ -27,14 +27,14 @@ export default {
     },
     methods: {
         selectEmployee(event: any) {
-            console.clear();
+            //console.clear();
             let id = event.currentTarget.id;
-            console.info('selectEmployee ...', id);
+            //console.info('selectEmployee ...', id);
         },
     },
     mounted() {
         //console.clear();
-        console.log('%cEmployeesView mounted ...', HEADING);
+        //console.log('%cEmployeesView mounted ...', HEADING);
     },
 };
 </script>
@@ -45,7 +45,7 @@ export default {
         <h1>Employees - Mitarbeiterliste</h1>
         <h2>Unsere Mitarbeiter</h2>
         <h3>Wir freuen Uns Ihnen helfen zu können</h3>
-        <p>call: 911 oder für Deutsche: 110</p>
+        <p>Call: 911 oder für Deutsche: 110</p>
     </header>
     <!-- MAIN -->
     <main class="space-y-8 my-5">
