@@ -470,5 +470,24 @@
       "id": "7732"
     }
   ],
-  "orders": []
+  "orders": [],
+  "languages": [
+    {
+      "de": {
+        "sp": "sperrig",
+        "sch": "schwerfällig",
+        "m": ["mühselig", "mühsam"],
+        "un": ["unhandlich", "unförmig"],
+        "um": ["umständlich"]
+      },
+      "en": {
+        "cum": "cumbersome"
+      },
+      "tr": [],
+      "fr": [],
+      "it": [],
+      "es": [],
+      "ar": []
+    }
+  ]
 }
